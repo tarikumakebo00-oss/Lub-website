@@ -1,133 +1,181 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LUB | Live Competition</title>
-<style>
-*{box-sizing:border-box}
-body{
- margin:0;
- background:#071426;
- color:white;
- font-family:Arial,sans-serif;
-}
-header{
- padding:22px;
- text-align:center;
- background:#102644;
- border-bottom:2px solid #d6ad52;
-}
-.logo{font-size:32px;font-weight:bold;color:#e6bd62}
-main{max-width:600px;margin:auto;padding:18px}
-.card{
- background:#102644;
- padding:20px;
- border-radius:14px;
- margin:16px 0;
- border:1px solid #29415f;
-}
-h2{color:#e6bd62}
-.price{font-size:38px;color:#e6bd62;font-weight:bold}
-input,button{
- width:100%;padding:15px;margin-top:12px;
- border-radius:8px;border:none;font-size:16px;
-}
-input{background:#fff;color:#111}
-button{
- background:#d6ad52;color:#071426;
- font-weight:bold;cursor:pointer;
-}
-button:disabled{opacity:.5}
-.row{
- display:flex;justify-content:space-between;
- padding:12px 0;border-bottom:1px solid #29415f;
-}
-.small{color:#aebbd0;font-size:13px}
-#activity{max-height:220px;overflow:auto}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LUB | Lowest Unique Bid</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    body {
+      margin: 0;
+      background: #07172f;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+    header {
+      padding: 22px;
+      text-align: center;
+      border-bottom: 2px solid #d5ad45;
+    }
+    h1 { color: #e5bd55; margin: 0; }
+    .subtitle { color: #cbd5e1; margin-top: 8px; }
+    main { max-width: 700px; margin: auto; padding: 18px; }
+    .card {
+      background: #102747;
+      border: 1px solid #b58d36;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    button {
+      background: #d5ad45;
+      color: #07172f;
+      border: 0;
+      border-radius: 7px;
+      padding: 11px 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    select {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 7px;
+    }
+    .muted { color: #bdc9d8; }
+    .unique { color: #66e0a3; font-weight: bold; }
+    .duplicate { color: #ffbd72; font-weight: bold; }
+    .entry {
+      display: flex;
+      justify-content: space-between;
+      padding: 11px 4px;
+      border-bottom: 1px solid #344a65;
+    }
+    #message { color: #f5d77c; }
+  </style>
 </head>
 <body>
 <header>
- <div class="logo">LUB</div>
- <div>LOWEST UNIQUE BID</div>
+  <h1>LUB</h1>
+  <div class="subtitle">Lowest Unique Bid</div>
+  <div class="subtitle">Fair • Transparent • Live</div>
 </header>
 
 <main>
- <div class="card">
-  <h2>LIVE COMPETITION</h2>
-  <h3>Featured Product</h3>
-  <p class="small">Competition status: DEMO</p>
-  <div class="price">1 ETB+</div>
-  <p>Every bid must be a whole number starting from 1 Birr.</p>
-  <div class="row">
-   <span>Competition</span><b>#LUB001</b>
+  <div class="card">
+    <h2>Live Competitions</h2>
+    <p class="muted">Choose a competition to view its bid report.</p>
+    <select id="competition">
+      <option value="">Loading competitions...</option>
+    </select>
+    <button onclick="loadCompetitions()">Refresh competitions</button>
   </div>
-  <div class="row">
-   <span>Starting bid</span><b>1 ETB</b>
+
+  <div class="card">
+    <h2>Live Bid Ranking</h2>
+    <p id="competitionTitle" class="muted">Select a competition.</p>
+    <div id="report" class="muted">Waiting for competition selection...</div>
+    <p id="message"></p>
+    <button onclick="loadReport()">Refresh report</button>
+    <p class="muted">Only accepted bids are included. Participant identities are not displayed.</p>
   </div>
- </div>
-
- <div class="card">
-  <h2>SUBMIT YOUR BID</h2>
-  <input id="bid" type="number" min="1" step="1"
-  placeholder="Enter bid amount (ETB)">
-  <button onclick="placeBid()">SUBMIT BID</button>
-  <p class="small" id="message">Demo only — no real payment or bid is processed.</p>
- </div>
-
- <div class="card">
-  <h2>LIVE BID ACTIVITY</h2>
-  <div id="activity">
-   <p class="small">No bids yet.</p>
-  </div>
- </div>
-
- <div class="card">
-  <h2>FINAL RESULT</h2>
-  <p id="result">Competition is not closed.</p>
- </div>
 </main>
 
 <script>
-let bids=[];
+const SUPABASE_URL = "https://czjbrrqeywnsaridiyqg.supabase.co";
+const SUPABASE_KEY = "sb_publishable_QCf_XuGMxQTh5BlKFSfpug_gYFpu8YW";
 
-function placeBid(){
- const input=document.getElementById("bid");
- const amount=Number(input.value);
- const message=document.getElementById("message");
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
- if(!Number.isInteger(amount)||amount<1){
-  message.textContent="Enter a valid whole number.";
-  return;
- }
+const competitionSelect = document.getElementById("competition");
+const reportBox = document.getElementById("report");
+const messageBox = document.getElementById("message");
 
- bids.push(amount);
- input.value="";
- message.textContent="Demo bid recorded on this device only.";
+async function loadCompetitions() {
+  competitionSelect.innerHTML = '<option value="">Loading...</option>';
+  messageBox.textContent = "";
 
- showActivity();
+  const { data, error } = await db
+    .from("competitions")
+    .select("id,title,description,status,bid_price,start_time,end_time")
+    .in("status", ["published", "active", "completed"])
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    competitionSelect.innerHTML = '<option value="">Could not load competitions</option>';
+    messageBox.textContent = error.message;
+    return;
+  }
+
+  competitionSelect.innerHTML = '<option value="">Choose a competition</option>';
+
+  data.forEach(item => {
+    const option = document.createElement("option");
+    option.value = item.id;
+    option.textContent = item.title + " — " + item.status;
+    competitionSelect.appendChild(option);
+  });
+
+  if (data.length === 0) {
+    messageBox.textContent = "No published competitions yet.";
+  }
 }
 
-function showActivity(){
- const activity=document.getElementById("activity");
- activity.innerHTML="";
+async function loadReport() {
+  const id = competitionSelect.value;
 
- bids.forEach((amount,index)=>{
-  const row=document.createElement("div");
-  row.className="row";
-  row.textContent=(index+1)+"  |  "+amount+" ETB  |  Recorded";
-  activity.appendChild(row);
- });
+  if (!id) {
+    reportBox.textContent = "Please select a competition.";
+    return;
+  }
+
+  reportBox.textContent = "Loading live report...";
+  messageBox.textContent = "";
+
+  const { data, error } = await db.rpc("lub_public_live_report", {
+    p_competition_id: Number(id)
+  });
+
+  if (error) {
+    reportBox.textContent = "Report could not be loaded.";
+    messageBox.textContent = error.message;
+    return;
+  }
+
+  const selected = competitionSelect.options[competitionSelect.selectedIndex];
+  document.getElementById("competitionTitle").textContent = selected.textContent;
+
+  if (!data || data.length === 0) {
+    reportBox.textContent = "No accepted bids have been reported yet.";
+    return;
+  }
+
+  reportBox.innerHTML = "";
+
+  data.forEach(item => {
+    const row = document.createElement("div");
+    row.className = "entry";
+
+    const amount = document.createElement("strong");
+    amount.textContent = item.bid_amount + " ETB";
+
+    const result = document.createElement("span");
+    result.textContent = item.total_entries + " " + item.bid_result;
+    result.className = item.bid_result === "UNIQUE" ? "unique" : "duplicate";
+
+    row.appendChild(amount);
+    row.appendChild(result);
+    reportBox.appendChild(row);
+  });
 }
 
-function calculateWinner(){
- const counts={};
- bids.forEach(b=>counts[b]=(counts[b]||0)+1);
- const unique=bids.filter(b=>counts[b]===1).sort((a,b)=>a-b);
- document.getElementById("result").textContent=
- unique.length? "Lowest unique bid: "+unique[0]+" ETB":"No unique bid — no winner.";
-}
+competitionSelect.addEventListener("change", loadReport);
+
+loadCompetitions();
+setInterval(() => {
+  if (competitionSelect.value) loadReport();
+}, 10000);
 </script>
 </body>
 </html>
