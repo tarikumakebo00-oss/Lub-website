@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUB | Live Competition</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#071426;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:22px;
+ text-align:center;
+ background:#102644;
+ border-bottom:2px solid #d6ad52;
+}
+.logo{font-size:32px;font-weight:bold;color:#e6bd62}
+main{max-width:600px;margin:auto;padding:18px}
+.card{
+ background:#102644;
+ padding:20px;
+ border-radius:14px;
+ margin:16px 0;
+ border:1px solid #29415f;
+}
+h2{color:#e6bd62}
+.price{font-size:38px;color:#e6bd62;font-weight:bold}
+input,button{
+ width:100%;padding:15px;margin-top:12px;
+ border-radius:8px;border:none;font-size:16px;
+}
+input{background:#fff;color:#111}
+button{
+ background:#d6ad52;color:#071426;
+ font-weight:bold;cursor:pointer;
+}
+button:disabled{opacity:.5}
+.row{
+ display:flex;justify-content:space-between;
+ padding:12px 0;border-bottom:1px solid #29415f;
+}
+.small{color:#aebbd0;font-size:13px}
+#activity{max-height:220px;overflow:auto}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">LUB</div>
+ <div>LOWEST UNIQUE BID</div>
+</header>
+
+<main>
+ <div class="card">
+  <h2>LIVE COMPETITION</h2>
+  <h3>Featured Product</h3>
+  <p class="small">Competition status: DEMO</p>
+  <div class="price">1 ETB+</div>
+  <p>Every bid must be a whole number starting from 1 Birr.</p>
+  <div class="row">
+   <span>Competition</span><b>#LUB001</b>
+  </div>
+  <div class="row">
+   <span>Starting bid</span><b>1 ETB</b>
+  </div>
+ </div>
+
+ <div class="card">
+  <h2>SUBMIT YOUR BID</h2>
+  <input id="bid" type="number" min="1" step="1"
+  placeholder="Enter bid amount (ETB)">
+  <button onclick="placeBid()">SUBMIT BID</button>
+  <p class="small" id="message">Demo only — no real payment or bid is processed.</p>
+ </div>
+
+ <div class="card">
+  <h2>LIVE BID ACTIVITY</h2>
+  <div id="activity">
+   <p class="small">No bids yet.</p>
+  </div>
+ </div>
+
+ <div class="card">
+  <h2>FINAL RESULT</h2>
+  <p id="result">Competition is not closed.</p>
+ </div>
+</main>
+
+<script>
+let bids=[];
+
+function placeBid(){
+ const input=document.getElementById("bid");
+ const amount=Number(input.value);
+ const message=document.getElementById("message");
+
+ if(!Number.isInteger(amount)||amount<1){
+  message.textContent="Enter a valid whole number.";
+  return;
+ }
+
+ bids.push(amount);
+ input.value="";
+ message.textContent="Demo bid recorded on this device only.";
+
+ showActivity();
+}
+
+function showActivity(){
+ const activity=document.getElementById("activity");
+ activity.innerHTML="";
+
+ bids.forEach((amount,index)=>{
+  const row=document.createElement("div");
+  row.className="row";
+  row.textContent=(index+1)+"  |  "+amount+" ETB  |  Recorded";
+  activity.appendChild(row);
+ });
+}
+
+function calculateWinner(){
+ const counts={};
+ bids.forEach(b=>counts[b]=(counts[b]||0)+1);
+ const unique=bids.filter(b=>counts[b]===1).sort((a,b)=>a-b);
+ document.getElementById("result").textContent=
+ unique.length? "Lowest unique bid: "+unique[0]+" ETB":"No unique bid — no winner.";
+}
+</script>
+</body>
+</html>
