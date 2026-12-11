@@ -133,7 +133,7 @@ async function loadReport() {
   reportBox.textContent = "Loading live report...";
   messageBox.textContent = "";
 
-  const { data, error } = await db.rpc("lub_public_live_report", {
+  const { data, error } = await db.rpc("lub_public_live_report_masked", {
     p_competition_id: Number(id)
   });
 
