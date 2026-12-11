@@ -13,3 +13,4 @@ async function loadLubProducts() {
 }
 
 loadLubProducts();
+console.log("LUB Supabase script loaded");
