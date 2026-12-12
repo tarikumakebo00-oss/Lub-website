@@ -222,14 +222,22 @@ $("#logoutBtn").addEventListener("click", async () => {
 
   showToast("You have logged out.");
   updateAccountDashboard();
-});async function updateAccountDashboard() {
+})
+async function updateAccountDashboard() {
   const accountSection = $("#myAccount");
   const accountBtn = $("#accountBtn");
   const loginBtn = $("#loginBtn");
   const registerBtn = $("#registerBtn");
 
-  const { data: { session } } =
+  const { data, error } =
     await window.lubSupabase.auth.getSession();
+
+  if (error) {
+    console.error(error);
+    return;
+  }
+
+  const session = data.session;
 
   if (session) {
     const user = session.user;
