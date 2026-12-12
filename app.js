@@ -6,8 +6,10 @@ function openModal(mode="register", product=""){
   $("#modalTitle").textContent=mode==="login"?"Log in to LUB":mode==="product"?"Product preview":"Create your LUB account";
   $("#modalText").textContent=mode==="product"?`${product} is a sample catalogue item. Competition details and paid bidding are not active in this prototype.`:"This is a demonstration interface. Account creation and paid bidding are not connected yet.";
   $("#nameLabel").style.display=mode==="login"?"none":"block";
-  $("#phoneLabel").style.display="block";
-  $("#modalSubmit").textContent=mode==="product"?"Got it":"Continue demo";
+  $("#phoneLabel").style.display=mode==="login"?"none":"block";
+$("#emailLabel").style.display="block";
+$("#passwordLabel").style.display="block";
+  $("#modalSubmit").textContent=mode==="product"?"Got it":"Continue";
   backdrop.classList.add("open");backdrop.setAttribute("aria-hidden","false");
 }
 function closeModal(){backdrop.classList.remove("open");backdrop.setAttribute("aria-hidden","true")}
@@ -27,7 +29,7 @@ $("#modalSubmit").addEventListener("click", async () => {
     return;
   }
 
-  if (mode === "Create Account") {
+  if (mode === "Create your LUB account") {") {
     if (!name || !phone || !email || password.length < 6) {
       showToast("Please complete all fields. Password must be at least 6 characters.");
       return;
