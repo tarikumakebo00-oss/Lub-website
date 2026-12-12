@@ -1,27 +1,81 @@
-const $ = (s)=>document.querySelector(s);
-const $$ = (s)=>document.querySelectorAll(s);
-const backdrop=$("#modalBackdrop"), toast=$("#toast");
-function showToast(message){toast.textContent=message;toast.classList.add("show");setTimeout(()=>toast.classList.remove("show"),2600)}
-function openModal(mode="register", product=""){
-  $("#modalTitle").textContent=mode==="login"?"Log in to LUB":mode==="product"?"Product preview":"Create your LUB account";
-  $("#modalText").textContent=mode==="product"?`${product} is a sample catalogue item. Competition details and paid bidding are not active in this prototype.`:"This is a demonstration interface. Account creation and paid bidding are not connected yet.";
-  $("#nameLabel").style.display=mode==="login"?"none":"block";
-  $("#phoneLabel").style.display=mode==="login"?"none":"block";
-$("#emailLabel").style.display="block";
-$("#passwordLabel").style.display="block";
-  $("#modalSubmit").textContent=mode==="product"?"Got it":"Continue";
-  backdrop.classList.add("open");backdrop.setAttribute("aria-hidden","false");
+
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => document.querySelectorAll(s);
+
+const backdrop = $("#modalBackdrop");
+const toast = $("#toast");
+
+function showToast(message) {
+  toast.textContent = message;
+  toast.classList.add("show");
+  setTimeout(() => toast.classList.remove("show"), 3000);
 }
-function closeModal(){backdrop.classList.remove("open");backdrop.setAttribute("aria-hidden","true")}
-$("#registerBtn").addEventListener("click",()=>openModal("register"));
-$("#loginBtn").addEventListener("click",()=>openModal("login"));
-$("#closeModal").addEventListener("click",closeModal);
-backdrop.addEventListener("click",e=>{if(e.target===backdrop)closeModal()});
+
+function normalizePhone(value) {
+  let phone = value.replace(/[\s()-]/g, "");
+
+  if (/^0[79]\d{8}$/.test(phone)) {
+    phone = "+251" + phone.substring(1);
+  }
+
+  return phone;
+}
+
+function openModal(mode = "register", product = "") {
+  const isLogin = mode === "login";
+  const isProduct = mode === "product";
+
+  $("#modalTitle").textContent = isLogin
+    ? "Log in to LUB"
+    : isProduct
+      ? "Product preview"
+      : "Create your LUB account";
+
+  $("#modalText").textContent = isProduct
+    ? `${product} is a sample catalogue item. Paid bidding is not active yet.`
+    : "Use your phone number and password to access LUB.";
+
+  $("#nameLabel").style.display = isLogin || isProduct ? "none" : "block";
+  $("#phoneLabel").style.display = isProduct ? "none" : "block";
+  $("#passwordLabel").style.display = isProduct ? "none" : "block";
+
+  const emailLabel = $("#emailLabel");
+  if (emailLabel) emailLabel.style.display = "none";
+
+  $("#modalSubmit").textContent = isProduct
+    ? "Got it"
+    : isLogin
+      ? "Log in"
+      : "Create account";
+
+  backdrop.dataset.mode = mode;
+  backdrop.classList.add("open");
+  backdrop.setAttribute("aria-hidden", "false");
+}
+
+function closeModal() {
+  backdrop.classList.remove("open");
+  backdrop.setAttribute("aria-hidden", "true");
+}
+
+$("#registerBtn").addEventListener("click", () => openModal("register"));
+$("#loginBtn").addEventListener("click", () => openModal("login"));
+$("#closeModal").addEventListener("click", closeModal);
+
+backdrop.addEventListener("click", (e) => {
+  if (e.target === backdrop) closeModal();
+});
+
 $("#modalSubmit").addEventListener("click", async () => {
-  const mode = $("#modalTitle").textContent;
+  const mode = backdrop.dataset.mode;
+
+  if (mode === "product") {
+    closeModal();
+    return;
+  }
+
   const name = $("#nameInput").value.trim();
-  const phone = $("#phoneInput").value.trim();
-  const email = $("#emailInput").value.trim();
+  const phone = normalizePhone($("#phoneInput").value.trim());
   const password = $("#passwordInput").value;
 
   if (!window.lubSupabase) {
@@ -29,53 +83,102 @@ $("#modalSubmit").addEventListener("click", async () => {
     return;
   }
 
-  if (mode === "Create your LUB account") {") {
-    if (!name || !phone || !email || password.length < 6) {
-      showToast("Please complete all fields. Password must be at least 6 characters.");
-      return;
-    }
+  if (!/^\+[1-9]\d{7,14}$/.test(phone)) {
+    showToast("Enter a valid phone number, e.g. +251911234567.");
+    return;
+  }
 
-    const { data, error } = await window.lubSupabase.auth.signUp({
-      email,
-      password,
-      options: {
-        data: {
-          full_name: name,
-          phone: phone
-        }
+  if (password.length < 6) {
+    showToast("Password must contain at least 6 characters.");
+    return;
+  }
+
+  const submitButton = $("#modalSubmit");
+  submitButton.disabled = true;
+
+  try {
+    if (mode === "register") {
+      if (!name) {
+        showToast("Please enter your full name.");
+        return;
       }
-    });
 
-    if (error) {
-      showToast(error.message);
-      return;
+      const { data, error } =
+        await window.lubSupabase.auth.signUp({
+          phone,
+          password,
+          options: {
+            data: {
+              full_name: name
+            }
+          }
+        });
+
+      if (error) throw error;
+
+      if (!data.session) {
+        showToast("Account created, but confirmation is still required. Check Supabase settings.");
+        return;
+      }
+
+      showToast("Your LUB account was created successfully!");
+      closeModal();
+
+    } else if (mode === "login") {
+      const { error } =
+        await window.lubSupabase.auth.signInWithPassword({
+          phone,
+          password
+        });
+
+      if (error) throw error;
+
+      showToast("Login successful!");
+      closeModal();
     }
 
-    showToast("Registration submitted. Check your email to confirm your account.");
-    closeModal();
-  } else {
-    const { error } = await window.lubSupabase.auth.signInWithPassword({
-      email,
-      password
-    });
-
-    if (error) {
-      showToast(error.message);
-      return;
-    }
-
-    showToast("Login successful.");
-    closeModal();
+  } catch (error) {
+    showToast(error.message || "Something went wrong.");
+  } finally {
+    submitButton.disabled = false;
   }
 });
-$$(".view-btn").forEach(btn=>btn.addEventListener("click",()=>openModal("product",btn.dataset.product)));
-$$(".filter").forEach(btn=>btn.addEventListener("click",()=>{
-  $$(".filter").forEach(b=>b.classList.remove("active"));btn.classList.add("active");
-  $$(".product-card").forEach(card=>card.style.display=(btn.dataset.filter==="all"||card.dataset.category===btn.dataset.filter)?"":"none");
-}));
-$("#language").addEventListener("change",e=>{
-  const lang=e.target.value;
-  $$("[data-en]").forEach(el=>{el.textContent=el.dataset[lang]||el.dataset.en});
-  showToast(lang==="am"?"የቋንቋ ማሳያ ተቀይሯል።":"Language changed.");
+
+$$(".view-btn").forEach((btn) => {
+  btn.addEventListener("click", () =>
+    openModal("product", btn.dataset.product)
+  );
 });
-$("#menuBtn").addEventListener("click",()=>showToast("Use the page sections below to explore the prototype."));
+
+$$(".filter").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    $$(".filter").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+
+    $$(".product-card").forEach((card) => {
+      card.style.display =
+        btn.dataset.filter === "all" ||
+        card.dataset.category === btn.dataset.filter
+          ? ""
+          : "none";
+    });
+  });
+});
+
+$("#language").addEventListener("change", (e) => {
+  const lang = e.target.value;
+
+  $$("[data-en]").forEach((el) => {
+    el.textContent = el.dataset[lang] || el.dataset.en;
+  });
+
+  showToast(
+    lang === "am"
+      ? "የቋንቋ ማሳያ ተቀይሯል።"
+      : "Language changed."
+  );
+});
+
+$("#menuBtn").addEventListener("click", () => {
+  showToast("Use the page sections below to explore LUB.");
+});
