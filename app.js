@@ -35,7 +35,9 @@ function openModal(mode = "register", product = "") {
     ? `${product} is a sample catalogue item. Paid bidding is not active yet.`
     : "Use your phone number and password to access LUB.";
 
-  $("#nameLabel").style.display = isLogin || isProduct ? "none" : "block";
+  $("#nameLabel").style.display =
+    isLogin || isProduct ? "none" : "block";
+
   $("#phoneLabel").style.display = isProduct ? "none" : "block";
   $("#passwordLabel").style.display = isProduct ? "none" : "block";
 
@@ -93,8 +95,8 @@ $("#modalSubmit").addEventListener("click", async () => {
     return;
   }
 
-  const submitButton = $("#modalSubmit");
-  submitButton.disabled = true;
+  const button = $("#modalSubmit");
+  button.disabled = true;
 
   try {
     if (mode === "register") {
@@ -103,33 +105,29 @@ $("#modalSubmit").addEventListener("click", async () => {
         return;
       }
 
-      const { data, error } =
-        await window.lubSupabase.auth.signUp({
-          phone,
-          password,
-          options: {
-            data: {
-              full_name: name
-            }
-          }
-        });
+      const { data, error } = await window.lubSupabase.auth.signUp({
+        phone,
+        password,
+        options: {
+          data: { full_name: name }
+        }
+      });
 
       if (error) throw error;
 
       if (!data.session) {
-        showToast("Account created, but confirmation is still required. Check Supabase settings.");
+        showToast("Account created, but confirmation may still be required.");
         return;
       }
 
-      showToast("Your LUB account was created successfully!");
+      showToast("LUB account created successfully!");
       closeModal();
 
     } else if (mode === "login") {
-      const { error } =
-        await window.lubSupabase.auth.signInWithPassword({
-          phone,
-          password
-        });
+      const { error } = await window.lubSupabase.auth.signInWithPassword({
+        phone,
+        password
+      });
 
       if (error) throw error;
 
@@ -140,7 +138,7 @@ $("#modalSubmit").addEventListener("click", async () => {
   } catch (error) {
     showToast(error.message || "Something went wrong.");
   } finally {
-    submitButton.disabled = false;
+    button.disabled = false;
   }
 });
 
@@ -173,9 +171,7 @@ $("#language").addEventListener("change", (e) => {
   });
 
   showToast(
-    lang === "am"
-      ? "የቋንቋ ማሳያ ተቀይሯል።"
-      : "Language changed."
+    lang === "am" ? "የቋንቋ ማሳያ ተቀይሯል።" : "Language changed."
   );
 });
 
