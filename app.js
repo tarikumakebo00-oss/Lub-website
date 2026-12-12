@@ -219,4 +219,35 @@ $("#logoutBtn").addEventListener("click", async () => {
 
   showToast("You have logged out.");
   updateAccountDashboard();
-});
+});async function updateAccountDashboard() {
+  const accountSection = $("#myAccount");
+  const accountBtn = $("#accountBtn");
+  const loginBtn = $("#loginBtn");
+  const registerBtn = $("#registerBtn");
+
+  const { data: { session } } =
+    await window.lubSupabase.auth.getSession();
+
+  if (session) {
+    const user = session.user;
+
+    $("#accountName").textContent =
+      user.user_metadata?.full_name || "Not provided";
+
+    $("#accountPhone").textContent =
+      user.phone || "Not provided";
+
+    $("#accountStatus").textContent = "Registered";
+
+    accountSection.hidden = false;
+    accountBtn.style.display = "inline-flex";
+    loginBtn.style.display = "none";
+    registerBtn.style.display = "none";
+
+  } else {
+    accountSection.hidden = true;
+    accountBtn.style.display = "none";
+    loginBtn.style.display = "inline-flex";
+    registerBtn.style.display = "inline-flex";
+  }
+}
