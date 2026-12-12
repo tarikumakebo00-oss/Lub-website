@@ -15,7 +15,57 @@ $("#registerBtn").addEventListener("click",()=>openModal("register"));
 $("#loginBtn").addEventListener("click",()=>openModal("login"));
 $("#closeModal").addEventListener("click",closeModal);
 backdrop.addEventListener("click",e=>{if(e.target===backdrop)closeModal()});
-$("#modalSubmit").addEventListener("click",()=>{closeModal();showToast("Demo only — account services are not connected yet.")});
+$("#modalSubmit").addEventListener("click", async () => {
+  const mode = $("#modalTitle").textContent;
+  const name = $("#nameInput").value.trim();
+  const phone = $("#phoneInput").value.trim();
+  const email = $("#emailInput").value.trim();
+  const password = $("#passwordInput").value;
+
+  if (!window.lubSupabase) {
+    showToast("Supabase connection is unavailable.");
+    return;
+  }
+
+  if (mode === "Create Account") {
+    if (!name || !phone || !email || password.length < 6) {
+      showToast("Please complete all fields. Password must be at least 6 characters.");
+      return;
+    }
+
+    const { data, error } = await window.lubSupabase.auth.signUp({
+      email,
+      password,
+      options: {
+        data: {
+          full_name: name,
+          phone: phone
+        }
+      }
+    });
+
+    if (error) {
+      showToast(error.message);
+      return;
+    }
+
+    showToast("Registration submitted. Check your email to confirm your account.");
+    closeModal();
+  } else {
+    const { error } = await window.lubSupabase.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    if (error) {
+      showToast(error.message);
+      return;
+    }
+
+    showToast("Login successful.");
+    closeModal();
+  }
+});
 $$(".view-btn").forEach(btn=>btn.addEventListener("click",()=>openModal("product",btn.dataset.product)));
 $$(".filter").forEach(btn=>btn.addEventListener("click",()=>{
   $$(".filter").forEach(b=>b.classList.remove("active"));btn.classList.add("active");
