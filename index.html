@@ -52,7 +52,12 @@
 
 <footer><a class="brand footer-brand" href="#"><span class="brand-mark">LUB</span><span><b>LUB ETHIOPIA</b><small>LOWEST UNIQUE BID</small></span></a><p>Bid Smart. Win Fair.</p><small>© 2026 LUB. Proposed brand identity. All rights reserved.</small><div class="footer-links"><a href="#how">How it works</a><a href="#products">Products</a><a href="mailto:hello@example.com">Contact (placeholder)</a></div></footer>
 
-<div class="modal-backdrop" id="modalBackdrop" aria-hidden="true"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="close-modal" id="closeModal" aria-label="Close">×</button><div class="eyebrow dark">LUB ETHIOPIA</div><h2 id="modalTitle">Welcome to LUB</h2><p id="modalText">This is a demonstration interface. Account creation and paid bidding are not connected yet.</p><label id="nameLabel">Full name<input id="nameInput" placeholder="Your name"></label><label id="phoneLabel">Mobile number<input id="phoneInput" placeholder="+251 9XX XXX XXX" inputmode="tel"></label><button class="gold-btn modal-submit" id="modalSubmit">Continue demo</button><small class="modal-note">Demo only. Do not enter real personal or payment information.</small></div></div>
+<div class="modal-backdrop" id="modalBackdrop" aria-hidden="true"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="close-modal" id="closeModal" aria-label="Close">×</button><div class="eyebrow dark">LUB ETHIOPIA</div><h2 id="modalTitle">Welcome to LUB</h2><p id="modalText">This is a demonstration interface. Account creation and paid bidding are not connected yet.</p><label id="nameLabel">Full name<input id="nameInput" placeholder="Your name"></label><label id="phoneLabel">Mobile number<input id="phoneInput" placeholder="+251 9XX XXX XXX" inputmode="tel"></label> <label id="emailLabel">Email address
+<input id="emailInput" type="email" placeholder="Enter your email" required>
+</label>
+<label id="passwordLabel">Password
+<input id="passwordInput" type="password" placeholder="Create a password" minlength="6" required>
+</label><button class="gold-btn modal-submit" id="modalSubmit">Continue demo</button><small class="modal-note">Demo only. Do not enter real personal or payment information.</small></div></div>
 <div class="toast" id="toast" role="status"></div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase.js"></script>
