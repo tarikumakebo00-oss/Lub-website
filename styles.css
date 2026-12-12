@@ -81,3 +81,42 @@
     border-radius:5px !important;
   }
 }
+@media(max-width:620px){
+  .topbar{
+    height:auto !important;
+    min-height:0 !important;
+    padding:10px 12px !important;
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:stretch !important;
+    gap:8px !important;
+  }
+
+  .brand{
+    justify-content:center !important;
+  }
+
+  .brand-mark{
+    font-size:18px !important;
+  }
+
+  .brand b{
+    font-size:12px !important;
+  }
+
+  .brand small{
+    font-size:9px !important;
+  }
+
+  .top-actions{
+    display:flex !important;
+    justify-content:center !important;
+    gap:6px !important;
+  }
+
+  #accountBtn,#loginBtn,#registerBtn{
+    font-size:11px !important;
+    padding:7px 10px !important;
+    height:32px !important;
+  }
+}
