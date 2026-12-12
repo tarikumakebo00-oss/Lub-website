@@ -61,6 +61,9 @@ function closeModal() {
 }
 
 $("#registerBtn").addEventListener("click", () => openModal("register"));
+$("#accountBtn").addEventListener("click", () => {
+  $("#myAccount").scrollIntoView({ behavior: "smooth" });
+});
 $("#loginBtn").addEventListener("click", () => openModal("login"));
 $("#closeModal").addEventListener("click", closeModal);
 
