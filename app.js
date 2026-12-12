@@ -178,3 +178,45 @@ $("#language").addEventListener("change", (e) => {
 $("#menuBtn").addEventListener("click", () => {
   showToast("Use the page sections below to explore LUB.");
 });
+
+
+async function updateAccountDashboard() {
+  const accountSection = $("#myAccount");
+
+  const { data: { session } } =
+    await window.lubSupabase.auth.getSession();
+
+  if (session) {
+    const user = session.user;
+
+    $("#accountName").textContent =
+      user.user_metadata?.full_name || "Not provided";
+
+    $("#accountPhone").textContent =
+      user.phone || "Not provided";
+
+    $("#accountStatus").textContent = "Registered";
+
+    accountSection.hidden = false;
+  } else {
+    accountSection.hidden = true;
+  }
+}
+
+updateAccountDashboard();
+
+window.lubSupabase.auth.onAuthStateChange(() => {
+  updateAccountDashboard();
+});
+
+$("#logoutBtn").addEventListener("click", async () => {
+  const { error } = await window.lubSupabase.auth.signOut();
+
+  if (error) {
+    showToast(error.message);
+    return;
+  }
+
+  showToast("You have logged out.");
+  updateAccountDashboard();
+});
