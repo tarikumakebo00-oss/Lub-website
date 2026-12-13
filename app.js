@@ -272,7 +272,7 @@ async function loadActiveCompetitions() {
       products (
         id,
         name,
-        price,
+        estimated_value,
         description,
         image_url
       )
