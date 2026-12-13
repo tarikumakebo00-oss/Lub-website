@@ -311,3 +311,27 @@ async function loadActiveCompetitions() {
 }
 
 loadActiveCompetitions();
+function updateCompetitionCountdowns() {
+  document.querySelectorAll(".countdown").forEach((timer) => {
+    const endTime = new Date(timer.dataset.end).getTime();
+    const remaining = endTime - Date.now();
+
+    if (remaining <= 0) {
+      timer.innerHTML = "<div class='countdown-label'>COMPETITION CLOSED</div>";
+      return;
+    }
+
+    const days = Math.floor(remaining / 86400000);
+    const hours = Math.floor((remaining % 86400000) / 3600000);
+    const minutes = Math.floor((remaining % 3600000) / 60000);
+    const seconds = Math.floor((remaining % 60000) / 1000);
+
+    timer.querySelector(".days").textContent = String(days).padStart(2, "0");
+    timer.querySelector(".hours").textContent = String(hours).padStart(2, "0");
+    timer.querySelector(".minutes").textContent = String(minutes).padStart(2, "0");
+    timer.querySelector(".seconds").textContent = String(seconds).padStart(2, "0");
+  });
+}
+
+updateCompetitionCountdowns();
+setInterval(updateCompetitionCountdowns, 1000);
