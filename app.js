@@ -309,7 +309,7 @@ async function loadActiveCompetitions() {
 
     <p>Closes: ${new Date(competition.end_time).toLocaleString()}</p>
   </div>
-`).join("");
+`).join("");}
 loadActiveCompetitions();
 function updateCompetitionCountdowns() {
   document.querySelectorAll(".countdown").forEach((timer) => {
