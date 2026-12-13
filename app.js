@@ -219,6 +219,9 @@ async function updateAccountDashboard() {
   const session = data.session;
 
   if (session) {
+document.querySelector("header").style.display = "none";
+document.querySelector("footer").style.display = "none";
+document.querySelector("#publicHome").style.display = "none";
 $("#publicHome").hidden = true;
 $("#publicHeader").hidden = true;
 $("#publicFooter").hidden = true;
