@@ -253,3 +253,52 @@ $("#publicFooter").hidden = false;
     registerBtn.style.display = "inline-flex";
   }
 }
+async function loadActiveCompetitions() {
+  const container = $("#activeCompetitionList");
+
+  container.innerHTML = "<p>Loading competitions...</p>";
+
+  const { data, error } = await window.lubSupabase
+    .from("competitions")
+    .select(`
+      id,
+      product_id,
+      title,
+      description,
+      start_time,
+      end_time,
+      status,
+      bid_price,
+      products (
+        id,
+        name,
+        price,
+        description,
+        image_url
+      )
+    `)
+    .eq("status", "active");
+
+  if (error) {
+    console.error(error);
+    container.innerHTML = "<p>Unable to load competitions.</p>";
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    container.innerHTML = "<p>No active competitions right now.</p>";
+    return;
+  }
+
+  container.innerHTML = data.map((competition) => `
+    <div class="competition-item">
+      <h4>${competition.title || "LUB Competition"}</h4>
+      <p>${competition.products?.name || "Product information unavailable"}</p>
+      <p>Entry fee: ${competition.bid_price} ETB</p>
+      <p>${competition.description || ""}</p>
+      <p>Closes: ${new Date(competition.end_time).toLocaleString()}</p>
+    </div>
+  `).join("");
+}
+
+loadActiveCompetitions();
