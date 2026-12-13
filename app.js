@@ -239,6 +239,7 @@ $("#publicFooter").hidden = true;
 
   } else {
 $("#publicHome").hidden = false;
+$("#publicHeader").hidden = false;
 $("#publicFooter").hidden = false;
    accountSection.hidden = true;
     accountBtn.style.display = "none";
