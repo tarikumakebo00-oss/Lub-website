@@ -291,25 +291,25 @@ async function loadActiveCompetitions() {
   }
 
   container.innerHTML = data.map((competition) => `
-    <div class="competition-item">
-      <h4>${competition.title || "LUB Competition"}</h4>
-      <p>${competition.products?.name || "Product information unavailable"}</p>
-      <p>Entry fee: ${competition.bid_price} ETB</p>
-      <p>${competition.description || ""}</p>
-      <p>Closes: ${new <div class="countdown"
-     data-end="${competition.end_time}">
-  <div class="countdown-label">TIME REMAINING</div>
-  <div class="countdown-clock">
-    <div><strong class="days">00</strong><span>DAYS</span></div>
-    <div><strong class="hours">00</strong><span>HOURS</span></div>
-    <div><strong class="minutes">00</strong><span>MINUTES</span></div>
-    <div><strong class="seconds">00</strong><span>SECONDS</span></div>
-  </div>
-</div>
-    </div>
-  `).join("");
-}
+  <div class="competition-item">
+    <h4>${competition.title || "LUB Competition"}</h4>
+    <p>${competition.products?.name || "Product information unavailable"}</p>
+    <p>Entry fee: ${competition.bid_price} ETB</p>
+    <p>${competition.description || ""}</p>
 
+    <div class="countdown" data-end="${competition.end_time}">
+      <div class="countdown-label">TIME REMAINING</div>
+      <div class="countdown-clock">
+        <div><strong class="days">00</strong><span>DAYS</span></div>
+        <div><strong class="hours">00</strong><span>HOURS</span></div>
+        <div><strong class="minutes">00</strong><span>MINUTES</span></div>
+        <div><strong class="seconds">00</strong><span>SECONDS</span></div>
+      </div>
+    </div>
+
+    <p>Closes: ${new Date(competition.end_time).toLocaleString()}</p>
+  </div>
+`).join("");
 loadActiveCompetitions();
 function updateCompetitionCountdowns() {
   document.querySelectorAll(".countdown").forEach((timer) => {
