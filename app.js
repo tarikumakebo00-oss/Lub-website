@@ -294,6 +294,7 @@ async function loadActiveCompetitions() {
   <div class="competition-item">
     <h4>${competition.title || "LUB Competition"}</h4>
     <p>${competition.products?.name || "Product information unavailable"}</p>
+<p>Estimated value: ${competition.products?.estimated_value ?? "Not available"} ETB</p>
     <p>Entry fee: ${competition.bid_price} ETB</p>
     <p>${competition.description || ""}</p>
 
