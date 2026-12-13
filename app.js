@@ -279,9 +279,9 @@ async function loadActiveCompetitions() {
     `)
     .eq("status", "active");
 
-  if (error) {
-    console.error(error);
-    container.innerHTML = "<p>Unable to load competitions.</p>";
+ if (error) {
+    console.error("Competition loading error:", error);
+    container.innerHTML = `<p>Error: ${error.message}</p>`;
     return;
   }
 
