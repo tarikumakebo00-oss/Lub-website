@@ -659,3 +659,73 @@ footer > small { color: #91a0b1; font-size: 8px; }
   .top-actions { gap: 3px; }
   #accountBtn, #loginBtn, #registerBtn { padding: 5px; font-size: 8px; }
 }
+/* LUB DIGITAL COUNTDOWN */
+.countdown {
+  background: linear-gradient(135deg, #102440, #183b60);
+  border: 2px solid #d5ac58;
+  border-radius: 14px;
+  padding: 18px;
+  margin: 16px 0;
+  text-align: center;
+}
+
+.countdown-label {
+  color: #e7c779;
+  font-weight: 800;
+  letter-spacing: 3px;
+  margin-bottom: 14px;
+}
+
+.countdown-clock {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.countdown-clock div {
+  background: #091a2d;
+  border-radius: 9px;
+  padding: 12px 4px;
+  border: 1px solid #365777;
+}
+
+.countdown-clock strong {
+  display: block;
+  font-size: 27px;
+  font-weight: 800;
+  font-family: monospace;
+}
+
+.countdown-clock div:nth-child(1) strong {
+  color: #e7c779;
+}
+
+.countdown-clock div:nth-child(2) strong {
+  color: #55c8ff;
+}
+
+.countdown-clock div:nth-child(3) strong {
+  color: #65e6b1;
+}
+
+.countdown-clock div:nth-child(4) strong {
+  color: #ff8b72;
+}
+
+.countdown-clock span {
+  display: block;
+  color: #ffffff;
+  font-size: 9px;
+  margin-top: 5px;
+  letter-spacing: 1px;
+}
+
+@media (max-width: 400px) {
+  .countdown-clock {
+    gap: 5px;
+  }
+
+  .countdown-clock strong {
+    font-size: 21px;
+  }
+}
