@@ -241,6 +241,9 @@ $("#publicFooter").hidden = true;
     registerBtn.style.display = "none";
 
   } else {
+document.querySelector("header").style.display = "flex";
+document.querySelector("footer").style.display = "flex";
+document.querySelector("#publicHome").style.display = "";
 $("#publicHome").hidden = false;
 $("#publicHeader").hidden = false;
 $("#publicFooter").hidden = false;
