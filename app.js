@@ -293,6 +293,9 @@ async function loadActiveCompetitions() {
   container.innerHTML = data.map((competition) => `
   <div class="competition-item">
     <h4>${competition.title || "LUB Competition"}</h4>
+${competition.products?.image_url
+  ? `<img src="${competition.products.image_url}" alt="${competition.products.name}" class="competition-image">`
+  : ""}
     <p>${competition.products?.name || "Product information unavailable"}</p>
 <p>Estimated value: ${competition.products?.estimated_value ?? "Not available"} ETB</p>
     <p>Entry fee: ${competition.bid_price} ETB</p>
