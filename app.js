@@ -183,28 +183,7 @@ $("#menuBtn").addEventListener("click", () => {
 });
 
 
-async function updateAccountDashboard() {
-  const accountSection = $("#myAccount");
 
-  const { data: { session } } =
-    await window.lubSupabase.auth.getSession();
-
-  if (session) {
-    const user = session.user;
-
-    $("#accountName").textContent =
-      user.user_metadata?.full_name || "Not provided";
-
-    $("#accountPhone").textContent =
-      user.phone || "Not provided";
-
-    $("#accountStatus").textContent = "Registered";
-
-    accountSection.hidden = false;
-  } else {
-    accountSection.hidden = true;
-  }
-}
 
 updateAccountDashboard();
 
