@@ -729,3 +729,12 @@ footer > small { color: #91a0b1; font-size: 8px; }
     font-size: 21px;
   }
 }
+.competition-image {
+  width: 100%;
+  max-height: 240px;
+  object-fit: contain;
+  background: #ffffff;
+  border-radius: 12px;
+  margin: 12px 0;
+  display: block;
+}
