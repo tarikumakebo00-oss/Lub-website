@@ -256,7 +256,8 @@ async function updateAccountDashboard() {
     registerBtn.style.display = "none";
 
   } else {
-    accountSection.hidden = true;
+$("#publicHome").hidden = false;
+   accountSection.hidden = true;
     accountBtn.style.display = "none";
     loginBtn.style.display = "inline-flex";
     registerBtn.style.display = "inline-flex";
