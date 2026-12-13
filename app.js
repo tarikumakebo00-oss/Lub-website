@@ -220,6 +220,7 @@ async function updateAccountDashboard() {
 
   if (session) {
 $("#publicHome").hidden = true;
+$("#publicFooter").hidden = true;
     const user = session.user;
 
     $("#accountName").textContent =
