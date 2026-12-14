@@ -316,7 +316,7 @@ ${competition.products?.image_url
     <p>Closes: ${new Date(competition.end_time).toLocaleString()}</p>
   </div>
 `).join("");}
-loadActiveCompetitions();
+loadActiveCompetitions("#publicActiveCompetitionList");
 function updateCompetitionCountdowns() {
   document.querySelectorAll(".countdown").forEach((timer) => {
     const endTime = new Date(timer.dataset.end).getTime();
