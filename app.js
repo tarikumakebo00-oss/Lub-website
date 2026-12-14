@@ -255,7 +255,7 @@ $("#publicFooter").hidden = false;
     registerBtn.style.display = "inline-flex";
   }
 }
-async function loadActiveCompetitions() {
+async function loadActiveCompetitions(target = "#activeCompetitionList") {
   const container = $("#activeCompetitionList");
 
   container.innerHTML = "<p>Loading competitions...</p>";
