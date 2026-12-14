@@ -341,3 +341,62 @@ function updateCompetitionCountdowns() {
 
 updateCompetitionCountdowns();
 setInterval(updateCompetitionCountdowns, 1000);
+/* =================================
+   LUB PUBLIC COMPETITION RESULTS
+================================= */
+
+async function loadPublicCompetitionResults() {
+  const resultsContainer = document.querySelector("#winners .result-panel");
+
+  if (!resultsContainer) return;
+
+  resultsContainer.innerHTML = "<p>Loading competition results...</p>";
+
+  try {
+    const { data, error } = await window.lubSupabase
+      .rpc("lub_public_competition_results");
+
+    if (error) throw error;
+
+    if (!data || data.length === 0) {
+      resultsContainer.innerHTML = `
+        <div class="result-lock">⌑</div>
+        <b>No completed results yet</b>
+        <span>Verified competition results will appear here after competitions close.</span>
+      `;
+      return;
+    }
+
+    resultsContainer.innerHTML = data.map(result => `
+      <div class="result-item">
+        <h3>${escapeHTML(result.competition_title)}</h3>
+        <p>Product: ${escapeHTML(result.product_name || "LUB Product")}</p>
+        ${result.product_image_url
+          ? `<img src="${escapeHTML(result.product_image_url)}" alt="Competition product">`
+          : ""}
+        <p>Winning bid: ${Number(result.winning_bid_amount).toFixed(2)} ETB</p>
+        <p>Winner: ${escapeHTML(result.winner_display_name || "Verified identity pending")}</p>
+        <p>Announced: ${result.announced_at
+          ? new Date(result.announced_at).toLocaleDateString()
+          : "Not available"}</p>
+      </div>
+    `).join("");
+
+  } catch (error) {
+    console.error("Results loading error:", error);
+    resultsContainer.innerHTML =
+      "<p>Unable to load competition results. Please try again later.</p>";
+  }
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, character => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[character]);
+}
+
+loadPublicCompetitionResults();
