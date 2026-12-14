@@ -341,4 +341,3 @@ function updateCompetitionCountdowns() {
 
 updateCompetitionCountdowns();
 setInterval(updateCompetitionCountdowns, 1000);
-loadPublicCompetitionResults();
