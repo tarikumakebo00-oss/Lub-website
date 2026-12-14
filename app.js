@@ -367,20 +367,40 @@ async function loadPublicCompetitionResults() {
       return;
     }
 
-    resultsContainer.innerHTML = data.map(result => `
-      <div class="result-item">
-        <h3>${escapeHTML(result.competition_title)}</h3>
-        <p>Product: ${escapeHTML(result.product_name || "LUB Product")}</p>
-        ${result.product_image_url
-          ? `<img src="${escapeHTML(result.product_image_url)}" alt="Competition product">`
-          : ""}
-        <p>Winning bid: ${Number(result.winning_bid_amount).toFixed(2)} ETB</p>
-        <p>Winner: ${escapeHTML(result.winner_display_name || "Verified identity pending")}</p>
-        <p>Announced: ${result.announced_at
-          ? new Date(result.announced_at).toLocaleDateString()
-          : "Not available"}</p>
-      </div>
-    `).join("");
+    
+resultsContainer.innerHTML = data.map(result => `
+  <div class="result-item">
+    <div class="winner-badge">🏆 VERIFIED WINNER</div>
+
+    <h3>${escapeHTML(result.competition_title)}</h3>
+
+    ${result.product_image_url
+      ? `<img src="${escapeHTML(result.product_image_url)}" alt="Competition product">`
+      : ""}
+
+    <p><strong>Product:</strong>
+      ${escapeHTML(result.product_name || "LUB Product")}
+    </p>
+
+    <div class="winning-amount">
+      <span>WINNING BID</span>
+      <strong>${Number(result.winning_bid_amount).toFixed(2)} ETB</strong>
+    </div>
+
+    <p><strong>Winner:</strong>
+      <span class="winner-name">
+        ${escapeHTML(result.winner_display_name || "Verified identity pending")}
+      </span>
+    </p>
+
+    <p><strong>Announced:</strong>
+      ${result.announced_at
+        ? new Date(result.announced_at).toLocaleDateString()
+        : "Not available"}
+    </p>
+  </div>
+`).join("");
+
 
   } catch (error) {
     console.error("Results loading error:", error);
