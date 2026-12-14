@@ -907,3 +907,46 @@ footer > small { color: #91a0b1; font-size: 8px; }
   color: #a77b25;
   font-weight: 800;
 }
+
+/* PREMIUM WINNER BADGE AND BID AMOUNT */
+
+#winners .winner-badge {
+  display: inline-block;
+  background: #d5ac58;
+  color: #102440;
+  padding: 9px 16px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 16px;
+}
+
+#winners .winning-amount {
+  background: #102440;
+  border: 1px solid #d5ac58;
+  border-radius: 14px;
+  padding: 16px;
+  margin: 18px 0;
+  text-align: center;
+}
+
+#winners .winning-amount span {
+  display: block;
+  color: #e7c779;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+#winners .winning-amount strong {
+  display: block;
+  color: #ffffff;
+  font-size: 25px;
+  margin-top: 7px;
+}
+
+#winners .winner-name {
+  color: #a77b25;
+  font-weight: 800;
+}
