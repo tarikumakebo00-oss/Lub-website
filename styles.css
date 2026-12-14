@@ -869,3 +869,41 @@ footer > small { color: #91a0b1; font-size: 8px; }
   margin: 12px 0;
   background: #f5f5f5;
 }
+/* PREMIUM WINNER RESULTS CARD */
+
+#winners .result-item {
+  width: 100%;
+  box-sizing: border-box;
+  background: linear-gradient(145deg, #ffffff, #f5f1e7);
+  border: 1px solid #d5ac58;
+  border-radius: 18px;
+  padding: 22px;
+  margin: 12px 0;
+  box-shadow: 0 8px 24px rgba(16, 36, 64, 0.12);
+}
+
+#winners .result-item h3 {
+  color: #102440;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+#winners .result-item p {
+  color: #183553;
+  font-size: 14px;
+}
+
+#winners .result-item p strong {
+  color: #a77b25;
+}
+
+#winners .result-item img {
+  border: 1px solid #e2d3ad;
+  padding: 8px;
+  background: #ffffff;
+}
+
+#winners .result-item .winner-name {
+  color: #a77b25;
+  font-weight: 800;
+}
