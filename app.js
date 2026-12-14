@@ -256,7 +256,7 @@ $("#publicFooter").hidden = false;
   }
 }
 async function loadActiveCompetitions(target = "#activeCompetitionList") {
-  const container = $("#activeCompetitionList");
+  const container = document.querySelector(target);
 
   container.innerHTML = "<p>Loading competitions...</p>";
 
