@@ -314,7 +314,11 @@ ${competition.products?.image_url
     </div>
 
     <p>Closes: ${new Date(competition.end_time).toLocaleString()}</p>
-<button class="view-competition-btn" data-competition="${competition.id}">
+<button
+  class="view-competition-btn"
+  data-competition="${competition.id}"
+  data-start="${competition.start_time}"
+  data-status="${competition.status}">
   View Competition Details
 </button>
   </div>
