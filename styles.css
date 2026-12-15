@@ -972,6 +972,57 @@ footer > small { color: #91a0b1; font-size: 8px; }
   border-radius: 18px;
   position: relative;
 }
+/* LUB PREMIUM COMPETITION DETAILS */
+
+#competitionDetailsModal {
+  background: rgba(8, 20, 38, 0.88);
+  backdrop-filter: blur(5px);
+}
+
+#competitionDetailsModal .modal-content {
+  background: linear-gradient(145deg, #ffffff, #f5f1e7);
+  border: 2px solid #d5ac58;
+  border-radius: 22px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+  max-width: 520px;
+  padding: 25px;
+}
+
+#competitionDetailsContent h2 {
+  color: #d5ac58;
+  background: #102440;
+  padding: 18px;
+  border-radius: 12px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+#competitionDetailsContent h4 {
+  color: #102440;
+  font-size: 23px;
+  margin: 18px 0;
+}
+
+#competitionDetailsContent p {
+  color: #183553;
+  font-size: 15px;
+  line-height: 1.8;
+  border-bottom: 1px solid #e8dfca;
+  padding: 8px 0;
+}
+
+#competitionDetailsContent img {
+  border: 2px solid #d5ac58;
+  border-radius: 15px;
+  background: #ffffff;
+  padding: 8px;
+}
+
+#closeCompetitionDetails {
+  background: #d5ac58;
+  color: #102440;
+  font-weight: bold;
+}
 
 #closeCompetitionDetails {
   position: absolute;
