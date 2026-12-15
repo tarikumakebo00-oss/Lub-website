@@ -338,6 +338,14 @@ document.addEventListener("click", function (event) {
       ${card.querySelectorAll("p")[2]?.outerHTML || ""}
       ${card.querySelectorAll("p")[3]?.outerHTML || ""}
       <p><strong>Competition ID:</strong> ${button.dataset.competition}</p>
+<h3>Competition Rules / የውድድር ሕጎች</h3>
+
+<ul>
+  <li>Lowest unique bid wins. / ዝቅተኛው ልዩ ጨረታ ያሸንፋል።</li>
+  <li>Duplicate bids do not qualify. / ተመሳሳይ ጨረታዎች አያሸንፉም።</li>
+  <li>Results are announced after closing. / ውጤቱ ከውድድሩ መዝጊያ በኋላ ይገለጻል።</li>
+  <li>Winner identity is revealed after verification. / አሸናፊው ከማረጋገጫ በኋላ ይፋ ይሆናል።</li>
+</ul>
     `;
 
     modal.style.display = "block";
