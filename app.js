@@ -322,15 +322,32 @@ ${competition.products?.image_url
 document.addEventListener("click", function (event) {
   const button = event.target.closest(".view-competition-btn");
 
-  if (!button) return;
+  if (button) {
+    const card = button.closest(".competition-item");
+    const modal = document.querySelector("#competitionDetailsModal");
+    const content = document.querySelector("#competitionDetailsContent");
 
-  const competitionId = button.dataset.competition;
+    content.innerHTML = `
+      <h2>Competition Details</h2>
+      ${card.querySelector("img")
+        ? `<img src="${card.querySelector("img").src}" style="width:100%;max-height:220px;object-fit:contain;">`
+        : ""}
+      ${card.querySelector("h4")?.outerHTML || ""}
+      ${card.querySelectorAll("p")[0]?.outerHTML || ""}
+      ${card.querySelectorAll("p")[1]?.outerHTML || ""}
+      ${card.querySelectorAll("p")[2]?.outerHTML || ""}
+      ${card.querySelectorAll("p")[3]?.outerHTML || ""}
+      <p><strong>Competition ID:</strong> ${button.dataset.competition}</p>
+    `;
 
-  const competition = button.closest(".competition-item");
+    modal.style.display = "block";
+    return;
+  }
 
-  const details = competition.innerHTML;
-
-  alert("Competition details are ready for ID: " + competitionId);
+  if (event.target.id === "closeCompetitionDetails" ||
+      event.target.id === "competitionDetailsModal") {
+    document.querySelector("#competitionDetailsModal").style.display = "none";
+  }
 });
 loadActiveCompetitions("#publicActiveCompetitionList");
 function updateCompetitionCountdowns() {
