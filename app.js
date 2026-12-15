@@ -294,6 +294,7 @@ async function loadActiveCompetitions(target = "#activeCompetitionList") {
 
   container.innerHTML = data.map((competition) => `
   <div class="competition-item">
+<div class="featured-label">★ FEATURED COMPETITION</div>
     <h4>${competition.title || "LUB Competition"}</h4>
 ${competition.products?.image_url
   ? `<img src="${competition.products.image_url}" alt="${competition.products.name}" class="competition-image">`
