@@ -1115,3 +1115,13 @@ footer > small { color: #91a0b1; font-size: 8px; }
   font-weight: 800;
   color: #e7c779;
 }
+#publicCompetitions .competition-item:first-child .view-competition-btn {
+  background: linear-gradient(135deg, #e7c779, #d5ac58);
+  color: #102440;
+  font-size: 16px;
+  font-weight: 800;
+  padding: 16px;
+  border-radius: 30px;
+  border: 2px solid #e7c779;
+  box-shadow: 0 5px 15px rgba(213, 172, 88, .3);
+}
