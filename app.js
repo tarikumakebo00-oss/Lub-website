@@ -342,6 +342,21 @@ document.addEventListener("click", function (event) {
       ${card.querySelectorAll("p")[2]?.outerHTML || ""}
       ${card.querySelectorAll("p")[3]?.outerHTML || ""}
       <p><strong>Competition ID:</strong> ${button.dataset.competition}</p>
+<p><strong>Start Time:</strong>
+  ${button.dataset.start
+    ? new Date(button.dataset.start).toLocaleString()
+    : "Not announced"}
+</p>
+
+<p><strong>የመጀመሪያ ጊዜ:</strong>
+  ${button.dataset.start
+    ? new Date(button.dataset.start).toLocaleString()
+    : "ገና አልተገለጸም"}
+</p>
+
+<p><strong>Status:</strong> ${button.dataset.status}</p>
+
+<p><strong>ሁኔታ:</strong> ${button.dataset.status === "active" ? "ንቁ" : "ያልነቃ"}</p>
 <h3>Competition Rules / የውድድር ሕጎች</h3>
 
 <ul>
