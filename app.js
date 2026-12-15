@@ -326,7 +326,11 @@ document.addEventListener("click", function (event) {
 
   const competitionId = button.dataset.competition;
 
-  alert("Competition ID: " + competitionId);
+  const competition = button.closest(".competition-item");
+
+  const details = competition.innerHTML;
+
+  alert("Competition details are ready for ID: " + competitionId);
 });
 loadActiveCompetitions("#publicActiveCompetitionList");
 function updateCompetitionCountdowns() {
