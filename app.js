@@ -319,6 +319,15 @@ ${competition.products?.image_url
 </button>
   </div>
 `).join("");}
+document.addEventListener("click", function (event) {
+  const button = event.target.closest(".view-competition-btn");
+
+  if (!button) return;
+
+  const competitionId = button.dataset.competition;
+
+  alert("Competition ID: " + competitionId);
+});
 loadActiveCompetitions("#publicActiveCompetitionList");
 function updateCompetitionCountdowns() {
   document.querySelectorAll(".countdown").forEach((timer) => {
