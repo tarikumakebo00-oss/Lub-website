@@ -1042,3 +1042,60 @@ footer > small { color: #91a0b1; font-size: 8px; }
   margin-top: 30px;
   line-height: 1.7;
 }
+/* LUB FEATURED COMPETITION DESIGN */
+
+#publicCompetitions .competition-item:first-child {
+  background: linear-gradient(145deg, #102440, #183553);
+  border: 2px solid #d5ac58;
+  border-radius: 22px;
+  padding: 24px;
+  margin-bottom: 25px;
+  color: #ffffff;
+  box-shadow: 0 15px 35px rgba(16, 36, 64, 0.2);
+}
+
+#publicCompetitions .competition-item:first-child h4 {
+  color: #e7c779;
+  font-size: 25px;
+  margin-bottom: 18px;
+}
+
+#publicCompetitions .competition-item:first-child .competition-image {
+  width: 100%;
+  height: 260px;
+  object-fit: contain;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 12px;
+  margin-bottom: 18px;
+}
+
+#publicCompetitions .competition-item:first-child p {
+  color: #ffffff;
+  line-height: 1.7;
+}
+
+#publicCompetitions .competition-item:first-child .countdown {
+  background: #ffffff;
+  color: #102440;
+  border: 1px solid #d5ac58;
+  border-radius: 15px;
+  padding: 15px;
+  margin: 20px 0;
+}
+
+#publicCompetitions .competition-item:first-child .countdown-label {
+  color: #102440;
+  font-weight: bold;
+}
+
+#publicCompetitions .competition-item:first-child .view-competition-btn {
+  background: #d5ac58;
+  color: #102440;
+  border: none;
+  border-radius: 30px;
+  padding: 14px 24px;
+  font-weight: bold;
+  width: 100%;
+  cursor: pointer;
+}
