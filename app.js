@@ -365,6 +365,19 @@ document.addEventListener("click", function (event) {
   <li>Results are announced after closing. / ውጤቱ ከውድድሩ መዝጊያ በኋላ ይገለጻል።</li>
   <li>Winner identity is revealed after verification. / አሸናፊው ከማረጋገጫ በኋላ ይፋ ይሆናል።</li>
 </ul>
+<h3>Terms & Conditions / ውሎችና መመሪያዎች</h3>
+
+<ul>
+  <li>Participants must provide accurate account information. / ተሳታፊዎች ትክክለኛ የመለያ መረጃ ማቅረብ አለባቸው።</li>
+
+  <li>All bids must follow the published competition rules. / ሁሉም ጨረታዎች የታተሙትን የውድድር ሕጎች መከተል አለባቸው።</li>
+
+  <li>Only a verified eligible participant can be confirmed as the winner. / ብቁነቱ የተረጋገጠ ተሳታፊ ብቻ አሸናፊ ሊሆን ይችላል።</li>
+
+  <li>Competition results are subject to verification. / የውድድሩ ውጤት ለማረጋገጫ ይገዛል።</li>
+
+  <li>This website is currently a demo environment. No real-money bidding or payments are authorized. / ይህ ድረ-ገጽ በአሁኑ ጊዜ የሙከራ አካባቢ ነው። በእውነተኛ ገንዘብ ጨረታ ወይም ክፍያ አልተፈቀደም።</li>
+</ul>
     `;
 
     modal.style.display = "block";
