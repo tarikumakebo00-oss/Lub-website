@@ -950,3 +950,44 @@ footer > small { color: #91a0b1; font-size: 8px; }
   color: #a77b25;
   font-weight: 800;
 }
+/* LUB COMPETITION DETAILS MODAL */
+
+#competitionDetailsModal {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  padding: 20px;
+  overflow-y: auto;
+}
+
+#competitionDetailsModal .modal-content {
+  background: #ffffff;
+  color: #102440;
+  max-width: 550px;
+  margin: 40px auto;
+  padding: 25px;
+  border: 2px solid #d5ac58;
+  border-radius: 18px;
+  position: relative;
+}
+
+#closeCompetitionDetails {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  border: none;
+  background: #102440;
+  color: #ffffff;
+  font-size: 25px;
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  cursor: pointer;
+}
+
+#competitionDetailsContent {
+  margin-top: 30px;
+  line-height: 1.7;
+}
