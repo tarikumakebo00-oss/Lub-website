@@ -1,717 +1,759 @@
 
-/* ==========================================
-   LUB ETHIOPIA - MAIN APPLICATION
-========================================== */
+(() => {
+  "use strict";
 
-const $ = (selector) => document.querySelector(selector);
-const $$ = (selector) => document.querySelectorAll(selector);
+  // =========================================
+  // LUB ETHIOPIA — MAIN APPLICATION
+  // =========================================
 
-const backdrop = $("#modalBackdrop");
-const toast = $("#toast");
+  const $ = (selector, parent = document) =>
+    parent.querySelector(selector);
 
-/* ==========================================
-   GENERAL HELPERS
-========================================== */
+  const $$ = (selector, parent = document) =>
+    [...parent.querySelectorAll(selector)];
 
-function showToast(message) {
-  if (!toast) {
-    alert(message);
-    return;
+  const db = () => window.lubSupabase;
+
+  let currentCompetition = null;
+  let countdownInterval = null;
+
+  // =========================================
+  // GENERAL HELPERS
+  // =========================================
+
+  function showToast(message) {
+    const toast = $("#toast");
+    if (!toast) {
+      alert(message);
+      return;
+    }
+
+    toast.textContent = message;
+    toast.classList.add("show");
+
+    setTimeout(() => {
+      toast.classList.remove("show");
+    }, 3000);
   }
 
-  toast.textContent = message;
-  toast.classList.add("show");
-
-  setTimeout(() => toast.classList.remove("show"), 3000);
-}
-
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, (character) => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  })[character]);
-}
-
-function normalizePhone(value) {
-  let phone = value.replace(/[\s()-]/g, "");
-
-  if (/^0[79]\d{8}$/.test(phone)) {
-    phone = "+251" + phone.substring(1);
+  function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    })[char]);
   }
 
-  if (/^251[79]\d{8}$/.test(phone)) {
-    phone = "+" + phone;
+  function formatETB(value) {
+    const amount = Number(value);
+
+    if (!Number.isFinite(amount)) return "0 ETB";
+
+    return amount.toLocaleString("en-US", {
+      maximumFractionDigits: 0
+    }) + " ETB";
   }
 
-  return phone;
-}
+  function normalizePhone(phone) {
+    let number = String(phone || "").replace(/\s+/g, "");
 
-function formatETB(value) {
-  if (value === null || value === undefined || value === "") {
-    return "Not available";
+    if (number.startsWith("09") || number.startsWith("07")) {
+      number = "+251" + number.substring(1);
+    } else if (number.startsWith("251")) {
+      number = "+" + number;
+    }
+
+    return number;
   }
 
-  const amount = Number(value);
+  // =========================================
+  // LOGIN AND REGISTRATION MODAL
+  // =========================================
 
-  return Number.isFinite(amount)
-    ? amount.toLocaleString("en-US") + " ETB"
-    : "Not available";
-}
+  function openModal(mode = "login", product = null) {
+    const backdrop = $("#modalBackdrop");
 
-/* ==========================================
-   MODAL
-========================================== */
+    if (!backdrop) {
+      showToast("Login window could not be opened. Please refresh the page.");
+      return;
+    }
 
-function openModal(mode = "register", product = "") {
-  if (!backdrop) return;
+    const title = $("#modalTitle");
+    const description = $("#modalText");
+    const nameLabel = $("#nameLabel");
+    const phoneLabel = $("#phoneLabel");
+    const passwordLabel = $("#passwordLabel");
+    const submit = $("#modalSubmit");
 
-  const isLogin = mode === "login";
-  const isProduct = mode === "product";
+    const nameInput = $("#nameInput");
+    const phoneInput = $("#phoneInput");
+    const passwordInput = $("#passwordInput");
 
-  $("#modalTitle").textContent = isLogin
-    ? "Log in to LUB"
-    : isProduct
-      ? "Product preview"
-      : "Create your LUB account";
+    if (nameInput) nameInput.value = "";
+    if (phoneInput) phoneInput.value = "";
+    if (passwordInput) passwordInput.value = "";
 
-  $("#modalText").textContent = isProduct
-    ? `${product} is a sample catalogue item. Paid bidding is not active yet.`
-    : "Use your phone number and password to access LUB.";
+    if (nameLabel) {
+      nameLabel.style.display = mode === "register" ? "" : "none";
+    }
 
-  $("#nameLabel").style.display =
-    isLogin || isProduct ? "none" : "block";
+    if (phoneLabel) phoneLabel.style.display = "";
+    if (passwordLabel) passwordLabel.style.display = "";
 
-  $("#phoneLabel").style.display = isProduct ? "none" : "block";
-  $("#passwordLabel").style.display = isProduct ? "none" : "block";
+    if (title) {
+      title.textContent =
+        mode === "register" ? "Create Your LUB Account" :
+        mode === "product" ? "Welcome to LUB" :
+        "Welcome Back";
+    }
 
-  const emailLabel = $("#emailLabel");
-  if (emailLabel) emailLabel.style.display = "none";
+    if (description) {
+      description.textContent =
+        mode === "register"
+          ? "Register for a LUB Ethiopia demo account."
+          : mode === "product"
+          ? "Please sign in to continue."
+          : "Sign in to your LUB account.";
+    }
 
-  $("#modalSubmit").textContent = isProduct
-    ? "Got it"
-    : isLogin
-      ? "Log in"
-      : "Create account";
+    if (submit) {
+      submit.textContent =
+        mode === "register" ? "Create Account" :
+        mode === "product" ? "Continue" :
+        "Login";
 
-  backdrop.dataset.mode = mode;
-  backdrop.classList.add("open");
-  backdrop.setAttribute("aria-hidden", "false");
-}
+      submit.dataset.mode = mode;
+      submit.disabled = false;
+    }
 
-function closeModal() {
-  if (!backdrop) return;
+    backdrop.classList.add("open");
+    backdrop.setAttribute("aria-hidden", "false");
 
-  backdrop.classList.remove("open");
-  backdrop.setAttribute("aria-hidden", "true");
-}
+    setTimeout(() => {
+      if (mode === "register" && nameInput) {
+        nameInput.focus();
+      } else if (phoneInput) {
+        phoneInput.focus();
+      }
+    }, 100);
 
-/* ==========================================
-   HEADER BUTTONS
-========================================== */
-
-$("#registerBtn")?.addEventListener("click", () => {
-  openModal("register");
-});
-
-$("#loginBtn")?.addEventListener("click", () => {
-  openModal("login");
-});
-
-$("#accountBtn")?.addEventListener("click", () => {
-  $("#myAccount")?.scrollIntoView({ behavior: "smooth" });
-});
-
-$("#closeModal")?.addEventListener("click", closeModal);
-
-backdrop?.addEventListener("click", (event) => {
-  if (event.target === backdrop) closeModal();
-});
-
-/* ==========================================
-   SUPABASE LOGIN AND REGISTRATION
-========================================== */
-
-$("#modalSubmit")?.addEventListener("click", async () => {
-  const mode = backdrop?.dataset.mode;
-
-  if (mode === "product") {
-    closeModal();
-    return;
+    currentCompetition = product || currentCompetition;
   }
 
-  if (!window.lubSupabase) {
-    showToast("Supabase connection is unavailable.");
-    return;
+  function closeModal() {
+    const backdrop = $("#modalBackdrop");
+    if (!backdrop) return;
+
+    backdrop.classList.remove("open");
+    backdrop.setAttribute("aria-hidden", "true");
   }
 
-  const name = $("#nameInput")?.value.trim() || "";
-  const phone = normalizePhone($("#phoneInput")?.value.trim() || "");
-  const password = $("#passwordInput")?.value || "";
+  async function handleModalSubmit() {
+    const client = db();
+    if (!client) {
+      showToast("Connection unavailable. Please refresh the page.");
+      return;
+    }
 
-  if (!/^\+[1-9]\d{7,14}$/.test(phone)) {
-    showToast("Enter a valid phone number, e.g. +251911234567.");
-    return;
-  }
+    const submit = $("#modalSubmit");
+    const mode = submit?.dataset.mode || "login";
 
-  if (password.length < 6) {
-    showToast("Password must contain at least 6 characters.");
-    return;
-  }
+    const name = ($("#nameInput")?.value || "").trim();
+    const phone = normalizePhone($("#phoneInput")?.value || "");
+    const password = $("#passwordInput")?.value || "";
 
-  if (mode === "register" && !name) {
-    showToast("Please enter your full name.");
-    return;
-  }
+    if (mode === "register" && !name) {
+      showToast("Please enter your full name.");
+      return;
+    }
 
-  const button = $("#modalSubmit");
-  if (!button) return;
+    if (!phone) {
+      showToast("Please enter your mobile number.");
+      return;
+    }
 
-  button.disabled = true;
+    if (password.length < 6) {
+      showToast("Password must contain at least 6 characters.");
+      return;
+    }
 
-  try {
-    if (mode === "register") {
-      const { data, error } =
-        await window.lubSupabase.auth.signUp({
+    if (submit) {
+      submit.disabled = true;
+      submit.textContent = "Please wait...";
+    }
+
+    try {
+      let result;
+
+      if (mode === "register") {
+        result = await client.auth.signUp({
           phone,
           password,
           options: {
-            data: { full_name: name }
+            data: {
+              full_name: name
+            }
           }
         });
+      } else {
+        result = await client.auth.signInWithPassword({
+          phone,
+          password
+        });
+      }
 
-      if (error) throw error;
+      if (result.error) throw result.error;
 
-      if (!data.session) {
+      if (mode === "register" && !result.data.session) {
+        closeModal();
         showToast(
-          "Account created. Phone confirmation may be required."
+          "Registration submitted. Follow the verification instructions if requested."
         );
         return;
       }
 
-      showToast("LUB account created successfully!");
       closeModal();
-      await updateAccountDashboard();
+      showToast(
+        mode === "register"
+          ? "Your LUB account has been created."
+          : "Login successful."
+      );
 
-    } else if (mode === "login") {
-      const { data, error } =
-        await window.lubSupabase.auth.signInWithPassword({
-          phone,
-          password
-        });
+      await updateAccountDashboard(result.data.user);
 
-      if (error) throw error;
+    } catch (error) {
+      console.error("Authentication error:", error);
+      showToast(error.message || "Authentication failed.");
+    } finally {
+      if (submit) {
+        submit.disabled = false;
+        submit.textContent =
+          mode === "register" ? "Create Account" :
+          mode === "product" ? "Continue" :
+          "Login";
+      }
+    }
+  }
 
-      if (!data.session) {
-        showToast("Login was not completed. Please try again.");
+  // =========================================
+  // ACCOUNT DASHBOARD
+  // =========================================
+
+  async function updateAccountDashboard(user = null) {
+    const client = db();
+    if (!client) return;
+
+    if (!user) {
+      const { data, error } = await client.auth.getUser();
+
+      if (error) {
+        console.error("Account lookup:", error);
         return;
       }
 
-      showToast("Login successful!");
-      closeModal();
-      await updateAccountDashboard();
+      user = data.user;
     }
 
-  } catch (error) {
-    console.error("Authentication error:", error);
-    showToast(error.message || "Something went wrong.");
+    const account = $("#myAccount");
+    const publicHeader = $("#publicHeader");
+    const publicHome = $("#publicHome");
+    const publicFooter = $("#publicFooter");
 
-  } finally {
-    button.disabled = false;
-  }
-});
-
-/* ==========================================
-   PRODUCT PREVIEW
-========================================== */
-
-$$(".view-btn").forEach((button) => {
-  button.addEventListener("click", () => {
-    openModal("product", button.dataset.product || "LUB Product");
-  });
-});
-
-/* ==========================================
-   PRODUCT FILTERS
-========================================== */
-
-$$(".filter").forEach((button) => {
-  button.addEventListener("click", () => {
-    $$(".filter").forEach((item) => item.classList.remove("active"));
-    button.classList.add("active");
-
-    $$(".product-card").forEach((card) => {
-      card.style.display =
-        button.dataset.filter === "all" ||
-        card.dataset.category === button.dataset.filter
-          ? ""
-          : "none";
-    });
-  });
-});
-
-/* ==========================================
-   LANGUAGE SELECTOR
-========================================== */
-
-$("#language")?.addEventListener("change", (event) => {
-  const lang = event.target.value;
-
-  $$("[data-en]").forEach((element) => {
-    element.textContent =
-      element.dataset[lang] || element.dataset.en;
-  });
-
-  showToast(
-    lang === "am"
-      ? "የቋንቋ ማሳያ ተቀይሯል።"
-      : "Language changed."
-  );
-});
-
-/* ==========================================
-   MOBILE MENU
-========================================== */
-
-$("#menuBtn")?.addEventListener("click", () => {
-  showToast("Use the page sections below to explore LUB.");
-});
-
-/* ==========================================
-   ACCOUNT DASHBOARD
-========================================== */
-
-async function updateAccountDashboard() {
-  if (!window.lubSupabase) {
-    console.error("Supabase is not connected.");
-    return;
-  }
-
-  const accountSection = $("#myAccount");
-  const accountBtn = $("#accountBtn");
-  const loginBtn = $("#loginBtn");
-  const registerBtn = $("#registerBtn");
-
-  if (!accountSection) return;
-
-  try {
-    const { data, error } =
-      await window.lubSupabase.auth.getSession();
-
-    if (error) throw error;
-
-    const session = data.session;
-
-    if (session) {
-      const user = session.user;
-
-      if ($("#publicHeader")) $("#publicHeader").hidden = true;
-      if ($("#publicFooter")) $("#publicFooter").hidden = true;
-      if ($("#publicHome")) $("#publicHome").hidden = true;
-
-      accountSection.hidden = false;
-
-      if ($("#accountName")) {
-        $("#accountName").textContent =
-          user.user_metadata?.full_name || "Not provided";
-      }
-
-      if ($("#accountPhone")) {
-        $("#accountPhone").textContent =
-          user.phone || "Not provided";
-      }
-
-      if ($("#accountStatus")) {
-        $("#accountStatus").textContent = "Registered";
-      }
-
-      if (accountBtn) accountBtn.style.display = "inline-flex";
-      if (loginBtn) loginBtn.style.display = "none";
-      if (registerBtn) registerBtn.style.display = "none";
-
-    } else {
-      if ($("#publicHeader")) $("#publicHeader").hidden = false;
-      if ($("#publicFooter")) $("#publicFooter").hidden = false;
-      if ($("#publicHome")) $("#publicHome").hidden = false;
-
-      accountSection.hidden = true;
-
-      if (accountBtn) accountBtn.style.display = "none";
-      if (loginBtn) loginBtn.style.display = "inline-flex";
-      if (registerBtn) registerBtn.style.display = "inline-flex";
+    if (!user) {
+      if (account) account.style.display = "none";
+      if (publicHeader) publicHeader.style.display = "";
+      if (publicHome) publicHome.style.display = "";
+      if (publicFooter) publicFooter.style.display = "";
+      return;
     }
 
-  } catch (error) {
-    console.error("Dashboard error:", error);
-  }
-}
+    if (account) account.style.display = "block";
+    if (publicHeader) publicHeader.style.display = "none";
+    if (publicHome) publicHome.style.display = "none";
+    if (publicFooter) publicFooter.style.display = "none";
 
-/* ==========================================
-   LOGOUT
-========================================== */
+    const accountName = $("#accountName");
+    const accountPhone = $("#accountPhone");
+    const accountStatus = $("#accountStatus");
 
-$("#logoutBtn")?.addEventListener("click", async () => {
-  if (!window.lubSupabase) return;
+    if (accountName) {
+      accountName.textContent =
+        user.user_metadata?.full_name || "LUB Member";
+    }
 
-  const { error } = await window.lubSupabase.auth.signOut();
+    if (accountPhone) {
+      accountPhone.textContent = user.phone || "";
+    }
 
-  if (error) {
-    showToast(error.message);
-    return;
-  }
+    if (accountStatus) {
+      accountStatus.textContent = "Registered";
+    }
 
-  showToast("You have logged out.");
-  await updateAccountDashboard();
-});
-
-/* ==========================================
-   AUTHENTICATION STATE
-========================================== */
-
-if (window.lubSupabase) {
-  updateAccountDashboard();
-
-  window.lubSupabase.auth.onAuthStateChange(() => {
-    updateAccountDashboard();
-  });
-}
-
-/* ==========================================
-   ACTIVE COMPETITIONS
-========================================== */
-
-async function loadActiveCompetitions(
-  target = "#activeCompetitionList"
-) {
-  const container = document.querySelector(target);
-
-  if (!container) return;
-
-  if (!window.lubSupabase) {
-    container.innerHTML = "<p>Supabase connection unavailable.</p>";
-    return;
+    loadActiveCompetitions("#activeCompetitionList");
   }
 
-  container.innerHTML = "<p>Loading competitions...</p>";
+  async function logout() {
+    const client = db();
+    if (!client) return;
 
-  const { data, error } = await window.lubSupabase
-    .from("competitions")
-    .select(`
-      id,
-      product_id,
-      title,
-      description,
-      start_time,
-      end_time,
-      status,
-      bid_price,
-      products (
+    const { error } = await client.auth.signOut();
+
+    if (error) {
+      showToast(error.message);
+      return;
+    }
+
+    showToast("You have logged out.");
+    await updateAccountDashboard(null);
+    window.location.reload();
+  }
+
+  // =========================================
+  // COMPETITION COUNTDOWN
+  // =========================================
+
+  function startCountdowns() {
+    if (countdownInterval) {
+      clearInterval(countdownInterval);
+    }
+
+    function update() {
+      $$(".countdown-clock").forEach(clock => {
+        const endValue = clock.dataset.end;
+        if (!endValue) return;
+
+        const end = new Date(endValue).getTime();
+        const now = Date.now();
+        let remaining = Math.max(0, end - now);
+
+        const days = Math.floor(remaining / 86400000);
+        remaining %= 86400000;
+
+        const hours = Math.floor(remaining / 3600000);
+        remaining %= 3600000;
+
+        const minutes = Math.floor(remaining / 60000);
+        remaining %= 60000;
+
+        const seconds = Math.floor(remaining / 1000);
+
+        const values = {
+          ".days": days,
+          ".hours": hours,
+          ".minutes": minutes,
+          ".seconds": seconds
+        };
+
+        Object.entries(values).forEach(([selector, value]) => {
+          const element = $(selector, clock);
+          if (element) {
+            element.textContent = String(value).padStart(2, "0");
+          }
+        });
+      });
+    }
+
+    update();
+    countdownInterval = setInterval(update, 1000);
+  }
+
+  // =========================================
+  // LOAD ACTIVE COMPETITIONS
+  // =========================================
+
+  async function loadActiveCompetitions(target = "#publicActiveCompetitionList") {
+    const client = db();
+    const container = $(target);
+
+    if (!client || !container) return;
+
+    const { data, error } = await client
+      .from("competitions")
+      .select(`
         id,
-        name,
-        estimated_value,
+        product_id,
+        title,
         description,
-        image_url
-      )
-    `)
-    .eq("status", "active");
+        start_time,
+        end_time,
+        status,
+        bid_price,
+        products (
+          id,
+          name,
+          estimated_value,
+          description,
+          image_url
+        )
+      `)
+      .eq("status", "active")
+      .order("created_at", { ascending: false });
 
-  if (error) {
-    console.error("Competition loading error:", error);
-    container.innerHTML = `<p>Error: ${escapeHTML(error.message)}</p>`;
-    return;
-  }
+    if (error) {
+      console.error("Competition loading error:", error);
+      container.innerHTML =
+        '<p class="empty-state">Unable to load competitions. Please try again later.</p>';
+      return;
+    }
 
-  if (!data || data.length === 0) {
-    container.innerHTML = "<p>No active competitions right now.</p>";
-    return;
-  }
+    if (!data || data.length === 0) {
+      container.innerHTML =
+        '<p class="empty-state">No active competitions available right now.</p>';
+      return;
+    }
 
-  container.innerHTML = data.map((competition) => {
-    const product = competition.products || {};
+    container.innerHTML = data.map(competition => {
+      const product = competition.products || {};
+      const image = product.image_url || "";
 
-    return `
-      <div class="competition-item">
+      return `
+        <article class="competition-item">
+          <div class="featured-label">★ FEATURED COMPETITION</div>
 
-        <div class="featured-label">
-          ★ FEATURED COMPETITION
-        </div>
-
-        <h4>${escapeHTML(competition.title || "LUB Competition")}</h4>
-
-        ${
-          product.image_url
-            ? `<img
-                src="${escapeHTML(product.image_url)}"
-                alt="${escapeHTML(product.name || "LUB Product")}"
-                class="competition-image"
-              >`
-            : ""
-        }
-
-        <p>${escapeHTML(product.name || "Product information unavailable")}</p>
-
-        <p>Estimated value: ${formatETB(product.estimated_value)}</p>
-
-        <div class="entry-fee">
-          <span>ENTRY FEE</span>
-          <strong>${escapeHTML(competition.bid_price)} ETB</strong>
-          <small>Per bid</small>
-        </div>
-
-        <div class="countdown" data-end="${escapeHTML(competition.end_time)}">
-          <div class="countdown-label">TIME REMAINING</div>
-
-          <div class="countdown-clock">
-            <div><strong class="days">00</strong><span>DAYS</span></div>
-            <div><strong class="hours">00</strong><span>HOURS</span></div>
-            <div><strong class="minutes">00</strong><span>MINUTES</span></div>
-            <div><strong class="seconds">00</strong><span>SECONDS</span></div>
+          <div class="competition-image">
+            ${
+              image
+                ? `<img src="${escapeHTML(image)}"
+                    alt="${escapeHTML(product.name || "LUB product")}"
+                    loading="lazy">`
+                : `<div class="image-placeholder">LUB ETHIOPIA</div>`
+            }
           </div>
-        </div>
 
-        <p>Closes: ${
-          competition.end_time
-            ? new Date(competition.end_time).toLocaleString()
-            : "Not announced"
-        }</p>
+          <div class="competition-info">
+            <h3>${escapeHTML(competition.title)}</h3>
 
-        <button
-          class="view-competition-btn"
-          data-competition="${escapeHTML(competition.id)}"
-          data-start="${escapeHTML(competition.start_time || "")}"
-          data-status="${escapeHTML(competition.status)}"
-        >
-          View Competition Details
-        </button>
+            <p class="product-name">
+              ${escapeHTML(product.name || "LUB Product")}
+            </p>
 
-      </div>
-    `;
-  }).join("");
+            <p class="estimated-value">
+              Estimated value:
+              <strong>${formatETB(product.estimated_value)}</strong>
+            </p>
 
-  updateCompetitionCountdowns();
-}
+            <p class="entry-fee">
+              Entry fee:
+              <strong>${formatETB(competition.bid_price)}</strong>
+            </p>
 
-/* ==========================================
-   COMPETITION DETAILS
-========================================== */
+            <div class="countdown-clock"
+                 data-end="${escapeHTML(competition.end_time)}">
+              <div><strong class="days">00</strong><span>DAYS</span></div>
+              <div><strong class="hours">00</strong><span>HOURS</span></div>
+              <div><strong class="minutes">00</strong><span>MINUTES</span></div>
+              <div><strong class="seconds">00</strong><span>SECONDS</span></div>
+            </div>
 
-document.addEventListener("click", (event) => {
-  const button = event.target.closest(".view-competition-btn");
+            <p class="competition-close">
+              Closes: ${escapeHTML(
+                competition.end_time
+                  ? new Date(competition.end_time).toLocaleString()
+                  : "Not specified"
+              )}
+            </p>
 
-  if (button) {
-    const card = button.closest(".competition-item");
+            <button
+              class="gold-btn view-competition-btn"
+              type="button"
+              data-id="${escapeHTML(competition.id)}">
+              View Competition Details
+            </button>
+          </div>
+        </article>
+      `;
+    }).join("");
+
+    startCountdowns();
+  }
+
+  // =========================================
+  // COMPETITION DETAILS
+  // =========================================
+
+  async function showCompetitionDetails(id) {
+    const client = db();
+    if (!client) return;
+
     const modal = $("#competitionDetailsModal");
     const content = $("#competitionDetailsContent");
 
-    if (!modal || !content || !card) return;
+    if (!modal || !content) {
+      showToast("Competition details are unavailable.");
+      return;
+    }
 
-    const paragraphs = card.querySelectorAll("p");
-    const image = card.querySelector("img");
-    const start = button.dataset.start;
+    content.innerHTML = "<p>Loading competition details...</p>";
+
+    modal.classList.add("open");
+    modal.style.display = "flex";
+
+    const { data, error } = await client
+      .from("competitions")
+      .select(`
+        id,
+        title,
+        description,
+        start_time,
+        end_time,
+        bid_price,
+        products (
+          name,
+          estimated_value,
+          image_url
+        )
+      `)
+      .eq("id", id)
+      .single();
+
+    if (error || !data) {
+      content.innerHTML =
+        "<p>Unable to load competition details.</p>";
+      console.error("Competition details:", error);
+      return;
+    }
+
+    const product = data.products || {};
 
     content.innerHTML = `
-      <h2>Competition Details</h2>
+      <div class="eyebrow dark">LUB ETHIOPIA</div>
+      <h2>${escapeHTML(data.title)}</h2>
 
       ${
-        image
-          ? `<img
-              src="${escapeHTML(image.src)}"
-              alt="Competition product"
-              style="width:100%;max-height:220px;object-fit:contain;"
-            >`
+        product.image_url
+          ? `<img src="${escapeHTML(product.image_url)}"
+               alt="${escapeHTML(product.name || "Product")}"
+               style="width:100%;max-height:240px;object-fit:contain;">`
           : ""
       }
 
-      ${card.querySelector("h4")?.outerHTML || ""}
+      <h3>${escapeHTML(product.name || "LUB Product")}</h3>
 
-      ${paragraphs[0]?.outerHTML || ""}
-      ${paragraphs[1]?.outerHTML || ""}
-      ${paragraphs[2]?.outerHTML || ""}
+      <p>${escapeHTML(data.description || "")}</p>
 
-      <p><strong>Competition ID:</strong>
-        ${escapeHTML(button.dataset.competition)}
+      <p>Estimated value:
+        <strong>${formatETB(product.estimated_value)}</strong>
       </p>
 
-      <p><strong>Start Time:</strong>
-        ${start ? new Date(start).toLocaleString() : "Not announced"}
+      <p>Entry fee:
+        <strong>${formatETB(data.bid_price)}</strong>
       </p>
 
-      <p><strong>የመጀመሪያ ጊዜ:</strong>
-        ${start ? new Date(start).toLocaleString() : "ገና አልተገለጸም"}
+      <hr>
+
+      <h3>How LUB Works</h3>
+
+      <p>
+        Submit a whole-number bid of at least 1 ETB.
+        Duplicate bid amounts are allowed, but duplicate amounts
+        do not qualify to win.
       </p>
 
-      <p><strong>Status:</strong>
-        ${escapeHTML(button.dataset.status)}
+      <p>
+        The winner is the participant with the lowest bid amount
+        submitted exactly once.
       </p>
 
-      <p><strong>ሁኔታ:</strong>
-        ${button.dataset.status === "active" ? "ንቁ" : "ያልነቃ"}
+      <p>
+        Results are published after the competition closes.
+        The winner is announced after verification.
       </p>
 
-      <h3>Competition Rules / የውድድር ሕጎች</h3>
+      <hr>
 
-      <ul>
-        <li>Lowest unique bid wins. / ዝቅተኛው ልዩ ጨረታ ያሸንፋል።</li>
-        <li>Duplicate bids do not qualify. / ተመሳሳይ ጨረታዎች አያሸንፉም።</li>
-        <li>Results are announced after closing. / ውጤቱ ከውድድሩ መዝጊያ በኋላ ይገለጻል።</li>
-        <li>Winner identity is revealed after verification. / አሸናፊው ከማረጋገጫ በኋላ ይፋ ይሆናል።</li>
-      </ul>
+      <h3>የጨዋታ ህጎች</h3>
 
-      <h3>Terms & Conditions / ውሎችና መመሪያዎች</h3>
+      <p>
+        ተሳታፊዎች ከ1 ብር ጀምሮ የተሟላ ቁጥር ያለው ጨረታ ማቅረብ ይችላሉ።
+        ተመሳሳይ ጨረታዎች ሊኖሩ ይችላሉ፣ ግን ተመሳሳይ ጨረታ ለማሸነፍ አይበቃም።
+      </p>
 
-      <ul>
-        <li>Participants must provide accurate account information.</li>
-        <li>All bids must follow the published competition rules.</li>
-        <li>Only a verified eligible participant can be confirmed as the winner.</li>
-        <li>Competition results are subject to verification.</li>
-        <li>This website is currently a demo environment. No real-money bidding or payments are authorized.</li>
-      </ul>
+      <p>
+        ውድድሩ ከተዘጋ በኋላ ውጤቱ ይታያል።
+        አሸናፊው ከማረጋገጫ በኋላ ይገለጻል።
+      </p>
+
+      <p class="demo-notice">
+        DEMO ONLY — No real-money payments or paid bidding are enabled.
+      </p>
     `;
-
-    modal.style.display = "block";
-    return;
   }
 
-  if (
-    event.target.id === "closeCompetitionDetails" ||
-    event.target.id === "competitionDetailsModal"
-  ) {
+  function closeCompetitionDetails() {
     const modal = $("#competitionDetailsModal");
-    if (modal) modal.style.display = "none";
+    if (!modal) return;
+
+    modal.classList.remove("open");
+    modal.style.display = "none";
   }
-});
 
-/* ==========================================
-   COUNTDOWN TIMER
-========================================== */
+  // =========================================
+  // PUBLIC COMPETITION RESULTS
+  // =========================================
 
-function updateCompetitionCountdowns() {
-  document.querySelectorAll(".countdown").forEach((timer) => {
-    const endTime = new Date(timer.dataset.end).getTime();
-    const remaining = endTime - Date.now();
+  async function loadPublicCompetitionResults() {
+    const client = db();
+    const container = $("#winners .result-panel");
 
-    if (!Number.isFinite(endTime)) return;
+    if (!client || !container) return;
 
-    if (remaining <= 0) {
-      timer.innerHTML =
-        "<div class='countdown-label'>COMPETITION CLOSED</div>";
+    const { data, error } = await client.rpc(
+      "lub_public_competition_results"
+    );
+
+    if (error) {
+      console.error("Public results error:", error);
+      container.innerHTML =
+        "<p>Results are currently unavailable.</p>";
       return;
     }
-
-    const days = Math.floor(remaining / 86400000);
-    const hours = Math.floor((remaining % 86400000) / 3600000);
-    const minutes = Math.floor((remaining % 3600000) / 60000);
-    const seconds = Math.floor((remaining % 60000) / 1000);
-
-    const values = {
-      days,
-      hours,
-      minutes,
-      seconds
-    };
-
-    Object.entries(values).forEach(([key, value]) => {
-      const element = timer.querySelector("." + key);
-
-      if (element) {
-        element.textContent = String(value).padStart(2, "0");
-      }
-    });
-  });
-}
-
-setInterval(updateCompetitionCountdowns, 1000);
-
-/* ==========================================
-   PUBLIC COMPETITION RESULTS
-========================================== */
-
-async function loadPublicCompetitionResults() {
-  const resultsContainer = $("#winners .result-panel");
-
-  if (!resultsContainer || !window.lubSupabase) return;
-
-  resultsContainer.innerHTML = "<p>Loading competition results...</p>";
-
-  try {
-    const { data, error } = await window.lubSupabase
-      .rpc("lub_public_competition_results");
-
-    if (error) throw error;
 
     if (!data || data.length === 0) {
-      resultsContainer.innerHTML = `
-        <div class="result-lock">⌑</div>
-        <b>No completed results yet</b>
-        <span>
-          Verified competition results will appear here after competitions close.
-        </span>
-      `;
+      container.innerHTML =
+        "<p>No completed results yet.</p>";
       return;
     }
 
-    resultsContainer.innerHTML = data.map((result) => `
+    container.innerHTML = data.map(result => `
       <div class="result-item">
-
-        <div class="winner-badge">🏆 VERIFIED WINNER</div>
-
-        <h3>${escapeHTML(result.competition_title)}</h3>
-
-        ${
-          result.product_image_url
-            ? `<img
-                src="${escapeHTML(result.product_image_url)}"
-                alt="Competition product"
-              >`
-            : ""
-        }
-
-        <p>
-          <strong>Product:</strong>
-          ${escapeHTML(result.product_name || "LUB Product")}
-        </p>
-
-        <div class="winning-amount">
-          <span>WINNING BID</span>
+        <h3>${escapeHTML(result.competition_title || "LUB Competition")}</h3>
+        <p>Winning bid:
           <strong>${formatETB(result.winning_bid_amount)}</strong>
-        </div>
-
-        <p>
-          <strong>Winner:</strong>
-          <span class="winner-name">
-            ${escapeHTML(result.winner_display_name || "Verified identity pending")}
-          </span>
         </p>
-
-        <p>
-          <strong>Announced:</strong>
-          ${
-            result.announced_at
-              ? new Date(result.announced_at).toLocaleDateString()
-              : "Not available"
-          }
-        </p>
-
+        <p>Winner: ${escapeHTML(result.winner_name || "Verified winner")}</p>
       </div>
     `).join("");
-
-  } catch (error) {
-    console.error("Results loading error:", error);
-
-    resultsContainer.innerHTML =
-      "<p>Unable to load competition results. Please try again later.</p>";
   }
-}
 
-/* ==========================================
-   START APPLICATION
-========================================== */
+  // =========================================
+  // BUTTONS AND PAGE INTERACTIONS
+  // =========================================
 
-if (window.lubSupabase) {
-  loadActiveCompetitions("#publicActiveCompetitionList");
-  loadPublicCompetitionResults();
-} else {
-  console.error("LUB Supabase client was not initialized.");
-}
+  document.addEventListener("click", event => {
+    const register = event.target.closest("#registerBtn");
+    const login = event.target.closest("#loginBtn");
+    const account = event.target.closest("#accountBtn");
+    const close = event.target.closest("#closeModal");
+    const logoutButton = event.target.closest("#logoutBtn");
+    const details = event.target.closest(".view-competition-btn");
+    const closeDetails = event.target.closest("#closeCompetitionDetails");
+    const submit = event.target.closest("#modalSubmit");
+
+    if (register) {
+      event.preventDefault();
+      openModal("register");
+      return;
+    }
+
+    if (login) {
+      event.preventDefault();
+      openModal("login");
+      return;
+    }
+
+    if (account) {
+      event.preventDefault();
+
+      db()?.auth.getUser().then(({ data }) => {
+        if (data?.user) {
+          updateAccountDashboard(data.user);
+          $("#myAccount")?.scrollIntoView({ behavior: "smooth" });
+        } else {
+          openModal("login");
+        }
+      });
+
+      return;
+    }
+
+    if (close) {
+      closeModal();
+      return;
+    }
+
+    if (logoutButton) {
+      logout();
+      return;
+    }
+
+    if (details) {
+      showCompetitionDetails(details.dataset.id);
+      return;
+    }
+
+    if (closeDetails) {
+      closeCompetitionDetails();
+      return;
+    }
+
+    if (submit) {
+      handleModalSubmit();
+      return;
+    }
+
+    if (event.target.id === "modalBackdrop") {
+      closeModal();
+    }
+  });
+
+  // =========================================
+  // AUTHENTICATION STATE
+  // =========================================
+
+  async function initializeAuthentication() {
+    const client = db();
+
+    if (!client) {
+      console.error("LUB Supabase client was not initialized.");
+      return;
+    }
+
+    const { data, error } = await client.auth.getUser();
+
+    if (error) {
+      console.error("Authentication initialization:", error);
+    }
+
+    await updateAccountDashboard(data?.user || null);
+
+    client.auth.onAuthStateChange((event, session) => {
+      updateAccountDashboard(session?.user || null);
+    });
+  }
+
+  // =========================================
+  // START APPLICATION
+  // =========================================
+
+  async function initializeLUB() {
+    if (!db()) {
+      console.error("LUB Supabase client was not initialized.");
+      return;
+    }
+
+    await initializeAuthentication();
+
+    loadActiveCompetitions("#publicActiveCompetitionList");
+    loadPublicCompetitionResults();
+
+    // Close buttons and modal defaults
+    const detailsModal = $("#competitionDetailsModal");
+    if (detailsModal) {
+      detailsModal.style.display = "none";
+    }
+
+    const loginModal = $("#modalBackdrop");
+    if (loginModal) {
+      loginModal.setAttribute("aria-hidden", "true");
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initializeLUB);
+  } else {
+    initializeLUB();
+  }
+
+})();
