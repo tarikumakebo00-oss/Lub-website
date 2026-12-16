@@ -1125,3 +1125,18 @@ footer > small { color: #91a0b1; font-size: 8px; }
   border: 2px solid #e7c779;
   box-shadow: 0 5px 15px rgba(213, 172, 88, .3);
 }
+.entry-fee {
+  background: rgba(213, 172, 88, 0.15);
+  border: 1px solid #d5ac58;
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin: 18px 0;
+  color: #ffffff;
+  font-size: 16px;
+}
+
+.entry-fee strong {
+  color: #e7c779;
+  font-size: 21px;
+  font-weight: 800;
+}
