@@ -1135,8 +1135,32 @@ footer > small { color: #91a0b1; font-size: 8px; }
   font-size: 16px;
 }
 
+.entry-fee {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: rgba(213, 172, 88, 0.15);
+  border: 1px solid #d5ac58;
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin: 18px 0;
+  color: #ffffff;
+}
+
+.entry-fee span {
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
 .entry-fee strong {
   color: #e7c779;
   font-size: 21px;
   font-weight: 800;
+}
+
+.entry-fee small {
+  color: #ffffff;
+  font-size: 12px;
 }
