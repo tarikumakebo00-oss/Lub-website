@@ -301,9 +301,7 @@ ${competition.products?.image_url
   : ""}
     <p>${competition.products?.name || "Product information unavailable"}</p>
 <p>Estimated value: ${competition.products?.estimated_value ?? "Not available"} ETB</p>
-    <p>Entry fee: ${competition.bid_price} ETB</p>
-    <p>${competition.description || ""}</p>
-
+    <p class="entry-fee">Entry fee: <strong>${competition.bid_price} ETB</strong></p>
     <div class="countdown" data-end="${competition.end_time}">
       <div class="countdown-label">TIME REMAINING</div>
       <div class="countdown-clock">
