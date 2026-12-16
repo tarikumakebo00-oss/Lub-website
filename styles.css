@@ -1301,3 +1301,7 @@ footer > small { color: #91a0b1; font-size: 8px; }
     padding: 12px;
   }
 }
+#publicCompetitions .competition-item:first-child .countdown-clock strong {
+  color: #e7c779 !important;
+  text-shadow: 0 2px 10px rgba(213, 172, 88, .35);
+}
