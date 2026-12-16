@@ -1116,14 +1116,24 @@ footer > small { color: #91a0b1; font-size: 8px; }
   color: #e7c779;
 }
 #publicCompetitions .competition-item:first-child .view-competition-btn {
+  display: block;
+  width: 100%;
   background: linear-gradient(135deg, #e7c779, #d5ac58);
   color: #102440;
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 800;
-  padding: 16px;
+  padding: 17px;
   border-radius: 30px;
   border: 2px solid #e7c779;
-  box-shadow: 0 5px 15px rgba(213, 172, 88, .3);
+  box-shadow: 0 6px 18px rgba(213, 172, 88, .35);
+  text-align: center;
+  cursor: pointer;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.view-competition-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 9px 22px rgba(213, 172, 88, .45);
 }
 .entry-fee {
   background: rgba(213, 172, 88, 0.15);
