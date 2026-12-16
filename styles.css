@@ -1352,3 +1352,26 @@ footer > small { color: #91a0b1; font-size: 8px; }
   text-shadow: 0 0 12px rgba(231, 199, 121, .7) !important;
   opacity: 1 !important;
 }
+/* LUB COUNTDOWN NAVY BACKGROUND FIX */
+#publicActiveCompetitionList .countdown-clock {
+  background: #102440 !important;
+  border: 1px solid #d5ac58 !important;
+  border-radius: 14px !important;
+  padding: 14px !important;
+}
+
+#publicActiveCompetitionList .countdown-clock > div {
+  background: #183553 !important;
+  border: 1px solid rgba(213, 172, 88, 0.35) !important;
+  border-radius: 10px !important;
+  padding: 10px 5px !important;
+}
+
+#publicActiveCompetitionList .countdown-clock strong {
+  color: #e7c779 !important;
+  -webkit-text-fill-color: #e7c779 !important;
+}
+
+#publicActiveCompetitionList .countdown-clock span {
+  color: #ffffff !important;
+}
