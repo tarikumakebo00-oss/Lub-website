@@ -1341,3 +1341,14 @@ footer > small { color: #91a0b1; font-size: 8px; }
   opacity: 1 !important;
   text-shadow: 0 0 12px rgba(231, 199, 121, .5) !important;
 }
+/* FINAL LUB COUNTDOWN GOLD COLOR FIX */
+#publicActiveCompetitionList .countdown-clock strong,
+#publicActiveCompetitionList .countdown-clock strong.days,
+#publicActiveCompetitionList .countdown-clock strong.hours,
+#publicActiveCompetitionList .countdown-clock strong.minutes,
+#publicActiveCompetitionList .countdown-clock strong.seconds {
+  color: #e7c779 !important;
+  -webkit-text-fill-color: #e7c779 !important;
+  text-shadow: 0 0 12px rgba(231, 199, 121, .7) !important;
+  opacity: 1 !important;
+}
