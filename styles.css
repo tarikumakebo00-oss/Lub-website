@@ -1324,3 +1324,12 @@ footer > small { color: #91a0b1; font-size: 8px; }
   -webkit-text-fill-color: #e7c779 !important;
   text-shadow: 0 2px 12px rgba(213, 172, 88, .45);
 }
+#publicCompetitions .competition-item:first-child .countdown-clock div strong,
+#publicCompetitions .competition-item:first-child .countdown-clock strong.days,
+#publicCompetitions .competition-item:first-child .countdown-clock strong.hours,
+#publicCompetitions .competition-item:first-child .countdown-clock strong.minutes,
+#publicCompetitions .competition-item:first-child .countdown-clock strong.seconds {
+  color: #e7c779 !important;
+  -webkit-text-fill-color: #e7c779 !important;
+  text-shadow: 0 0 12px rgba(231, 199, 121, .6) !important;
+}
