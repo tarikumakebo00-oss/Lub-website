@@ -1269,3 +1269,35 @@ footer > small { color: #91a0b1; font-size: 8px; }
   color: #ffffff;
   font-size: 12px;
 }
+@media (max-width: 600px) {
+  #publicCompetitions .competition-item:first-child {
+    padding: 18px;
+    border-radius: 20px;
+  }
+
+  #publicCompetitions .competition-item:first-child h4 {
+    font-size: 22px;
+  }
+
+  #publicCompetitions .competition-item:first-child .competition-image {
+    height: 220px;
+    padding: 10px;
+  }
+
+  #publicCompetitions .competition-item:first-child .countdown-clock {
+    gap: 6px;
+  }
+
+  #publicCompetitions .competition-item:first-child .countdown-clock div {
+    padding: 11px 4px;
+  }
+
+  #publicCompetitions .competition-item:first-child .countdown-clock strong {
+    font-size: 20px;
+  }
+
+  #publicCompetitions .competition-item:first-child .entry-fee {
+    flex-wrap: wrap;
+    padding: 12px;
+  }
+}
