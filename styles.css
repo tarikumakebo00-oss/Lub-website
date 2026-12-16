@@ -1093,6 +1093,28 @@ footer > small { color: #91a0b1; font-size: 8px; }
   margin-bottom: 22px;
   box-shadow: 0 10px 28px rgba(0, 0, 0, .18);
 }
+#publicCompetitions .competition-item:first-child .entry-fee {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: rgba(213, 172, 88, .12);
+  border: 1px solid rgba(231, 199, 121, .4);
+  border-radius: 14px;
+  padding: 14px 18px;
+  margin: 18px 0;
+}
+
+#publicCompetitions .competition-item:first-child .entry-fee strong {
+  color: #e7c779;
+  font-size: 23px;
+  font-weight: 800;
+}
+
+#publicCompetitions .competition-item:first-child .entry-fee span,
+#publicCompetitions .competition-item:first-child .entry-fee small {
+  color: #ffffff;
+}
 
 #publicCompetitions .competition-item:first-child p {
   color: #f4f6fa;
