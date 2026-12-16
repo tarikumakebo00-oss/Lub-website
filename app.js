@@ -300,7 +300,9 @@ ${competition.products?.image_url
   ? `<img src="${competition.products.image_url}" alt="${competition.products.name}" class="competition-image">`
   : ""}
     <p>${competition.products?.name || "Product information unavailable"}</p>
-<p>Estimated value: ${competition.products?.estimated_value ?? "Not available"} ETB</p>
+<p>Estimated value: $${competition.products?.estimated_value != null
+  ? Number(competition.products.estimated_value).toLocaleString("en-US") + " ETB"
+  : "Not available"}</p>
     <div class="entry-fee">
   <span>ENTRY FEE</span>
   <strong>${competition.bid_price} ETB</strong>
