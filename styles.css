@@ -784,7 +784,36 @@ footer > small { color: #91a0b1; font-size: 8px; }
   border: 1px solid rgba(213, 172, 88, .7);
   border-radius: 14px;
 }
+#publicCompetitions .competition-item:first-child .countdown-clock {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin: 22px 0;
+}
 
+#publicCompetitions .competition-item:first-child .countdown-clock div {
+  background: rgba(255, 255, 255, .08);
+  border: 1px solid rgba(231, 199, 121, .35);
+  border-radius: 14px;
+  padding: 14px 6px;
+  text-align: center;
+}
+
+#publicCompetitions .competition-item:first-child .countdown-clock strong {
+  display: block;
+  color: #e7c779;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+#publicCompetitions .competition-item:first-child .countdown-clock span {
+  display: block;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .8px;
+  margin-top: 5px;
+}
 .competition-item .countdown {
   border-color: #e7c779;
   box-shadow: inset 0 0 24px rgba(213, 172, 88, .08);
