@@ -1333,3 +1333,11 @@ footer > small { color: #91a0b1; font-size: 8px; }
   -webkit-text-fill-color: #e7c779 !important;
   text-shadow: 0 0 12px rgba(231, 199, 121, .6) !important;
 }
+#publicActiveCompetitionList .competition-item:first-child .countdown-clock strong,
+#publicCompetitions .competition-item:first-child .countdown-clock strong,
+.competition-item:first-child .countdown-clock strong {
+  color: #e7c779 !important;
+  -webkit-text-fill-color: #e7c779 !important;
+  opacity: 1 !important;
+  text-shadow: 0 0 12px rgba(231, 199, 121, .5) !important;
+}
