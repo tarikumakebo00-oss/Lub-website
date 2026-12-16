@@ -1153,16 +1153,7 @@ footer > small { color: #91a0b1; font-size: 8px; }
   }
 }
 
-  display: inline-block;
-  background: linear-gradient(135deg, #d5ac58, #e7c779);
-  color: #102440;
-  padding: 8px 16px;
-  border-radius: 20px;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 1px;
-  margin-bottom: 16px;
-}
+  
 #publicCompetitions .competition-item:first-child p:nth-of-type(2) {
   font-size: 18px;
   font-weight: 800;
