@@ -526,14 +526,16 @@ footer > small { color: #91a0b1; font-size: 8px; }
   padding: 16px;
   background: #071322b8;
 }
-.modal-backdrop.open { display: flex; }
 .modal {
   position: relative;
-  width: min(100%, 400px);
-  padding: 25px;
-  border-radius: 14px;
+  width: min(100%, 440px);
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 28px 24px;
+  border-radius: 20px;
   background: #fff;
-  box-shadow: 0 25px 70px #0004;
+  box-shadow: 0 25px 70px #0006;
+  border: 1px solid rgba(213, 172, 88, .35);
 }
 .modal h2 { margin: 0 0 8px; color: var(--navy); font: 800 22px/1.2 Manrope, sans-serif; }
 .modal p { color: var(--muted); font-size: 11px; line-height: 1.6; }
