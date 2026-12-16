@@ -699,6 +699,8 @@ footer > small { color: #91a0b1; font-size: 8px; }
   font-size: 27px;
   font-weight: 800;
   font-family: monospace;
+  color: #e7c779 !important;
+  -webkit-text-fill-color: #e7c779 !important;
 }
 
 .countdown-clock div:nth-child(1) strong {
