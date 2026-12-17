@@ -1606,3 +1606,33 @@ button:hover,
   color: #102440 !important;
   border: 1px solid #d5ac58 !important;
 }
+/* LUB ENTER COMPETITION TEXT CONTRAST FIX */
+#competitionDetailsModal,
+#competitionDetailsModal .modal,
+#competitionDetailsContent {
+  background: #ffffff !important;
+  color: #102440 !important;
+}
+
+#competitionDetailsContent h2,
+#competitionDetailsContent h3,
+#competitionDetailsContent p,
+#competitionDetailsContent label,
+#competitionDetailsContent span {
+  color: #102440 !important;
+}
+
+#competitionDetailsContent input {
+  background: #f4f6fa !important;
+  color: #102440 !important;
+  border: 1px solid #d5ac58 !important;
+}
+
+#competitionDetailsContent input::placeholder {
+  color: #68778a !important;
+}
+
+#competitionDetailsContent .gold-btn {
+  background: #d5ac58 !important;
+  color: #102440 !important;
+}
