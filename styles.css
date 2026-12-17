@@ -1518,3 +1518,13 @@ body {
 #publicHome .container {
   background-color: transparent !important;
 }
+/* REMOVE IVORY FROM PROTOTYPE NOTICE */
+.prototype-notice {
+  background: #183553 !important;
+  color: #ffffff !important;
+  border-color: #d5ac58 !important;
+}
+
+.prototype-notice * {
+  color: #ffffff !important;
+}
