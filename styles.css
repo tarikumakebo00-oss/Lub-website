@@ -1474,3 +1474,30 @@ body {
 }
 
 
+/* LUB — FORCE PREMIUM IVORY BACKGROUND */
+html,
+body {
+  background: #f3f0e8 !important;
+}
+
+#publicHome,
+#publicHome > section,
+#publicHome section,
+#publicCompetitions,
+#publicResults,
+#publicHome .section,
+#publicHome .hero,
+#publicHome .container {
+  background-color: transparent !important;
+}
+
+/* Keep featured competition navy */
+#publicActiveCompetitionList .competition-item {
+  background: linear-gradient(145deg, #102440, #183553) !important;
+}
+
+/* Keep prototype notice readable */
+.prototype-notice {
+  background: #fffaf0 !important;
+}
+
