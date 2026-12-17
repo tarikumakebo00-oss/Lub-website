@@ -725,7 +725,23 @@ const enterCompetition = event.target.closest(".enter-competition-btn");
       }
       return;
     }
+    if (event.target.closest("#submitDemoBid")) {
+      const input = $("#lubBidAmount");
+      const amount = Number(input?.value);
 
+      if (!input || !input.value.trim()) {
+        alert("Please enter your bid amount.");
+        return;
+      }
+
+      if (!Number.isInteger(amount) || amount < 1) {
+        alert("Enter a whole-number bid of at least 1 ETB.");
+        return;
+      }
+
+      alert("Demo bid accepted: " + amount + " ETB. No real payment was made.");
+      return;
+    }
     if (submit) {
       handleModalSubmit();
       return;
