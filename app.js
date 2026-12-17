@@ -694,6 +694,37 @@ const enterCompetition = event.target.closest(".enter-competition-btn");
       closeCompetitionDetails();
       return;
     }
+    if (enterCompetition) {
+      const content = $("#competitionDetailsContent");
+
+      if (content) {
+        content.innerHTML = `
+          <h2>Enter LUB Competition</h2>
+          <p>Choose your whole-number bid amount (ETB).</p>
+
+          <label for="lubBidAmount">Your bid amount</label>
+          <input
+            type="number"
+            id="lubBidAmount"
+            min="1"
+            step="1"
+            placeholder="Enter bid amount"
+          >
+
+          <button
+            class="gold-btn"
+            type="button"
+            id="submitDemoBid">
+            Submit Demo Bid
+          </button>
+
+          <p class="demo-notice">
+            DEMO ONLY — No real-money bidding or payment.
+          </p>
+        `;
+      }
+      return;
+    }
 
     if (submit) {
       handleModalSubmit();
