@@ -1426,3 +1426,37 @@ footer > small { color: #91a0b1; font-size: 8px; }
   margin: 0;
 }
 
+/* LUB FEATURED COMPETITION — IMAGE SIZE FIX */
+#publicActiveCompetitionList .competition-item .competition-image {
+  height: 220px !important;
+  min-height: 220px !important;
+  max-height: 220px !important;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  box-sizing: border-box;
+  background: #f7f5ef;
+  border-radius: 20px;
+}
+
+#publicActiveCompetitionList .competition-item .competition-image img {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain !important;
+  display: block;
+  margin: 0 auto;
+}
+
+@media (max-width: 600px) {
+  #publicActiveCompetitionList .competition-item .competition-image {
+    height: 200px !important;
+    min-height: 200px !important;
+    max-height: 200px !important;
+  }
+}
+
