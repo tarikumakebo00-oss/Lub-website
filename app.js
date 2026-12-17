@@ -574,6 +574,12 @@
         ውድድሩ ከተዘጋ በኋላ ውጤቱ ይታያል።
         አሸናፊው ከማረጋገጫ በኋላ ይገለጻል።
       </p>
+<button
+  class="gold-btn enter-competition-btn"
+  type="button"
+  data-id="${escapeHTML(data.id)}">
+  ENTER COMPETITION
+</button>
 
       <p class="demo-notice">
         DEMO ONLY — No real-money payments or paid bidding are enabled.
