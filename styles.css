@@ -1528,3 +1528,23 @@ body {
 .prototype-notice * {
   color: #ffffff !important;
 }
+/* LUB PREMIUM GOLD BUTTONS */
+button,
+.btn,
+.primary-btn,
+.enter-competition-btn {
+  background: linear-gradient(135deg, #d5ac58, #e7c779) !important;
+  color: #102440 !important;
+  border: 1px solid #e7c779 !important;
+  border-radius: 12px !important;
+  font-weight: 800 !important;
+  box-shadow: 0 5px 15px rgba(213, 172, 88, 0.22);
+}
+
+button:hover,
+.btn:hover,
+.primary-btn:hover,
+.enter-competition-btn:hover {
+  background: #f0d995 !important;
+  transform: translateY(-2px);
+}
