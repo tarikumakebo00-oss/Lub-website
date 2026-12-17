@@ -1636,3 +1636,23 @@ button:hover,
   background: #d5ac58 !important;
   color: #102440 !important;
 }
+/* LUB RULES AND REGULATIONS CONTRAST FIX */
+#competitionDetailsModal .rules,
+#competitionDetailsModal .rules-box,
+#competitionDetailsModal .competition-rules,
+#competitionDetailsContent .rules,
+#competitionDetailsContent .rules-box,
+#competitionDetailsContent .competition-rules {
+  background: #f4f6fa !important;
+  color: #102440 !important;
+  border: 1px solid #d5ac58 !important;
+}
+
+#competitionDetailsModal .rules *,
+#competitionDetailsModal .rules-box *,
+#competitionDetailsModal .competition-rules *,
+#competitionDetailsContent .rules *,
+#competitionDetailsContent .rules-box *,
+#competitionDetailsContent .competition-rules * {
+  color: #102440 !important;
+}
