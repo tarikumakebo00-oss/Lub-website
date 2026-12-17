@@ -1562,3 +1562,23 @@ button:hover,
 #activeCompetitionList .competition-item {
   padding: 16px !important;
 }
+/* LUB ACCOUNT DASHBOARD BACKGROUND */
+#myAccount {
+  background: linear-gradient(145deg, #102440, #183553) !important;
+  color: #ffffff !important;
+  border: 1px solid #d5ac58;
+  border-radius: 20px;
+  padding: 24px;
+}
+
+#myAccount h1,
+#myAccount h2,
+#myAccount h3,
+#myAccount p,
+#myAccount label {
+  color: #ffffff !important;
+}
+
+#myAccount strong {
+  color: #e7c779 !important;
+}
