@@ -1460,3 +1460,17 @@ footer > small { color: #91a0b1; font-size: 8px; }
   }
 }
 
+/* LUB PREMIUM WEBSITE BACKGROUND */
+body {
+  background-color: #f3f0e8 !important;
+}
+
+#publicHome {
+  background-color: #f3f0e8 !important;
+}
+
+#publicCompetitions {
+  background-color: #f3f0e8 !important;
+}
+
+
