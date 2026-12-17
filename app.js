@@ -646,6 +646,7 @@
     const details = event.target.closest(".view-competition-btn");
     const closeDetails = event.target.closest("#closeCompetitionDetails");
     const submit = event.target.closest("#modalSubmit");
+const enterCompetition = event.target.closest(".enter-competition-btn");
 
     if (register) {
       event.preventDefault();
