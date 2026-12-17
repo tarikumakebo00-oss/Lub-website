@@ -1500,4 +1500,21 @@ body {
 .prototype-notice {
   background: #fffaf0 !important;
 }
+/* LUB DARK NAVY PAGE BACKGROUND */
+html,
+body {
+  background: #102440 !important;
+}
 
+#publicHome,
+#publicCompetitions,
+#publicResults {
+  background: #102440 !important;
+}
+
+#publicHome > section,
+#publicHome section,
+#publicHome .section,
+#publicHome .container {
+  background-color: transparent !important;
+}
