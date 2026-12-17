@@ -1582,3 +1582,27 @@ button:hover,
 #myAccount strong {
   color: #e7c779 !important;
 }
+/* FIX ACCOUNT TEXT CONTRAST */
+#myAccount {
+  background: #f4f6fa !important;
+  color: #102440 !important;
+}
+
+#myAccount h1,
+#myAccount h2,
+#myAccount h3,
+#myAccount p,
+#myAccount label,
+#myAccount span {
+  color: #102440 !important;
+}
+
+#myAccount strong {
+  color: #a87922 !important;
+}
+
+#myAccount .competition-item {
+  background: #ffffff !important;
+  color: #102440 !important;
+  border: 1px solid #d5ac58 !important;
+}
