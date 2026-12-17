@@ -1656,3 +1656,55 @@ button:hover,
 #competitionDetailsContent .competition-rules * {
   color: #102440 !important;
 }
+
+/* =================================
+   LUB PAYMENT PROVIDER OPTIONS
+================================= */
+
+.lub-payment-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin: 22px 0;
+}
+
+.lub-payment-option {
+  width: 100%;
+  min-height: 70px;
+  padding: 14px 18px;
+  border: 1px solid #d5ac58;
+  border-radius: 12px;
+  background: #102440;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.lub-payment-option strong {
+  color: #e7c779;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.lub-payment-option span {
+  color: #ffffff;
+  background: #40536b;
+  padding: 6px 9px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.lub-payment-option:active {
+  transform: scale(0.98);
+}
+
+.lub-payment-option:hover {
+  background: #183553;
+}
+
