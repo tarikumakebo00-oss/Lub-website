@@ -694,29 +694,63 @@ const enterCompetition = event.target.closest(".enter-competition-btn");
       closeCompetitionDetails();
       return;
     }
-    if (enterCompetition) {
-      const content = $("#competitionDetailsContent");
+    
+if (enterCompetition) {
+  const content = $("#competitionDetailsContent");
 
-      if (content) {
-        content.innerHTML = `
-          <h2>Enter LUB Competition</h2>
-          <p>Choose your whole-number bid amount (ETB).</p>
+  if (content) {
+    content.innerHTML = `
+      <h2>Choose Payment Provider</h2>
+      <p>Select your preferred payment method for LUB.</p>
 
-          <label for="lubBidAmount">Your bid amount</label>
-          <input
-            type="number"
-            id="lubBidAmount"
-            min="1"
-            step="1"
-            placeholder="Enter bid amount"
-          >
+      <div class="lub-payment-list">
 
-          <button
-            class="gold-btn"
-            type="button"
-            id="submitDemoBid">
-            Submit Demo Bid
-          </button>
+        <button class="lub-payment-option" type="button" data-provider="telebirr">
+          <strong>Telebirr</strong>
+          <span>COMING SOON</span>
+        </button>
+
+        <button class="lub-payment-option" type="button" data-provider="m_pesa">
+          <strong>M-Pesa</strong>
+          <span>COMING SOON</span>
+        </button>
+
+        <button class="lub-payment-option" type="button" data-provider="cbe_birr">
+          <strong>CBE Birr</strong>
+          <span>COMING SOON</span>
+        </button>
+
+        <button class="lub-payment-option" type="button" data-provider="cbe">
+          <strong>Commercial Bank of Ethiopia</strong>
+          <span>COMING SOON</span>
+        </button>
+
+        <button class="lub-payment-option" type="button" data-provider="awash">
+          <strong>Awash Bank</strong>
+          <span>COMING SOON</span>
+        </button>
+
+        <button class="lub-payment-option" type="button" data-provider="boa">
+          <strong>Bank of Abyssinia (BOA)</strong>
+          <span>COMING SOON</span>
+        </button>
+
+        <button class="lub-payment-option" type="button" data-provider="dashen">
+          <strong>Dashen Bank</strong>
+          <span>COMING SOON</span>
+        </button>
+
+      </div>
+
+      <p class="demo-notice">
+        Payment integrations are not active yet.
+        No real payment can be made.
+      </p>
+    `;
+  }
+
+  return;
+}
 
           <p class="demo-notice">
             DEMO ONLY — No real-money bidding or payment.
