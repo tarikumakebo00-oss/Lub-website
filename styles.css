@@ -1554,3 +1554,11 @@ button:hover,
   visibility: visible !important;
   opacity: 1 !important;
 }
+/* ACCOUNT DASHBOARD IMAGE FIX */
+#activeCompetitionList .competition-image {
+  display: none !important;
+}
+
+#activeCompetitionList .competition-item {
+  padding: 16px !important;
+}
