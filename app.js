@@ -726,6 +726,10 @@ const enterCompetition = event.target.closest(".enter-competition-btn");
       return;
     }
     if (event.target.closest("#submitDemoBid")) {
+  event.preventDefault();
+  event.stopPropagation();
+  event.preventDefault();
+  event.stopPropagation();
       const input = $("#lubBidAmount");
       const amount = Number(input?.value);
 
