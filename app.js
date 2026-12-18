@@ -601,13 +601,7 @@ function closeCompetitionDetails() {
   modal.classList.remove("open");
   modal.setAttribute("aria-hidden", "true");
 }
- {
-    const modal = $("#competitionDetailsModal");
-    if (!modal) return;
-
-    modal.classList.remove("open");
-    modal.setAttribute("aria-hidden", "true");
-  }
+ 
 
   // =========================================
   // PUBLIC COMPETITION RESULTS
