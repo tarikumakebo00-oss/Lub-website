@@ -439,144 +439,169 @@
   // COMPETITION DETAILS AND RULES
   // =========================================
 
-  async function showCompetitionDetails(id) {
-    const client = db();
-    const modal = $("#competitionDetailsModal");
-    const content = $("#competitionDetailsContent");
+  
+async function showCompetitionDetails(id) {
+  const client = db();
+  const modal = $("#competitionDetailsModal");
+  const content = $("#competitionDetailsContent");
 
-    if (!client || !modal || !content) return;
+  if (!client || !modal || !content) return;
 
-    content.innerHTML = "<p>Loading competition details...</p>";
+  content.innerHTML = "<p>Loading competition details...</p>";
+  modal.classList.add("open");
+  modal.setAttribute("aria-hidden", "false");
 
-    modal.classList.add("open");
-    modal.setAttribute("aria-hidden", "false");
-
-    try {
-      const { data, error } = await client
-        .from("competitions")
-        .select(`
-          id,
-          title,
+  try {
+    const { data, error } = await client
+      .from("competitions")
+      .select(`
+        id,
+        title,
+        description,
+        start_time,
+        end_time,
+        status,
+        bid_price,
+        products (
+          name,
           description,
-          start_time,
-          end_time,
-          status,
-          bid_price,
-          products (
-            name,
-            description,
-            image_url,
-            estimated_value
-          )
-        `)
-        .eq("id", id)
-        .single();
+          image_url,
+          estimated_value
+        )
+      `)
+      .eq("id", id)
+      .single();
 
-      if (error) throw error;
+    if (error) throw error;
 
-      const product = data.products || {};
+    const product = data.products || {};
 
-      const image = product.image_url
-        ? `<img class="details-image" src="${escapeHTML(product.image_url)}" alt="${escapeHTML(product.name || "Product")}">`
-        : "";
+    const image = product.image_url
+      ? `<img class="details-image"
+          src="${escapeHTML(product.image_url)}"
+          alt="${escapeHTML(product.name || "Product")}">`
+      : "";
 
-      content.innerHTML = `
-        ${image}
+    const dateFormat = (date) => {
+      if (!date) return "Not scheduled";
 
-        <h2>${escapeHTML(data.title || product.name || "LUB Competition")}</h2>
+      const parsed = new Date(date);
 
-        <p>${escapeHTML(data.description || product.description || "")}</p>
+      return Number.isNaN(parsed.getTime())
+        ? "Not scheduled"
+        : parsed.toLocaleString("en-ET", {
+            dateStyle: "medium",
+            timeStyle: "short"
+          });
+    };
 
-        <div class="details-prices">
-          <p>Estimated Value: <strong>${formatETB(product.estimated_value)}</strong></p>
-          <p>Entry Fee: <strong>${formatETB(data.bid_price)}</strong></p>
-        </div>
+    const status = String(data.status || "unknown")
+      .replace(/_/g, " ")
+      .toUpperCase();
 
-        <h3>Rules and Regulations</h3>
+    content.innerHTML = `
+      ${image}
 
-        <div class="rules-language">
-          <h4>English</h4>
-          <ol>
-            <li>Each valid bid must be a whole number of at least 1 ETB.</li>
-            <li>Every bid amount must be unique to qualify as a winning bid.</li>
-            <li>If more than one participant submits the same amount, that amount is not unique.</li>
-            <li>The lowest amount submitted exactly once is the winning bid.</li>
-            <li>Competition results are announced after the competition closes.</li>
-            <li>The winner is announced after verification.</li>
-          </ol>
+      <h2>${escapeHTML(data.title || product.name || "LUB Competition")}</h2>
 
-          <h4>አማርኛ</h4>
-          <ol>
-            <li>እያንዳንዱ ትክክለኛ ጨረታ ቢያንስ 1 ብር መሆን አለበት።</li>
-            <li>ለማሸነፍ የጨረታ መጠኑ አንድ ጊዜ ብቻ መቀረብ አለበት።</li>
-            <li>ተመሳሳይ መጠን ከአንድ በላይ ከቀረበ ልዩ አይሆንም።</li>
-            <li>አነስተኛው አንድ ጊዜ ብቻ የቀረበ ጨረታ አሸናፊ ይሆናል።</li>
-            <li>ውጤቱ ውድድሩ ከተዘጋ በኋላ ይገለጻል።</li>
-            <li>አሸናፊው ከማረጋገጫ በኋላ ይገለጻል።</li>
-          </ol>
-        </div>
-        <section class="lub-payment-section">
-          <h3>Choose Your Payment Method</h3>
-          <p>Select your preferred payment provider.</p>
+      <p>${escapeHTML(data.description || product.description || "")}</p>
 
-          <div class="lub-payment-list">
-            <button type="button" class="lub-payment-option" data-provider="telebirr">
-              <strong>Telebirr</strong>
-              <span>Coming Soon</span>
-            </button>
-
-            <button type="button" class="lub-payment-option" data-provider="m_pesa">
-              <strong>M-Pesa</strong>
-              <span>Coming Soon</span>
-            </button>
-
-            <button type="button" class="lub-payment-option" data-provider="cbe_birr">
-              <strong>CBE Birr</strong>
-              <span>Coming Soon</span>
-            </button>
-
-            <button type="button" class="lub-payment-option" data-provider="cbe">
-              <strong>Commercial Bank of Ethiopia</strong>
-              <span>Coming Soon</span>
-            </button>
-
-            <button type="button" class="lub-payment-option" data-provider="awash">
-              <strong>Awash Bank</strong>
-              <span>Coming Soon</span>
-            </button>
-
-            <button type="button" class="lub-payment-option" data-provider="boa">
-              <strong>Bank of Abyssinia (BOA)</strong>
-              <span>Coming Soon</span>
-            </button>
-
-            <button type="button" class="lub-payment-option" data-provider="dashen">
-              <strong>Dashen Bank</strong>
-              <span>Coming Soon</span>
-            </button>
-          </div>
-        </section>
-
-
-        <p class="demo-notice">
-          Prototype notice: Real-money bidding and payment processing are not enabled.
+      <div class="details-prices">
+        <p>Estimated Value:
+          <strong>${formatETB(product.estimated_value)}</strong>
         </p>
+        <p>Entry Fee:
+          <strong>${formatETB(data.bid_price)}</strong>
+        </p>
+      </div>
 
-        <button
-          type="button"
-          class="gold-btn enter-competition-btn"
-          data-id="${escapeHTML(data.id)}">
-          Continue to Account
-        </button>
-      `;
+      <div class="competition-information">
+        <p>Competition Status:
+          <strong>${escapeHTML(status)}</strong>
+        </p>
+        <p>Starts:
+          <strong>${escapeHTML(dateFormat(data.start_time))}</strong>
+        </p>
+        <p>Closes:
+          <strong>${escapeHTML(dateFormat(data.end_time))}</strong>
+        </p>
+      </div>
 
-    } catch (error) {
-      console.error("Competition details error:", error);
-      content.innerHTML = "<p>Unable to load competition details.</p>";
-    }
+      <h3>Rules and Regulations</h3>
+
+      <div class="rules-language">
+        <h4>English</h4>
+        <ol>
+          <li>Every valid bid must be a whole number of at least 1 ETB.</li>
+          <li>Duplicate bid amounts do not qualify as unique bids.</li>
+          <li>The lowest amount submitted exactly once wins.</li>
+          <li>Results are calculated after the competition closes.</li>
+          <li>The winner is announced after verification.</li>
+        </ol>
+
+        <h4>አማርኛ</h4>
+        <ol>
+          <li>እያንዳንዱ ጨረታ ቢያንስ 1 ብር መሆን አለበት።</li>
+          <li>ተመሳሳይ የጨረታ መጠኖች እንደ ልዩ ጨረታ አይቆጠሩም።</li>
+          <li>አነስተኛው አንድ ጊዜ ብቻ የቀረበ ጨረታ አሸናፊ ይሆናል።</li>
+          <li>ውጤቱ ውድድሩ ከተዘጋ በኋላ ይሰላል።</li>
+          <li>አሸናፊው ከማረጋገጫ በኋላ ይገለጻል።</li>
+        </ol>
+      </div>
+
+      <section class="lub-payment-section">
+        <h3>Payment Methods</h3>
+        <p>Payment integration is not yet activated.</p>
+
+        <div class="lub-payment-list">
+          ${[
+            ["Telebirr", "telebirr"],
+            ["M-Pesa", "m_pesa"],
+            ["CBE Birr", "cbe_birr"],
+            ["Commercial Bank of Ethiopia", "cbe"],
+            ["Awash Bank", "awash"],
+            ["Bank of Abyssinia (BOA)", "boa"],
+            ["Dashen Bank", "dashen"]
+          ].map(([name, provider]) => `
+            <button type="button"
+              class="lub-payment-option"
+              data-provider="${provider}"
+              disabled>
+              <strong>${name}</strong>
+              <span>Coming Soon</span>
+            </button>
+          `).join("")}
+        </div>
+      </section>
+
+      <p class="demo-notice">
+        Prototype notice: No real payment is collected.
+        Real-money bidding is disabled until secure payment integration
+        and required approvals are completed.
+      </p>
+
+      <button type="button"
+        class="gold-btn enter-competition-btn"
+        data-id="${escapeHTML(data.id)}">
+        Continue to Account
+      </button>
+    `;
+
+  } catch (error) {
+    console.error("Competition details error:", error);
+    content.innerHTML =
+      "<p>Unable to load competition details. Please try again.</p>";
   }
+}
 
-  function closeCompetitionDetails() {
+function closeCompetitionDetails() {
+  const modal = $("#competitionDetailsModal");
+  if (!modal) return;
+
+  modal.classList.remove("open");
+  modal.setAttribute("aria-hidden", "true");
+}
+ {
     const modal = $("#competitionDetailsModal");
     if (!modal) return;
 
