@@ -369,7 +369,8 @@
           )
         `)
         .eq("status", "active")
-        .order("created_at", { ascending: false });
+.gt("end_time", new Date().toISOString())
+.order("created_at", { ascending: false });
 
       if (error) throw error;
 
