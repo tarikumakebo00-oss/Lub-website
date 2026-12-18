@@ -694,7 +694,7 @@ const enterCompetition = event.target.closest(".enter-competition-btn");
       closeCompetitionDetails();
       return;
     }
-    
+   
 if (enterCompetition) {
   const content = $("#competitionDetailsContent");
 
@@ -752,38 +752,6 @@ if (enterCompetition) {
   return;
 }
 
-          <p class="demo-notice">
-            DEMO ONLY — No real-money bidding or payment.
-          </p>
-        `;
-      }
-      return;
-    }
-    if (event.target.closest("#submitDemoBid")) {
-  event.preventDefault();
-  event.stopPropagation();
-  event.preventDefault();
-  event.stopPropagation();
-      const input = $("#lubBidAmount");
-      const amount = Number(input?.value);
-
-      if (!input || !input.value.trim()) {
-        alert("Please enter your bid amount.");
-        return;
-      }
-
-      if (!Number.isInteger(amount) || amount < 1) {
-        alert("Enter a whole-number bid of at least 1 ETB.");
-        return;
-      }
-
-      alert("Demo bid accepted: " + amount + " ETB. No real payment was made.");
-      return;
-    }
-    if (submit) {
-      handleModalSubmit();
-      return;
-    }
 
     if (event.target.id === "modalBackdrop") {
       closeModal();
