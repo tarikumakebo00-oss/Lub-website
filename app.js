@@ -515,6 +515,48 @@
             <li>አሸናፊው ከማረጋገጫ በኋላ ይገለጻል።</li>
           </ol>
         </div>
+        <section class="lub-payment-section">
+          <h3>Choose Your Payment Method</h3>
+          <p>Select your preferred payment provider.</p>
+
+          <div class="lub-payment-list">
+            <button type="button" class="lub-payment-option" data-provider="telebirr">
+              <strong>Telebirr</strong>
+              <span>Coming Soon</span>
+            </button>
+
+            <button type="button" class="lub-payment-option" data-provider="m_pesa">
+              <strong>M-Pesa</strong>
+              <span>Coming Soon</span>
+            </button>
+
+            <button type="button" class="lub-payment-option" data-provider="cbe_birr">
+              <strong>CBE Birr</strong>
+              <span>Coming Soon</span>
+            </button>
+
+            <button type="button" class="lub-payment-option" data-provider="cbe">
+              <strong>Commercial Bank of Ethiopia</strong>
+              <span>Coming Soon</span>
+            </button>
+
+            <button type="button" class="lub-payment-option" data-provider="awash">
+              <strong>Awash Bank</strong>
+              <span>Coming Soon</span>
+            </button>
+
+            <button type="button" class="lub-payment-option" data-provider="boa">
+              <strong>Bank of Abyssinia (BOA)</strong>
+              <span>Coming Soon</span>
+            </button>
+
+            <button type="button" class="lub-payment-option" data-provider="dashen">
+              <strong>Dashen Bank</strong>
+              <span>Coming Soon</span>
+            </button>
+          </div>
+        </section>
+
 
         <p class="demo-notice">
           Prototype notice: Real-money bidding and payment processing are not enabled.
