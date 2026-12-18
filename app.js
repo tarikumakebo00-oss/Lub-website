@@ -49,13 +49,21 @@
   }
 
   function formatETB(value) {
-    const amount = Number(value);
-    if (!Number.isFinite(amount)) return "0 ETB";
-
-    return new Intl.NumberFormat("en-ET", {
-      maximumFractionDigits: 0
-    }).format(amount) + " ETB";
+  if (value === null || value === undefined || value === "") {
+    return "0 ETB";
   }
+
+  const amount = Number(String(value).replace(/,/g, ""));
+
+  if (!Number.isFinite(amount)) {
+    return "0 ETB";
+  }
+
+  return new Intl.NumberFormat("en-US", {
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 0
+  }).format(amount) + " ETB";
+}
 
   function normalizePhone(value) {
     let phone = String(value || "").trim().replace(/[\s()-]/g, "");
