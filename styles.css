@@ -1804,4 +1804,68 @@ select:focus-visible {
   }
 }
 
+/* LUB — FINAL COMPETITION CARD LAYOUT FIX */
+
+#activeCompetitionList .competition-card,
+#publicActiveCompetitionList .competition-card {
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+  min-width: 0 !important;
+  border: 1px solid #DCE3EC !important;
+  border-radius: 18px !important;
+  background: #FFFFFF !important;
+}
+
+#activeCompetitionList .competition-image,
+#publicActiveCompetitionList .competition-image {
+  width: 100% !important;
+  height: 200px !important;
+  max-height: 200px !important;
+  padding: 12px !important;
+  overflow: hidden !important;
+  background: #EDF1F6 !important;
+}
+
+#activeCompetitionList .competition-image img,
+#publicActiveCompetitionList .competition-image img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+}
+
+#activeCompetitionList .competition-info,
+#publicActiveCompetitionList .competition-info {
+  padding: 18px !important;
+  position: static !important;
+}
+
+#activeCompetitionList .featured-label,
+#publicActiveCompetitionList .featured-label {
+  position: static !important;
+  display: inline-block !important;
+  margin: 0 0 12px !important;
+  padding: 8px 11px !important;
+  font-size: 10px !important;
+  border-radius: 6px !important;
+}
+
+#activeCompetitionList .competition-info h3,
+#publicActiveCompetitionList .competition-info h3 {
+  position: static !important;
+  margin: 0 0 12px !important;
+  color: #102440 !important;
+  font-size: 19px !important;
+  line-height: 1.4 !important;
+}
+
+@media (max-width: 600px) {
+  #activeCompetitionList .competition-image,
+  #publicActiveCompetitionList .competition-image {
+    height: 180px !important;
+    max-height: 180px !important;
+  }
+}
+
+
 
