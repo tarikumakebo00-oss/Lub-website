@@ -990,12 +990,11 @@ footer > small {
 /* =========================================
    ACCOUNT DASHBOARD
 ========================================= */
-
 .account-section {
   min-height: 75vh;
   padding: 55px 7%;
-  background: var(--ivory);
-  color: var(--ink);
+  background: #F4F6FA;
+  color: #102440;
 }
 /* LUB ACTIVITY SUMMARY */
 .activity-summary {
