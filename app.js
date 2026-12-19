@@ -286,7 +286,7 @@ if (totalBids) totalBids.textContent = data?.length || 0;
     try {
       const { data, error } = await client
         .from("payment_transactions")
-        .select("id, bid_id, amount, provider, status, created_at")
+        .select("id, bid_id, amount, provider, status, created_at, verified_at")
         .eq("user_id", userId)
         .order("created_at", { ascending: false });
 
