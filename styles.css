@@ -1012,6 +1012,19 @@ footer > small {
   transform: translateY(-4px);
   box-shadow: 0 10px 25px rgba(16, 36, 64, 0.22);
 }
+.summary-card h4 {
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 700;
+  margin: 0 0 12px;
+}
+
+.summary-card strong {
+  display: block;
+  color: #E7C779;
+  font-size: 32px;
+  font-weight: 800;
+}
 /* =========================================
    LOGIN AND REGISTER MODAL
 ========================================= */
