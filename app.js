@@ -253,6 +253,8 @@
         .order("created_at", { ascending: false });
 
       if (error) throw error;
+const totalBids = $("#totalMyBids");
+if (totalBids) totalBids.textContent = data?.length || 0;
 
       if (!data || data.length === 0) {
         container.innerHTML = "<p>No bids yet.</p>";
