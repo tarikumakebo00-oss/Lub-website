@@ -2109,5 +2109,144 @@ select:focus-visible {
   }
 }
 
+/* =====================================
+   LUB PREMIUM MEMBER DASHBOARD
+===================================== */
+
+.account-section {
+  max-width: 1050px;
+  margin: auto;
+  padding: 28px 4% 110px;
+  background: #F3F5F9;
+  color: #102440;
+}
+
+.account-section > h2 {
+  font-size: 30px;
+  font-weight: 800;
+  margin: 8px 0;
+  color: #102440;
+}
+
+.account-section > p {
+  color: #64748B;
+  margin-bottom: 24px;
+}
+
+.account-section .account-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 20px;
+  padding: 23px;
+  margin: 18px 0;
+  box-shadow: 0 5px 20px rgba(16,36,64,.055);
+}
+
+.account-section .account-card:first-of-type {
+  background: linear-gradient(135deg,#102440,#183553);
+  border: 1px solid #D5AC58;
+  color: white;
+}
+
+.account-section .account-card:first-of-type h3 {
+  color: #E7C779;
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+.account-section .account-card:first-of-type p {
+  color: #E5EAF1;
+  font-size: 14px;
+  padding: 10px 0;
+  margin: 0;
+  border-bottom: 1px solid rgba(255,255,255,.12);
+}
+
+.account-section .account-card:first-of-type strong {
+  color: #E7C779;
+}
+
+.account-section .account-card:nth-of-type(2) h3 {
+  font-size: 21px;
+  margin-bottom: 22px;
+}
+
+.account-section .activity-item {
+  padding: 18px 0;
+  border-bottom: 1px solid #E8EDF3;
+}
+
+.account-section .activity-item h4 {
+  color: #102440;
+  font-size: 17px;
+  margin-bottom: 13px;
+}
+
+.account-section .activity-record {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-left: 4px solid #D5AC58;
+  border-radius: 13px;
+  padding: 13px 16px;
+  margin: 10px 0;
+  box-shadow: 0 3px 10px rgba(16,36,64,.04);
+}
+
+.account-section .activity-record p {
+  color: #64748B;
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 5px 0;
+  overflow-wrap: anywhere;
+}
+
+.account-section .activity-record strong {
+  color: #102440;
+  font-weight: 800;
+}
+
+.account-section #activeCompetitions {
+  border-top: 3px solid #D5AC58;
+}
+
+.account-section #logoutBtn {
+  display: block;
+  width: 100%;
+  margin-top: 24px;
+  padding: 15px;
+  border: 1px solid #D5AC58;
+  border-radius: 12px;
+  color: #102440;
+  background: white;
+  font-weight: 800;
+}
+
+.account-section #logoutBtn:active {
+  background: #FFF6E4;
+}
+
+@media(max-width:650px) {
+  .account-section {
+    padding: 22px 4% 100px;
+  }
+
+  .account-section > h2 {
+    font-size: 26px;
+  }
+
+  .account-section .account-card {
+    padding: 18px;
+    border-radius: 17px;
+  }
+
+  .account-section .activity-record {
+    padding: 12px;
+  }
+
+  .account-section .activity-record p {
+    font-size: 12px;
+  }
+}
+
 
 
