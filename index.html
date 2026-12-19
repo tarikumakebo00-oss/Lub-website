@@ -5,29 +5,444 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#102440">
-  <meta name="description" content="LUB Ethiopia - Lowest Unique Bid. Bid Smart. Win Fair.">
-  <title>LUB Ethiopia | Lowest Unique Bid</title>
+  <meta name="description" content="LUB Ethiopia - Bid Smart. Win Fair.">
+  <title>LUB Ethiopia | Bid Smart. Win Fair.</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="styles.css?v=33">
+  <link rel="stylesheet" href="styles.css?v=34">
+
+  <style>
+    :root {
+      --lub-navy: #102440;
+      --lub-navy2: #183553;
+      --lub-gold: #D5AC58;
+      --lub-gold2: #E7C779;
+      --lub-bg: #F4F6FA;
+    }
+
+    body {
+      background: var(--lub-bg);
+      color: var(--lub-navy);
+      padding-bottom: 76px;
+    }
+
+    button, a { -webkit-tap-highlight-color: transparent; }
+
+    .topbar {
+      min-height: 68px;
+      padding: 10px 5%;
+    }
+
+    .brand-mark {
+      background: var(--lub-gold);
+      color: var(--lub-navy);
+    }
+
+    .hero {
+      min-height: 340px;
+      padding: 45px 7%;
+      background:
+        radial-gradient(circle at 80% 30%, #315477, transparent 45%),
+        var(--lub-navy);
+    }
+
+    .hero h1 {
+      font-size: clamp(30px, 5vw, 48px);
+    }
+
+    .hero-card {
+      border-color: var(--lub-gold);
+    }
+
+    .notice {
+      margin-top: 18px;
+      margin-bottom: 18px;
+    }
+
+    .section {
+      padding: 38px 5%;
+    }
+
+    .section-heading h2 {
+      color: var(--lub-navy);
+    }
+
+    .section-pill {
+      background: #FFF9EB;
+      color: #85631F;
+    }
+
+    .competition-card {
+      overflow: hidden;
+      border-radius: 20px;
+      background: white;
+      border: 1px solid #E1E6EF;
+      box-shadow: 0 8px 25px rgba(16,36,64,.08);
+      margin-bottom: 20px;
+    }
+
+    .competition-image {
+      min-height: 190px;
+      background: #E8EDF5;
+      display: grid;
+      place-items: center;
+    }
+
+    .competition-image img {
+      width: 100%;
+      height: 220px;
+      object-fit: contain;
+      background: white;
+    }
+
+    .competition-info {
+      padding: 20px;
+    }
+
+    .featured-label {
+      display: inline-block;
+      background: #FFF4D9;
+      color: #87631F;
+      padding: 6px 10px;
+      border-radius: 20px;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .competition-info h3 {
+      color: var(--lub-navy);
+      margin: 12px 0 5px;
+    }
+
+    .competition-price {
+      display: flex;
+      justify-content: space-between;
+      padding: 11px 0;
+      border-bottom: 1px solid #E8ECF2;
+      color: #64748B;
+      font-size: 13px;
+    }
+
+    .competition-price strong {
+      color: var(--lub-navy);
+    }
+
+    .countdown-clock {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 18px 0;
+      padding: 13px;
+      background: var(--lub-navy);
+      border-radius: 13px;
+      color: white;
+    }
+
+    .countdown-clock div {
+      text-align: center;
+    }
+
+    .countdown-clock strong {
+      display: block;
+      color: var(--lub-gold2);
+      font-size: 22px;
+    }
+
+    .countdown-clock span {
+      font-size: 9px;
+      color: white;
+    }
+
+    .view-competition-btn {
+      width: 100%;
+    }
+
+    .product-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 13px;
+    }
+
+    .product-card {
+      border-radius: 15px;
+    }
+
+    .product-image {
+      height: 145px;
+    }
+
+    .product-info {
+      padding: 13px;
+    }
+
+    .product-info h3 {
+      font-size: 14px;
+    }
+
+    .how-section {
+      background: var(--lub-navy);
+      padding: 45px 5%;
+      color: white;
+    }
+
+    .how-section h2,
+    .how-section h3 {
+      color: white;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+    }
+
+    .step {
+      padding: 18px;
+      border: 1px solid rgba(231,199,121,.3);
+      border-radius: 15px;
+      background: var(--lub-navy2);
+    }
+
+    .step p {
+      color: #D8E1EC;
+      font-size: 12px;
+    }
+
+    .step > span {
+      color: var(--lub-gold2);
+    }
+
+    .step-icon {
+      color: var(--lub-gold2);
+    }
+
+    .results-section {
+      padding: 40px 5%;
+    }
+
+    .result-panel {
+      padding: 20px;
+      border-radius: 16px;
+      background: white;
+      border: 1px solid #E1E6EF;
+    }
+
+    .account-section {
+      min-height: 100vh;
+      padding: 25px 5% 100px;
+      background: var(--lub-bg);
+      color: var(--lub-navy);
+    }
+
+    .account-section h2,
+    .account-section h3,
+    .account-section h4 {
+      color: var(--lub-navy);
+    }
+
+    .account-card {
+      margin: 18px 0;
+      padding: 20px;
+      border: 1px solid #E0E6EF;
+      border-radius: 17px;
+      background: white;
+      box-shadow: 0 5px 18px rgba(16,36,64,.05);
+    }
+
+    .account-card p {
+      color: #53647A;
+    }
+
+    .activity-item {
+      padding: 14px 0;
+      border-bottom: 1px solid #E8ECF2;
+    }
+
+    .activity-record {
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 10px;
+      background: #F4F6FA;
+      color: var(--lub-navy);
+    }
+
+    .modal-backdrop {
+      z-index: 1000;
+    }
+
+    .modal {
+      color: var(--lub-navy);
+    }
+
+    .modal input {
+      width: 100%;
+      min-height: 46px;
+      padding: 12px;
+      border: 1px solid #CBD5E1;
+      border-radius: 9px;
+      margin: 7px 0 15px;
+      background: white;
+      color: var(--lub-navy);
+    }
+
+    .modal-submit {
+      width: 100%;
+    }
+
+    #competitionDetailsModal {
+      z-index: 1100;
+    }
+
+    #competitionDetailsContent {
+      color: var(--lub-navy);
+    }
+
+    .lub-bottom-nav {
+      position: fixed;
+      z-index: 500;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 68px;
+      padding: 7px 5px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      background: white;
+      border-top: 1px solid #E1E6EF;
+      box-shadow: 0 -5px 20px rgba(16,36,64,.08);
+    }
+
+    .lub-bottom-nav a,
+    .lub-bottom-nav button {
+      border: 0;
+      background: transparent;
+      color: #758197;
+      text-align: center;
+      font-size: 10px;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .lub-bottom-nav .nav-icon {
+      font-size: 19px;
+      line-height: 1;
+    }
+
+    .lub-bottom-nav .active {
+      color: var(--lub-navy);
+    }
+
+    .lub-bottom-nav .active .nav-icon {
+      color: #A77B27;
+    }
+
+    .lub-footer {
+      padding: 30px 5%;
+      background: var(--lub-navy);
+      color: white;
+      text-align: center;
+    }
+
+    .lub-footer strong {
+      color: var(--lub-gold2);
+    }
+
+    @media(max-width: 650px) {
+      .topbar {
+        padding: 10px 4%;
+      }
+
+      .topbar nav {
+        display: none;
+      }
+
+      .topbar nav.open {
+        display: flex;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        width: 100%;
+        padding: 20px;
+        flex-direction: column;
+        align-items: flex-start;
+        background: var(--lub-navy);
+      }
+
+      .top-actions {
+        gap: 5px;
+      }
+
+      .top-actions .outline-btn,
+      .top-actions .gold-btn {
+        padding: 8px;
+        font-size: 11px;
+      }
+
+      .hero {
+        min-height: auto;
+        grid-template-columns: 1fr;
+        padding: 38px 6%;
+        gap: 10px;
+      }
+
+      .hero-art {
+        min-height: 280px;
+      }
+
+      .hero-card {
+        min-height: 240px;
+      }
+
+      .hero-trophy {
+        font-size: 55px;
+        margin: 10px 0;
+      }
+
+      .steps {
+        grid-template-columns: 1fr;
+      }
+
+      .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .section {
+        padding: 32px 4%;
+      }
+
+      .account-section {
+        padding: 25px 4% 100px;
+      }
+    }
+
+    @media(min-width: 900px) {
+      body {
+        padding-bottom: 0;
+      }
+
+      .lub-bottom-nav {
+        display: none;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<!-- =====================================
-     HEADER
-===================================== -->
-
+<!-- HEADER -->
 <header class="topbar" id="publicHeader">
 
   <a class="brand" href="#">
     <span class="brand-mark">LUB</span>
     <span>
       <b>LUB ETHIOPIA</b>
-      <small>LOWEST UNIQUE BID</small>
+      <small>BID SMART. WIN FAIR.</small>
     </span>
   </a>
 
@@ -40,87 +455,77 @@
 
   <div class="top-actions">
 
-    <select id="language" aria-label="Choose language">
+    <select id="language" aria-label="Language">
       <option value="en">EN</option>
       <option value="am">አማ</option>
     </select>
 
-    <button class="outline-btn" id="accountBtn" style="display:none">
-      My Account
+    <button class="outline-btn" id="accountBtn"
+      type="button" style="display:none">
+      Account
     </button>
 
     <button class="outline-btn" id="loginBtn" type="button">
-      Log in
+      Login
     </button>
 
     <button class="gold-btn" id="registerBtn" type="button">
-      Register
+      Join LUB
     </button>
 
     <button class="menu-btn" id="menuBtn"
-      type="button" aria-label="Open menu"
-      aria-expanded="false">
+      type="button" aria-label="Open menu">
       ☰
     </button>
 
   </div>
 </header>
 
-
-<!-- =====================================
-     PUBLIC HOMEPAGE
-===================================== -->
-
+<!-- PUBLIC HOMEPAGE -->
 <main id="publicHome">
 
   <!-- HERO -->
-
   <section class="hero">
 
     <div class="hero-copy">
 
-      <div class="eyebrow">
-        A NEW WAY TO COMPETE
-      </div>
+      <div class="eyebrow">WELCOME TO LUB ETHIOPIA</div>
 
       <h1>
-        Your next win starts with a bid.
+        Think Smart.<br>
+        <span style="color:#E7C779">Bid Smart.</span><br>
+        Win Fair.
       </h1>
 
       <p>
-        Discover products. Learn how unique bidding works.
-        Follow transparent competition results.
+        Discover exciting products and experience
+        Lowest Unique Bid competitions.
       </p>
 
       <div class="hero-actions">
-
-        <a class="gold-btn large" href="#products">
-          Explore products →
+        <a href="#publicCompetitions" class="gold-btn large">
+          Explore Competitions →
         </a>
 
-        <a class="text-link" href="#how">
-          How LUB works
+        <a href="#how" class="text-link">
+          Learn How It Works
         </a>
-
       </div>
 
       <div class="trust-line">
-        <span>✓ Clear rules</span>
-        <span>✓ Transparent results</span>
-        <span>✓ ETB-focused</span>
+        <span>✓ Transparent rules</span>
+        <span>✓ Clear results</span>
+        <span>✓ Ethiopian Birr</span>
       </div>
 
     </div>
 
     <div class="hero-art">
-
       <div class="orbit orbit-one"></div>
       <div class="orbit orbit-two"></div>
 
       <div class="hero-card">
-
         <div class="mini-label">LUB ETHIOPIA</div>
-
         <div class="hero-trophy">🏆</div>
 
         <h2>
@@ -129,219 +534,145 @@
         </h2>
 
         <div class="gold-line"></div>
-
         <p>LOWEST UNIQUE BID</p>
-
       </div>
 
       <div class="floating-tag tag-top">
-        TRANSPARENT RULES
+        FAIR COMPETITIONS
       </div>
 
       <div class="floating-tag tag-bottom">
         MADE FOR ETHIOPIA
       </div>
-
     </div>
 
   </section>
 
-
-  <!-- PROTOTYPE NOTICE -->
-
+  <!-- NOTICE -->
   <section class="notice">
-
     <span class="notice-icon">i</span>
-
     <div>
-      <b>Prototype preview</b>
-
+      <b>LUB Participation Notice</b>
       <p>
-        Real-money bidding and payment integrations are not
-        currently enabled. Participation will begin only
-        after the necessary approvals and integrations.
+        Real-money participation and payment processing
+        are not enabled yet. They will only be activated
+        after the required approvals and secure integrations.
       </p>
     </div>
-
   </section>
 
-
-  <!-- PRODUCTS -->
-
+  <!-- FEATURED PRODUCTS -->
   <section class="section" id="products">
 
     <div class="section-heading">
-
       <div>
         <div class="eyebrow dark">DISCOVER LUB</div>
-
-        <h2>Featured products</h2>
-
-        <p>
-          Explore our product catalogue.
-        </p>
+        <h2>Featured Products</h2>
+        <p>Discover products available in our catalogue.</p>
       </div>
 
-      <span class="section-pill">
-        DEMO CATALOGUE
-      </span>
-
+      <span class="section-pill">LUB COLLECTION</span>
     </div>
-
 
     <div class="filters">
-
-      <button class="filter active" data-filter="all">
-        All products
-      </button>
-
-      <button class="filter" data-filter="phones">
-        Phones
-      </button>
-
-      <button class="filter" data-filter="electronics">
-        Electronics
-      </button>
-
-      <button class="filter" data-filter="home">
-        Home
-      </button>
-
+      <button class="filter active" data-filter="all">All</button>
+      <button class="filter" data-filter="phones">Phones</button>
+      <button class="filter" data-filter="electronics">Electronics</button>
+      <button class="filter" data-filter="home">Home</button>
     </div>
-
 
     <div class="product-grid" id="productGrid">
 
       <article class="product-card" data-category="phones">
-
         <div class="product-image phone">
           <span class="product-tag">POPULAR</span>
           <div class="device-phone"></div>
         </div>
-
         <div class="product-info">
-
           <div class="product-category">SMARTPHONES</div>
-
-          <h3>Smartphone showcase</h3>
-
-          <p>Example product listing</p>
-
+          <h3>Smartphone Showcase</h3>
+          <p>Explore our smartphone collection.</p>
           <div class="product-bottom">
-            <span class="demo-label">DEMO ONLY</span>
-
-            <button class="view-btn" data-product="Smartphone showcase">
+            <span class="demo-label">CATALOGUE</span>
+            <button class="view-btn"
+              data-product="Smartphone showcase">
               View details →
             </button>
           </div>
-
         </div>
       </article>
 
-
       <article class="product-card" data-category="electronics">
-
         <div class="product-image laptop">
           <div class="laptop-art"><div></div></div>
         </div>
-
         <div class="product-info">
-
           <div class="product-category">COMPUTERS</div>
-
-          <h3>Laptop showcase</h3>
-
-          <p>Example product listing</p>
-
+          <h3>Laptop Showcase</h3>
+          <p>Explore our computer collection.</p>
           <div class="product-bottom">
-            <span class="demo-label">DEMO ONLY</span>
-
-            <button class="view-btn" data-product="Laptop showcase">
+            <span class="demo-label">CATALOGUE</span>
+            <button class="view-btn"
+              data-product="Laptop showcase">
               View details →
             </button>
           </div>
-
         </div>
       </article>
 
-
       <article class="product-card" data-category="electronics">
-
         <div class="product-image tv">
           <div class="tv-art"><div>LUB</div></div>
         </div>
-
         <div class="product-info">
-
           <div class="product-category">HOME ELECTRONICS</div>
-
-          <h3>Smart TV showcase</h3>
-
-          <p>Example product listing</p>
-
+          <h3>Smart TV Showcase</h3>
+          <p>Explore home electronics.</p>
           <div class="product-bottom">
-            <span class="demo-label">DEMO ONLY</span>
-
-            <button class="view-btn" data-product="Smart TV showcase">
+            <span class="demo-label">CATALOGUE</span>
+            <button class="view-btn"
+              data-product="Smart TV showcase">
               View details →
             </button>
           </div>
-
         </div>
       </article>
 
-
       <article class="product-card" data-category="home">
-
         <div class="product-image fridge">
           <div class="fridge-art">
             <span></span>
             <span></span>
           </div>
         </div>
-
         <div class="product-info">
-
           <div class="product-category">HOME APPLIANCES</div>
-
-          <h3>Refrigerator showcase</h3>
-
-          <p>Example product listing</p>
-
+          <h3>Refrigerator Showcase</h3>
+          <p>Explore home appliances.</p>
           <div class="product-bottom">
-            <span class="demo-label">DEMO ONLY</span>
-
-            <button class="view-btn" data-product="Refrigerator showcase">
+            <span class="demo-label">CATALOGUE</span>
+            <button class="view-btn"
+              data-product="Refrigerator showcase">
               View details →
             </button>
           </div>
-
         </div>
       </article>
 
     </div>
-
   </section>
 
-
   <!-- ACTIVE COMPETITIONS -->
-
   <section class="section" id="publicCompetitions">
 
     <div class="section-heading">
-
       <div>
         <div class="eyebrow dark">LUB OPPORTUNITIES</div>
-
-        <h2>Active Competitions</h2>
-
-        <p>
-          Explore current competition information.
-        </p>
+        <h2>Live Competitions</h2>
+        <p>Explore current competition information.</p>
       </div>
 
-      <span class="section-pill">COMPETITIONS</span>
-
+      <span class="section-pill">LIVE</span>
     </div>
 
     <div id="publicActiveCompetitionList">
@@ -350,347 +681,267 @@
 
   </section>
 
-
   <!-- HOW IT WORKS -->
-
   <section class="how-section" id="how">
 
     <div class="section-heading">
-
       <div>
         <div class="eyebrow">SIMPLE & TRANSPARENT</div>
-
-        <h2>How LUB works</h2>
-
-        <p>
-          The proposed Lowest Unique Bid experience,
-          subject to required approvals.
+        <h2>How LUB Works</h2>
+        <p style="color:#D8E1EC">
+          Understand the Lowest Unique Bid process.
         </p>
       </div>
-
     </div>
-
 
     <div class="steps">
 
       <div class="step">
-
         <span>01</span>
-
         <div class="step-icon">♙</div>
-
-        <h3>Create an account</h3>
-
-        <p>
-          Register and verify your account before participating
-          in any authorized competition.
-        </p>
-
+        <h3>Create Account</h3>
+        <p>Register and verify your LUB account.</p>
       </div>
 
-
       <div class="step">
-
         <span>02</span>
-
         <div class="step-icon">＃</div>
-
-        <h3>Submit a bid</h3>
-
-        <p>
-          Choose an amount within the published range
-          and follow the competition rules.
-        </p>
-
+        <h3>Submit Your Bid</h3>
+        <p>Choose a whole-number bid according to the rules.</p>
       </div>
 
-
       <div class="step">
-
         <span>03</span>
-
         <div class="step-icon">🏆</div>
-
-        <h3>Check the result</h3>
-
-        <p>
-          The lowest bid submitted exactly once
-          is the winning bid under the stated rules.
-        </p>
-
+        <h3>Check Results</h3>
+        <p>The lowest amount submitted exactly once wins.</p>
       </div>
 
     </div>
-
   </section>
 
-
   <!-- RESULTS -->
-
   <section class="results-section" id="winners">
 
-    <div>
-
-      <div class="eyebrow dark">TRUST FIRST</div>
-
-      <h2>Transparent results</h2>
-
-      <p>
-        When competitions are authorized, LUB will publish
-        results with verifiable records and clear rules.
-      </p>
-
-    </div>
+    <div class="eyebrow dark">TRANSPARENCY FIRST</div>
+    <h2>Competition Results</h2>
+    <p>Completed competition results will appear here.</p>
 
     <div class="result-panel">
-
-      <div class="result-lock">⌑</div>
-
-      <b>No live results yet</b>
-
-      <span>
-        Results will appear after completed competitions.
-      </span>
-
+      <div class="result-lock">🏆</div>
+      <b>No completed results yet</b>
+      <span>Results will appear after completed competitions.</span>
     </div>
 
   </section>
 
 </main>
 
-
-<!-- =====================================
-     ACCOUNT DASHBOARD
-===================================== -->
-
+<!-- ACCOUNT DASHBOARD -->
 <section class="account-section" id="myAccount" style="display:none">
 
-  <div class="eyebrow">MY LUB DASHBOARD</div>
+  <div class="eyebrow dark">MY LUB DASHBOARD</div>
 
-  <h2>Welcome to Your Account</h2>
-
-  <p>Manage your LUB Ethiopia profile and activities.</p>
-
+  <h2>Welcome to LUB</h2>
+  <p>Manage your personal account and activities.</p>
 
   <div class="account-card">
-
     <h3>Personal Profile</h3>
 
-    <p>
-      <strong>Full name:</strong>
+    <p><strong>Full name:</strong>
       <span id="accountName">—</span>
     </p>
 
-    <p>
-      <strong>Phone number:</strong>
+    <p><strong>Phone number:</strong>
       <span id="accountPhone">—</span>
     </p>
 
-    <p>
-      <strong>Account status:</strong>
+    <p><strong>Account status:</strong>
       <span id="accountStatus">Registered</span>
     </p>
 
+    <p><strong>My wins:</strong>
+      <span id="myWins">0</span>
+    </p>
   </div>
-
 
   <div class="account-card">
+    <h3>My Activities</h3>
 
-    
-<h3>My Activities</h3>
-<div class="activity-summary">
+    <div class="my-activities-dashboard">
 
-  <div class="summary-card">
-    <h4>Total Bids</h4>
-    <strong id="totalMyBids">0</strong>
-  </div>
+      <div class="activity-item">
+        <h4>My Bids</h4>
+        <div id="myBidsList">
+          <p>Loading your bids...</p>
+        </div>
+      </div>
 
-  <div class="summary-card">
-    <h4>Pending Payments</h4>
-    <strong id="pendingMyPayments">0</strong>
-  </div>
+      <div class="activity-item">
+        <h4>Payment History</h4>
+        <div id="myPaymentHistory">
+          <p>Loading payment history...</p>
+        </div>
+      </div>
 
-  <div class="summary-card">
-    <h4>Verified Entries</h4>
-    <strong id="verifiedMyEntries">0</strong>
-  </div>
+      <div class="activity-item">
+        <h4>Competition Results</h4>
+        <div id="myCompetitionResults">
+          <p>Loading competition results...</p>
+        </div>
+      </div>
 
-  <div class="summary-card">
-    <h4>Wins</h4>
-    <strong id="myWins">0</strong>
-  </div>
-
-</div>
-
-<div class="my-activities-dashboard">
-
-  <div class="activity-item">
-    <h4>My Bids</h4>
-    <div id="myBidsList">
-      <p>Loading your bids...</p>
     </div>
   </div>
 
-  <div class="activity-item">
-    <h4>Payment History</h4>
-    <div id="myPaymentHistory">
-      <p>Loading payment history...</p>
-    </div>
-  </div>
-
-  <div class="activity-item">
-    <h4>Competition Results</h4>
-    <div id="myCompetitionResults">
-      <p>Loading competition results...</p>
-    </div>
-  </div>
-
-</div>
-
-</div>
-
-<div class="account-card" id="activeCompetitions">
-
+  <div class="account-card" id="activeCompetitions">
     <h3>Active Competitions</h3>
-
-    <p>Explore LUB competition information.</p>
+    <p>Explore available competitions.</p>
 
     <div id="activeCompetitionList">
       <p>Loading competitions...</p>
     </div>
-
   </div>
 
-
   <button class="outline-btn" id="logoutBtn" type="button">
-    Log out
+    Log Out
   </button>
 
 </section>
 
-
-<!-- =====================================
-     LOGIN AND REGISTRATION MODAL
-===================================== -->
-
+<!-- AUTHENTICATION MODAL -->
 <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
 
-  <div class="modal"
-       role="dialog"
-       aria-modal="true"
-       aria-labelledby="modalTitle">
+  <div class="modal" role="dialog"
+       aria-modal="true" aria-labelledby="modalTitle">
 
-    <button class="close-modal"
-            id="closeModal"
-            type="button"
-            aria-label="Close">
-      ×
-    </button>
-
+    <button class="close-modal" id="closeModal"
+      type="button" aria-label="Close">×</button>
 
     <div class="eyebrow dark">LUB ETHIOPIA</div>
 
     <h2 id="modalTitle">Welcome Back</h2>
 
-    <p id="modalText">
+    <p id="modalDescription">
       Sign in to your LUB account.
     </p>
-
 
     <form id="authForm">
 
       <label id="nameLabel" style="display:none">
         Full name
-
-        <input
-          id="nameInput"
-          type="text"
+        <input id="nameInput" type="text"
           placeholder="Enter your full name"
           autocomplete="name">
       </label>
 
-
       <label id="phoneLabel">
         Mobile number
-
-        <input
-          id="phoneInput"
-          type="tel"
+        <input id="phoneInput" type="tel"
           placeholder="+251 9XX XXX XXX"
-          inputmode="tel"
-          autocomplete="tel"
-          required>
+          inputmode="tel" autocomplete="tel" required>
       </label>
-
 
       <label id="passwordLabel">
         Password
-
-        <input
-          id="passwordInput"
-          type="password"
+        <input id="passwordInput" type="password"
           placeholder="Enter your password"
-          minlength="6"
-          autocomplete="current-password"
+          minlength="6" autocomplete="current-password"
           required>
       </label>
 
-
       <button class="gold-btn modal-submit"
-              id="modalSubmit"
-              type="submit">
+        id="modalSubmit" type="submit">
         Login
       </button>
 
     </form>
 
-
     <small class="modal-note">
-      Your account is managed through secure authentication.
-      Real-money bidding is not enabled.
+      Secure account authentication.
+      Real-money payments are not enabled.
     </small>
 
   </div>
-
 </div>
 
-
-<!-- =====================================
-     COMPETITION DETAILS MODAL
-===================================== -->
-
-<div id="competitionDetailsModal" class="modal">
+<!-- COMPETITION DETAILS MODAL -->
+<div id="competitionDetailsModal"
+     class="modal" aria-hidden="true">
 
   <div class="modal-content">
 
     <button id="closeCompetitionDetails"
-            type="button"
-            aria-label="Close">
-      ×
-    </button>
+      type="button" aria-label="Close">×</button>
 
     <div id="competitionDetailsContent"></div>
 
   </div>
-
 </div>
 
+<!-- FOOTER -->
+<footer class="lub-footer" id="publicFooter">
+  <div class="brand-mark" style="margin:auto">LUB</div>
 
-<!-- =====================================
-     NOTIFICATIONS
-===================================== -->
+  <h3>LUB ETHIOPIA</h3>
 
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <strong>Bid Smart. Win Fair.</strong>
 
+  <p>Lowest Unique Bid Platform</p>
 
-<!-- =====================================
-     JAVASCRIPT
-===================================== -->
+  <small>© 2026 LUB Ethiopia. All rights reserved.</small>
+</footer>
 
+<!-- MOBILE BOTTOM NAVIGATION -->
+<nav class="lub-bottom-nav" aria-label="Main navigation">
+
+  <a href="#publicHome" class="active">
+    <span class="nav-icon">⌂</span>
+    Home
+  </a>
+
+  <a href="#publicCompetitions">
+    <span class="nav-icon">▤</span>
+    Competitions
+  </a>
+
+  <a href="#winners">
+    <span class="nav-icon">🏆</span>
+    Results
+  </a>
+
+  <a href="#products">
+    <span class="nav-icon">◇</span>
+    Products
+  </a>
+
+  <button type="button" id="mobileAccountBtn">
+    <span class="nav-icon">♙</span>
+    Account
+  </button>
+
+</nav>
+
+<!-- NOTIFICATIONS -->
+<div class="toast" id="toast"
+     role="status" aria-live="polite"></div>
+
+<!-- JAVASCRIPT -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase.js"></script>
 <script src="products.js"></script>
 <script src="app.js?v=9" defer></script>
+
+<script>
+document.getElementById("mobileAccountBtn")?.addEventListener("click", () => {
+  const accountButton = document.getElementById("accountBtn");
+  if (accountButton && accountButton.style.display !== "none") {
+    accountButton.click();
+  } else {
+    document.getElementById("loginBtn")?.click();
+  }
+});
+</script>
 
 </body>
 </html>
