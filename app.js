@@ -449,12 +449,23 @@
   // =========================================
 
   
+
 async function showCompetitionDetails(id) {
   const client = db();
   const modal = $("#competitionDetailsModal");
   const content = $("#competitionDetailsContent");
 
-  if (!client || !modal || !content) return;
+  if (!client || !modal || !content) {
+    showToast("Competition details are unavailable.");
+    return;
+  }
+
+  const competitionId = Number(id);
+
+  if (!Number.isSafeInteger(competitionId) || competitionId <= 0) {
+    showToast("Invalid competition.");
+    return;
+  }
 
   content.innerHTML = "<p>Loading competition details...</p>";
   modal.classList.add("open");
@@ -478,7 +489,7 @@ async function showCompetitionDetails(id) {
           estimated_value
         )
       `)
-      .eq("id", id)
+      .eq("id", competitionId)
       .single();
 
     if (error) throw error;
@@ -491,9 +502,8 @@ async function showCompetitionDetails(id) {
           alt="${escapeHTML(product.name || "Product")}">`
       : "";
 
-    const dateFormat = (date) => {
+    const dateFormat = date => {
       if (!date) return "Not scheduled";
-
       const parsed = new Date(date);
 
       return Number.isNaN(parsed.getTime())
@@ -508,6 +518,18 @@ async function showCompetitionDetails(id) {
       .replace(/_/g, " ")
       .toUpperCase();
 
+    const now = Date.now();
+    const startTime = new Date(data.start_time).getTime();
+    const endTime = new Date(data.end_time).getTime();
+
+    const canSubmit =
+      data.status === "active" &&
+      Number.isFinite(startTime) &&
+      Number.isFinite(endTime) &&
+      startTime <= now &&
+      endTime > now &&
+      Number(data.bid_price) > 0;
+
     content.innerHTML = `
       ${image}
 
@@ -519,6 +541,7 @@ async function showCompetitionDetails(id) {
         <p>Estimated Value:
           <strong>${formatETB(product.estimated_value)}</strong>
         </p>
+
         <p>Entry Fee:
           <strong>${formatETB(data.bid_price)}</strong>
         </p>
@@ -528,9 +551,11 @@ async function showCompetitionDetails(id) {
         <p>Competition Status:
           <strong>${escapeHTML(status)}</strong>
         </p>
+
         <p>Starts:
           <strong>${escapeHTML(dateFormat(data.start_time))}</strong>
         </p>
+
         <p>Closes:
           <strong>${escapeHTML(dateFormat(data.end_time))}</strong>
         </p>
@@ -558,6 +583,54 @@ async function showCompetitionDetails(id) {
         </ol>
       </div>
 
+      <section class="lub-bid-section"
+        style="margin:20px 0;padding:18px;border:1px solid #d5ac58;border-radius:14px;">
+
+        <h3>Enter Your Bid</h3>
+
+        <p>Entry Fee:
+          <strong>${formatETB(data.bid_price)}</strong>
+          per bid
+        </p>
+
+        ${
+          canSubmit
+            ? `
+              <form id="lubBidForm" novalidate>
+                <label for="lubBidAmount">
+                  Your Bid Amount (ETB)
+                </label>
+
+                <input
+                  id="lubBidAmount"
+                  name="bid_amount"
+                  type="number"
+                  min="1"
+                  step="1"
+                  inputmode="numeric"
+                  placeholder="Enter a whole number"
+                  required
+                  style="display:block;width:100%;box-sizing:border-box;padding:13px;margin:10px 0;border:1px solid #cbd5e1;border-radius:8px;"
+                >
+
+                <button
+                  type="submit"
+                  id="lubSubmitBid"
+                  class="gold-btn"
+                  style="width:100%;margin-top:10px;">
+                  Submit Test Bid
+                </button>
+
+                <p id="lubBidMessage" role="status"
+                  aria-live="polite"></p>
+              </form>
+            `
+            : `
+              <p>This competition is not currently accepting bids.</p>
+            `
+        }
+      </section>
+
       <section class="lub-payment-section">
         <h3>Payment Methods</h3>
         <p>Payment integration is not yet activated.</p>
@@ -584,9 +657,10 @@ async function showCompetitionDetails(id) {
       </section>
 
       <p class="demo-notice">
-        Prototype notice: No real payment is collected.
-        Real-money bidding is disabled until secure payment integration
-        and required approvals are completed.
+        TEST MODE: No real payment is collected.
+        Submitted bids remain pending until secure payment
+        verification is implemented. A pending bid is not
+        a valid paid competition entry.
       </p>
 
       <button type="button"
@@ -596,10 +670,79 @@ async function showCompetitionDetails(id) {
       </button>
     `;
 
+    // Bid submission handler
+    const bidForm = $("#lubBidForm", content);
+
+    bidForm?.addEventListener("submit", async event => {
+      event.preventDefault();
+
+      const input = $("#lubBidAmount", content);
+      const button = $("#lubSubmitBid", content);
+      const message = $("#lubBidMessage", content);
+
+      const amount = Number(input?.value);
+
+      if (!Number.isSafeInteger(amount) || amount < 1) {
+        showToast("Enter a whole-number bid starting at 1 ETB.");
+        input?.focus();
+        return;
+      }
+
+      const { data: authData, error: authError } =
+        await client.auth.getUser();
+
+      if (authError || !authData?.user) {
+        closeCompetitionDetails();
+        openModal("login");
+        showToast("Please log in before submitting a bid.");
+        return;
+      }
+
+      button.disabled = true;
+      button.textContent = "Submitting...";
+      message.textContent = "Please wait...";
+
+      try {
+        const { data: result, error: bidError } =
+          await client.rpc("submit_lub_bid", {
+            p_competition_id: competitionId,
+            p_bid_amount: amount
+          });
+
+        if (bidError) throw bidError;
+
+        const bid = Array.isArray(result) ? result[0] : result;
+
+        if (!bid?.new_bid_id) {
+          throw new Error("The bid request could not be confirmed.");
+        }
+
+        input.disabled = true;
+        button.textContent = "Request Recorded";
+
+        message.textContent =
+          `Pending test request recorded. Bid ID: ${bid.new_bid_id}. ` +
+          `Payment required: ${formatETB(bid.required_payment)}. ` +
+          "No money has been collected.";
+
+        showToast("Pending test bid recorded successfully.");
+
+      } catch (error) {
+        console.error("LUB bid submission error:", error);
+
+        message.textContent = getErrorMessage(error);
+        button.disabled = false;
+        button.textContent = "Submit Test Bid";
+      }
+    });
+
   } catch (error) {
     console.error("Competition details error:", error);
+
     content.innerHTML =
       "<p>Unable to load competition details. Please try again.</p>";
+
+    showToast(getErrorMessage(error));
   }
 }
 
