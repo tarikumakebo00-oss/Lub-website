@@ -265,7 +265,9 @@
     if ($("#accountName")) {
       $("#accountName").textContent = name;
     }
-
+loadMyBids(user.id);
+loadMyPaymentHistory(user.id);
+loadMyCompetitionResults();
     if ($("#accountPhone")) {
       $("#accountPhone").textContent = phone;
     }
