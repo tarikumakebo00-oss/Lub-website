@@ -2418,6 +2418,79 @@ select:focus-visible {
     font-size: 29px;
   }
 }
+/* =================================
+   LUB PREMIUM DIGITAL COUNTDOWN
+================================= */
 
+.countdown-clock {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  padding: 18px;
+  margin: 18px 0;
+  background: linear-gradient(135deg, #0b1b30, #183553);
+  border: 1px solid #d5ac58;
+  border-radius: 18px;
+  box-shadow: 0 10px 28px rgba(16, 36, 64, 0.2);
+}
+
+.countdown-clock > div {
+  min-width: 0;
+  padding: 13px 5px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(213, 172, 88, 0.35);
+  border-radius: 12px;
+}
+
+.countdown-clock .days,
+.countdown-clock .hours,
+.countdown-clock .minutes,
+.countdown-clock .seconds {
+  display: block;
+  color: #e7c779;
+  font-family: 'Manrope', sans-serif;
+  font-size: clamp(23px, 4vw, 34px);
+  font-weight: 800;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown-clock small,
+.countdown-clock .countdown-unit {
+  display: block;
+  color: #f4f6fa;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-top: 7px;
+}
+
+.countdown-clock .countdown-label {
+  grid-column: 1 / -1;
+  color: #e7c779;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+@media (max-width: 420px) {
+  .countdown-clock {
+    gap: 6px;
+    padding: 12px 8px;
+  }
+
+  .countdown-clock > div {
+    padding: 11px 2px;
+  }
+
+  .countdown-clock .days,
+  .countdown-clock .hours,
+  .countdown-clock .minutes,
+  .countdown-clock .seconds {
+    font-size: 23px;
+  }
+}
 
 
