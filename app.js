@@ -330,7 +330,15 @@ if (pendingPayments) {
     const client = db();
 
     if (!container || !client) return;
+const { data: winCount, error: winError } =
+  await client.rpc("lub_my_win_count");
 
+if (winError) {
+  console.error("Win count error:", winError);
+} else {
+  const wins = $("#myWins");
+  if (wins) wins.textContent = winCount ?? 0;
+}
     try {
       const { data, error } = await client.rpc(
         "lub_public_competition_results"
