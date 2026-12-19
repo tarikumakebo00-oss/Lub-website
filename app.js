@@ -292,6 +292,13 @@ if (totalBids) totalBids.textContent = data?.length || 0;
 
       if (error) throw error;
 const pendingPayments = $("#pendingMyPayments");
+const verifiedEntries = $("#verifiedMyEntries");
+if (verifiedEntries) {
+  verifiedEntries.textContent =
+    data?.filter(payment =>
+      payment.status === "paid" && payment.verified_at
+    ).length || 0;
+}
 if (pendingPayments) {
   pendingPayments.textContent =
     data?.filter(payment => payment.status === "pending").length || 0;
