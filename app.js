@@ -291,6 +291,11 @@ if (totalBids) totalBids.textContent = data?.length || 0;
         .order("created_at", { ascending: false });
 
       if (error) throw error;
+const pendingPayments = $("#pendingMyPayments");
+if (pendingPayments) {
+  pendingPayments.textContent =
+    data?.filter(payment => payment.status === "pending").length || 0;
+}
 
       if (!data || data.length === 0) {
         container.innerHTML = "<p>No payment records yet.</p>";
