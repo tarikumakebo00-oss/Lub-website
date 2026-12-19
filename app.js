@@ -235,7 +235,117 @@
       }
     }
   }
+  // =========================================
+  // MY ACCOUNT ACTIVITIES
+  // =========================================
 
+  async function loadMyBids(userId) {
+    const container = $("#myBidsList");
+    const client = db();
+
+    if (!container || !client) return;
+
+    try {
+      const { data, error } = await client
+        .from("bids")
+        .select("id, competition_id, bid_amount, status, created_at")
+        .eq("user_id", userId)
+        .order("created_at", { ascending: false });
+
+      if (error) throw error;
+
+      if (!data || data.length === 0) {
+        container.innerHTML = "<p>No bids yet.</p>";
+        return;
+      }
+
+      container.innerHTML = data.map(bid => `
+        <div class="activity-record">
+          <p>Bid ID: ${escapeHTML(bid.id)}</p>
+          <p>Competition: ${escapeHTML(bid.competition_id)}</p>
+          <p>Amount: <strong>${formatETB(bid.bid_amount)}</strong></p>
+          <p>Status: ${escapeHTML(bid.status)}</p>
+          <p>Date: ${escapeHTML(new Date(bid.created_at).toLocaleString())}</p>
+        </div>
+      `).join("");
+
+    } catch (error) {
+      console.error("My bids error:", error);
+      container.innerHTML = "<p>Unable to load your bids.</p>";
+    }
+  }
+
+  async function loadMyPaymentHistory(userId) {
+    const container = $("#myPaymentHistory");
+    const client = db();
+
+    if (!container || !client) return;
+
+    try {
+      const { data, error } = await client
+        .from("payment_transactions")
+        .select("id, bid_id, amount, provider, status, created_at")
+        .eq("user_id", userId)
+        .order("created_at", { ascending: false });
+
+      if (error) throw error;
+
+      if (!data || data.length === 0) {
+        container.innerHTML = "<p>No payment records yet.</p>";
+        return;
+      }
+
+      container.innerHTML = data.map(payment => `
+        <div class="activity-record">
+          <p>Bid ID: ${escapeHTML(payment.bid_id || "N/A")}</p>
+          <p>Amount: <strong>${formatETB(payment.amount)}</strong></p>
+          <p>Provider: ${escapeHTML(payment.provider)}</p>
+          <p>Status: ${escapeHTML(payment.status)}</p>
+          <p>Date: ${escapeHTML(new Date(payment.created_at).toLocaleString())}</p>
+        </div>
+      `).join("");
+
+    } catch (error) {
+      console.error("Payment history error:", error);
+      container.innerHTML = "<p>Unable to load payment history.</p>";
+    }
+  }
+
+  async function loadMyCompetitionResults() {
+    const container = $("#myCompetitionResults");
+    const client = db();
+
+    if (!container || !client) return;
+
+    try {
+      const { data, error } = await client.rpc(
+        "lub_public_competition_results"
+      );
+
+      if (error) throw error;
+
+      if (!data || data.length === 0) {
+        container.innerHTML = "<p>No competition results yet.</p>";
+        return;
+      }
+
+      container.innerHTML = data.map(result => `
+        <div class="activity-record">
+          <p>${escapeHTML(result.competition_title || "LUB Competition")}</p>
+          <p>Winning Bid: <strong>${formatETB(result.winning_bid_amount)}</strong></p>
+          <p>Announced: ${
+            result.announced_at
+              ? escapeHTML(new Date(result.announced_at).toLocaleString())
+              : "Not available"
+          }</p>
+        </div>
+      `).join("");
+
+    } catch (error) {
+      console.error("Competition results error:", error);
+      container.innerHTML = "<p>Unable to load competition results.</p>";
+    }
+  }
   // =========================================
   // ACCOUNT DASHBOARD
   // =========================================
