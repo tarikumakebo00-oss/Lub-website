@@ -552,7 +552,7 @@ loadMyCompetitionResults();
                 <strong>${formatETB(competition.bid_price)}</strong>
               </div>
 
-              <<div class="countdown-unit-box">
+              <div class="countdown-label">Time remaining</div>
   <strong class="days">00</strong>
   <span class="countdown-unit">DAYS</span>
 </div>
