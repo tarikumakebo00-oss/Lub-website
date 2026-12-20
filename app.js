@@ -577,7 +577,7 @@ loadMyCompetitionResults();
       console.error("Competition loading error:", error);
       container.innerHTML = "<p>Unable to load competitions. Please refresh the page.</p>";
     }
-}
+  }
   // =========================================
   // COMPETITION DETAILS AND RULES
   // =========================================
