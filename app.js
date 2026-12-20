@@ -478,117 +478,125 @@ loadMyCompetitionResults();
   // =========================================
 
   
-  async function loadActiveCompetitions(targetSelector) {
-    const container = $(targetSelector);
-    if (!container) return;
+  
+async function loadActiveCompetitions(targetSelector) {
+  const container = $(targetSelector);
+  if (!container) return;
 
-    const client = db();
+  const client = db();
 
-    if (!client) {
-      container.innerHTML = "<p>Database connection is unavailable.</p>";
+  if (!client) {
+    container.innerHTML = "<p>Database connection is unavailable.</p>";
+    return;
+  }
+
+  container.innerHTML = "<p>Loading competitions...</p>";
+
+  try {
+    const { data, error } = await client
+      .from("competitions")
+      .select(`
+        id,
+        title,
+        description,
+        start_time,
+        end_time,
+        status,
+        bid_price,
+        product_id,
+        products (
+          id,
+          name,
+          description,
+          image_url,
+          estimated_value
+        )
+      `)
+      .eq("status", "active")
+      .gt("end_time", new Date().toISOString())
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+
+    if (!data || data.length === 0) {
+      container.innerHTML = "<p>No active competitions at the moment.</p>";
       return;
     }
 
-    container.innerHTML = "<p>Loading competitions...</p>";
+    container.innerHTML = data.map(competition => {
+      const product = competition.products || {};
 
-    try {
-      const { data, error } = await client
-        .from("competitions")
-        .select(`
-          id,
-          title,
-          description,
-          start_time,
-          end_time,
-          status,
-          bid_price,
-          product_id,
-          products (
-            id,
-            name,
-            description,
-            image_url,
-            estimated_value
-          )
-        `)
-        .eq("status", "active")
-.gt("end_time", new Date().toISOString())
-.order("created_at", { ascending: false });
+      const image = product.image_url
+        ? `<img src="${escapeHTML(product.image_url)}" alt="${escapeHTML(product.name || "LUB product")}" loading="lazy">`
+        : `<div class="product-placeholder">LUB</div>`;
 
-      if (error) throw error;
+      return `
+        <article class="competition-card">
+          <div class="competition-image">
+            ${image}
+          </div>
 
-      if (!data || data.length === 0) {
-        container.innerHTML = "<p>No active competitions at the moment.</p>";
-        return;
-      }
+          <div class="competition-info">
+            <span class="featured-label">★ FEATURED COMPETITION</span>
 
-      container.innerHTML = data.map(competition => {
-        const product = competition.products || {};
+            <h3>${escapeHTML(competition.title || product.name || "LUB Competition")}</h3>
 
-        const image = product.image_url
-          ? `<img src="${escapeHTML(product.image_url)}" alt="${escapeHTML(product.name || "LUB product")}" loading="lazy">`
-          : `<div class="product-placeholder">LUB</div>`;
+            <p>${escapeHTML(product.name || "")}</p>
 
-        return `
-          <article class="competition-card">
-            <div class="competition-image">
-              ${image}
+            <div class="competition-price">
+              <span>Estimated Value</span>
+              <strong>${formatETB(product.estimated_value)}</strong>
             </div>
 
-            <div class="competition-info">
-              <span class="featured-label">★ FEATURED COMPETITION</span>
+            <div class="competition-price">
+              <span>Entry Fee</span>
+              <strong>${formatETB(competition.bid_price)}</strong>
+            </div>
 
-              <h3>${escapeHTML(competition.title || product.name || "LUB Competition")}</h3>
-
-              <p>${escapeHTML(product.name || "")}</p>
-
-              <div class="competition-price">
-                <span>Estimated Value</span>
-                <strong>${formatETB(product.estimated_value)}</strong>
+            <div class="countdown-clock"
+                 data-end-time="${escapeHTML(competition.end_time || "")}">
+              <div class="countdown-unit-box">
+                <strong class="days">00</strong>
+                <span class="countdown-unit">DAYS</span>
               </div>
 
-              <div class="competition-price">
-                <span>Entry Fee</span>
-                <strong>${formatETB(competition.bid_price)}</strong>
+              <div class="countdown-unit-box">
+                <strong class="hours">00</strong>
+                <span class="countdown-unit">HOURS</span>
+              </div>
+
+              <div class="countdown-unit-box">
+                <strong class="minutes">00</strong>
+                <span class="countdown-unit">MINUTES</span>
+              </div>
+
+              <div class="countdown-unit-box">
+                <strong class="seconds">00</strong>
+                <span class="countdown-unit">SECONDS</span>
               </div>
 
               <div class="countdown-label">Time remaining</div>
-  <strong class="days">00</strong>
-  <span class="countdown-unit">DAYS</span>
-</div>
-<div class="countdown-unit-box">
-  <strong class="hours">00</strong>
-  <span class="countdown-unit">HOURS</span>
-</div>
-<div class="countdown-unit-box">
-  <strong class="minutes">00</strong>
-  <span class="countdown-unit">MINUTES</span>
-</div>
-<div class="countdown-unit-box">
-  <strong class="seconds">00</strong>
-  <span class="countdown-unit">SECONDS</span>
-</div>
-<div class="countdown-label">Time remaining</div>
-              </div>
-
-              <button
-                type="button"
-                class="gold-btn view-competition-btn"
-                data-id="${escapeHTML(competition.id)}">
-                View Competition Details
-              </button>
             </div>
-          </article>
-        `;
-      }).join("");
 
-      startCountdowns();
+            <button
+              type="button"
+              class="gold-btn view-competition-btn"
+              data-id="${escapeHTML(competition.id)}">
+              View Competition Details
+            </button>
+          </div>
+        </article>
+      `;
+    }).join("");
 
-    } catch (error) {
-      console.error("Competition loading error:", error);
-      container.innerHTML = "<p>Unable to load competitions. Please refresh the page.</p>";
-    }
+    startCountdowns();
+
+  } catch (error) {
+    console.error("Competition loading error:", error);
+    container.innerHTML = "<p>Unable to load competitions. Please refresh the page.</p>";
   }
+}
+
   // =========================================
   // COMPETITION DETAILS AND RULES
   // =========================================
