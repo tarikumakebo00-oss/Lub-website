@@ -1148,33 +1148,83 @@ function closeCompetitionDetails() {
   // SUPABASE AUTHENTICATION
   // =========================================
 
-  async function initializeAuthentication() {
-    const client = db();
+  
+async function initializeAuthentication() {
+  const client = db();
 
-    if (!client) {
-      console.error("Supabase client is missing.");
-      showToast("Database connection is not configured.");
+  if (!client) {
+    console.error("Supabase client is missing.");
+    showToast("Database connection is not configured.");
+    return;
+  }
+
+  async function updateUserAccess(user) {
+    const adminDashboard = $("#adminDashboard");
+
+    if (!user) {
+      if (adminDashboard) adminDashboard.style.display = "none";
+      await updateAccountDashboard(null);
       return;
     }
 
     try {
-      const { data, error } = await client.auth.getUser();
+      const { data: isAdmin, error } = await client.rpc("is_active_admin");
 
-      if (error && error.name !== "AuthSessionMissingError") {
-        console.warn("Authentication check:", error.message);
+      if (error) throw error;
+
+      if (isAdmin === true) {
+        if (adminDashboard) {
+          adminDashboard.style.display = "block";
+        }
+
+        const accountDashboard = $("#myAccount");
+        if (accountDashboard) {
+          accountDashboard.style.display = "none";
+        }
+
+        const publicHome = $("#publicHome");
+        const publicHeader = $("#publicHeader");
+        const publicFooter = $("#publicFooter");
+
+        if (publicHome) publicHome.style.display = "none";
+        if (publicHeader) publicHeader.style.display = "none";
+        if (publicFooter) publicFooter.style.display = "none";
+
+        const status = $("#adminAccessStatus");
+        if (status) status.textContent = "Authorized administrator";
+
+        return;
       }
 
-      await updateAccountDashboard(data?.user || null);
-
-      client.auth.onAuthStateChange((_event, session) => {
-        void updateAccountDashboard(session?.user || null);
-      });
+      if (adminDashboard) adminDashboard.style.display = "none";
+      await updateAccountDashboard(user);
 
     } catch (error) {
-      console.error("Authentication initialization error:", error);
-      await updateAccountDashboard(null);
+      console.error("Admin authorization check failed:", error);
+
+      if (adminDashboard) adminDashboard.style.display = "none";
+      await updateAccountDashboard(user);
     }
   }
+
+  try {
+    const { data, error } = await client.auth.getUser();
+
+    if (error && error.name !== "AuthSessionMissingError") {
+      console.warn("Authentication check:", error.message);
+    }
+
+    await updateUserAccess(data?.user || null);
+
+    client.auth.onAuthStateChange((_event, session) => {
+      void updateUserAccess(session?.user || null);
+    });
+
+  } catch (error) {
+    console.error("Authentication initialization error:", error);
+    await updateUserAccess(null);
+  }
+}
 
   // =========================================
   // START LUB
