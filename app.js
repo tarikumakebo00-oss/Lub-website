@@ -1101,7 +1101,7 @@ async function loadAdminCompetitions() {
       fee.textContent =
         "Entry fee: " + formatETB(competition.bid_price);
 
-      const editButton = const editButton = document.createElement("button");
+      const editButton = document.createElement("button");
 editButton.type = "button";
 editButton.className = "edit-admin-competition";
 editButton.textContent = "Edit";
