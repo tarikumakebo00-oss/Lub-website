@@ -1090,8 +1090,11 @@ function initializeEventListeners() {
       return;
     }
 
-    // LOGOUT
-if (target.closest("#logoutBtn")) {
+    // LOGOUT — MEMBER AND ADMIN
+if (
+  target.closest("#logoutBtn") ||
+  target.closest("#adminLogoutBtn")
+) {
   event.preventDefault();
   await logout();
   return;
