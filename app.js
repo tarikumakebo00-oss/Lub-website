@@ -1120,6 +1120,36 @@ async function saveAdminProduct() {
     showToast("Unable to save product. Check admin permissions.");
   }
 }
+async function editAdminProduct(id) {
+  const client = db();
+
+  if (!client || !id) return;
+
+  try {
+    const { data, error } = await client
+      .from("products")
+      .select("*")
+      .eq("id", id)
+      .single();
+
+    if (error) throw error;
+
+    $("#adminProductId").value = data.id;
+    $("#adminProductName").value = data.name || "";
+    $("#adminProductDescription").value = data.description || "";
+    $("#adminProductImage").value = data.image_url || "";
+    $("#adminProductValue").value = data.estimated_value || "";
+    $("#adminProductStatus").value = data.status || "draft";
+
+    $("#adminProductManager").style.display = "block";
+
+    showToast("Product loaded for editing.");
+
+  } catch (error) {
+    console.error("Edit product error:", error);
+    showToast("Unable to load product for editing.");
+  }
+}
   // =========================================
   // EVENT LISTENERS
   // =========================================
