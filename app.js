@@ -1368,27 +1368,7 @@ async function logout() {
 }
 
 
-  try {
-    const { error } = await client.auth.signOut();
 
-    if (error) throw error;
-
-    closeModal();
-
-    showToast("You have successfully logged out.");
-
-    await updateAccountDashboard(null);
-
-    const adminDashboard = $("#adminDashboard");
-    if (adminDashboard) {
-      adminDashboard.style.display = "none";
-    }
-
-  } catch (error) {
-    console.error("Logout failed:", error);
-    showToast("Logout failed. Please try again.");
-  }
-}
 
   // =========================================
   // START LUB
