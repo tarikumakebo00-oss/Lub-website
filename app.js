@@ -1025,6 +1025,152 @@ function closeCompetitionDetails() {
 // =========================================
 // ADMIN PRODUCT MANAGEMENT FUNCTIONS
 // =========================================
+// =========================================
+// ADMIN COMPETITION MANAGEMENT FUNCTIONS
+// =========================================
+
+async function loadCompetitionProducts() {
+  const client = db();
+  const select = $("#adminCompetitionProduct");
+
+  if (!client || !select) return;
+
+  select.innerHTML = '<option value="">Loading products...</option>';
+
+  try {
+    const { data, error } = await client
+      .from("products")
+      .select("id, name")
+      .eq("status", "published")
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+
+    select.innerHTML =
+      '<option value="">Choose a published product</option>';
+
+    (data || []).forEach(product => {
+      const option = document.createElement("option");
+      option.value = product.id;
+      option.textContent = product.name;
+      select.appendChild(option);
+    });
+
+  } catch (error) {
+    console.error("Competition products error:", error);
+    select.innerHTML =
+      '<option value="">Unable to load products</option>';
+    showToast("Could not load published products.");
+  }
+}
+
+async function loadAdminCompetitions() {
+  const client = db();
+  const list = $("#adminCompetitionsList");
+
+  if (!client || !list) return;
+
+  list.textContent = "Loading competitions...";
+
+  try {
+    const { data, error } = await client
+      .from("competitions")
+      .select("id, title, status, start_time, end_time, bid_price")
+      .order("start_time", { ascending: false });
+
+    if (error) throw error;
+
+    list.replaceChildren();
+
+    if (!data || data.length === 0) {
+      list.textContent = "No competitions found.";
+      return;
+    }
+
+    data.forEach(competition => {
+      const item = document.createElement("div");
+      item.className = "account-card";
+
+      const title = document.createElement("h4");
+      title.textContent = competition.title;
+
+      const status = document.createElement("p");
+      status.textContent = "Status: " + competition.status;
+
+      const fee = document.createElement("p");
+      fee.textContent =
+        "Entry fee: " + formatETB(competition.bid_price);
+
+      item.append(title, status, fee);
+      list.appendChild(item);
+    });
+
+  } catch (error) {
+    console.error("Competition loading error:", error);
+    list.textContent = "Unable to load competitions.";
+    showToast("Could not load competitions.");
+  }
+}
+
+async function saveAdminCompetition() {
+  const client = db();
+
+  if (!client) {
+    showToast("Database connection unavailable.");
+    return;
+  }
+
+  const productId = $("#adminCompetitionProduct")?.value;
+  const title = $("#adminCompetitionTitle")?.value.trim();
+  const description =
+    $("#adminCompetitionDescription")?.value.trim();
+  const startValue = $("#adminCompetitionStart")?.value;
+  const endValue = $("#adminCompetitionEnd")?.value;
+  const bidPrice =
+    Number($("#adminCompetitionBidPrice")?.value);
+
+  const startTime = new Date(startValue);
+  const endTime = new Date(endValue);
+
+  if (!productId || !title || !description ||
+      !startValue || !endValue ||
+      !Number.isFinite(bidPrice) || bidPrice < 1 ||
+      !Number.isInteger(bidPrice) ||
+      !Number.isFinite(startTime.getTime()) ||
+      !Number.isFinite(endTime.getTime()) ||
+      endTime <= startTime) {
+    showToast("Please check all competition details.");
+    return;
+  }
+
+  const competition = {
+    product_id: productId,
+    title,
+    description,
+    start_time: startTime.toISOString(),
+    end_time: endTime.toISOString(),
+    bid_price: bidPrice,
+    status: "draft"
+  };
+
+  try {
+    const { error } = await client
+      .from("competitions")
+      .insert(competition);
+
+    if (error) throw error;
+
+    showToast("Competition draft saved successfully.");
+
+    $("#adminCompetitionForm")?.reset();
+
+    await loadAdminCompetitions();
+
+  } catch (error) {
+    console.error("Competition save error:", error);
+    showToast("Could not save competition: " + error.message);
+  }
+}
 async function loadAdminProducts() {
   const client = db();
   const list = $("#adminProductsList");
