@@ -1091,10 +1091,11 @@ function initializeEventListeners() {
     }
 
     // LOGOUT
-    if (target.closest("#logoutBtn")) {
-      logout();
-      return;
-    }
+if (target.closest("#logoutBtn")) {
+  event.preventDefault();
+  await logout();
+  return;
+}
 
     // VIEW COMPETITION DETAILS
     const viewButton = target.closest(".view-competition-btn");
