@@ -1331,6 +1331,24 @@ if (editButton) {
   // =========================================
   // ADMIN PRODUCT MANAGEMENT EVENTS
   // =========================================
+  // COMPETITION FORM EVENTS
+  $("#adminCompetitionForm")?.addEventListener(
+    "submit",
+    async event => {
+      event.preventDefault();
+      await saveAdminCompetition();
+    }
+  );
+
+  $("#cancelCompetitionEdit")?.addEventListener("click", () => {
+    $("#adminCompetitionForm")?.reset();
+
+    const competitionId = $("#adminCompetitionId");
+
+    if (competitionId) {
+      competitionId.value = "";
+    }
+  });
 
   $("#adminProductsBtn")?.addEventListener("click", () => {
     const manager = $("#adminProductManager");
