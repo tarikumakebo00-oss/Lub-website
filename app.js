@@ -1075,7 +1075,7 @@ async function loadAdminCompetitions() {
   try {
     const { data, error } = await client
       .from("competitions")
-      .select("id, title, status, start_time, end_time, bid_price")
+      .select("id, product_id, title, description, status, start_time, end_time, bid_price")
       .order("start_time", { ascending: false });
 
     if (error) throw error;
