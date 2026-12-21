@@ -1347,7 +1347,21 @@ if (editButton) {
       loadAdminProducts();
     }
   });
+  // ADMIN COMPETITION MANAGEMENT
+  $("#adminCompetitionsBtn")?.addEventListener("click", () => {
+    const manager = $("#adminCompetitionManager");
 
+    if (!manager) {
+      showToast("Competition management workspace is not available yet.");
+      return;
+    }
+
+    manager.style.display =
+      manager.style.display === "none" ||
+      getComputedStyle(manager).display === "none"
+        ? "block"
+        : "none";
+  });
   $("#adminProductForm")?.addEventListener(
     "submit",
     async event => {
