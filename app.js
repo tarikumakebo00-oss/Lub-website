@@ -1561,20 +1561,18 @@ if (editButton) {
   // =========================================
   // COMPETITION FORM EVENTS
 $("#adminCompetitionsList")?.addEventListener("click", event => {
-  const button = event.target.closest(".edit-admin-competition");
+  const editButton = event.target.closest(".edit-admin-competition");
+  const publishButton = event.target.closest(".publish-admin-competition");
 
-  if (!button) return;
+  if (editButton) {
+    editAdminCompetition(editButton.dataset.id);
+    return;
+  }
 
-  editAdminCompetition(button.dataset.id);
+  if (publishButton) {
+    publishAdminCompetition(publishButton.dataset.id);
+  }
 });
-  $("#adminCompetitionForm")?.addEventListener(
-    "submit",
-    async event => {
-      event.preventDefault();
-      await saveAdminCompetition();
-    }
-  );
-
   $("#cancelCompetitionEdit")?.addEventListener("click", () => {
     $("#adminCompetitionForm")?.reset();
 
