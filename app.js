@@ -1242,6 +1242,75 @@ async function loadAdminProducts() {
     list.innerHTML = "<p>Unable to load products. Check admin permissions.</p>";
   }
 }
+async function publishAdminCompetition(id) {
+  const client = db();
+
+  if (!client || !id) return;
+
+  const confirmed = confirm(
+    "Publish this competition? Real-money bidding will remain disabled."
+  );
+
+  if (!confirmed) return;
+
+  try {
+    const { data: competition, error: loadError } = await client
+      .from("competitions")
+      .select("id, product_id, status, start_time, end_time, bid_price")
+      .eq("id", id)
+      .single();
+
+    if (loadError) throw loadError;
+
+    if (competition.status !== "draft") {
+      showToast("Only draft competitions can be published.");
+      return;
+    }
+
+    const startTime = new Date(competition.start_time);
+    const endTime = new Date(competition.end_time);
+
+    if (
+      !Number.isFinite(startTime.getTime()) ||
+      !Number.isFinite(endTime.getTime()) ||
+      endTime <= startTime ||
+      !Number.isInteger(Number(competition.bid_price)) ||
+      Number(competition.bid_price) < 1
+    ) {
+      showToast("Competition details are invalid.");
+      return;
+    }
+
+    const { data: product, error: productError } = await client
+      .from("products")
+      .select("id, status")
+      .eq("id", competition.product_id)
+      .single();
+
+    if (productError) throw productError;
+
+    if (product.status !== "published") {
+      showToast("Publish the product before publishing this competition.");
+      return;
+    }
+
+    const { error: updateError } = await client
+      .from("competitions")
+      .update({ status: "published" })
+      .eq("id", id)
+      .eq("status", "draft");
+
+    if (updateError) throw updateError;
+
+    showToast("Competition published. Real-money bidding remains disabled.");
+
+    await loadAdminCompetitions();
+
+  } catch (error) {
+    console.error("Publish competition error:", error);
+    showToast("Could not publish competition: " + error.message);
+  }
+}
 async function editAdminCompetition(id) {
   const client = db();
 
