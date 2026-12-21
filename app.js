@@ -1065,6 +1065,61 @@ async function loadAdminProducts() {
     list.innerHTML = "<p>Unable to load products. Check admin permissions.</p>";
   }
 }
+async function saveAdminProduct() {
+  const client = db();
+  if (!client) return;
+
+  const productId = $("#adminProductId")?.value.trim();
+  const name = $("#adminProductName")?.value.trim();
+  const description = $("#adminProductDescription")?.value.trim();
+  const imageUrl = $("#adminProductImage")?.value.trim();
+  const estimatedValue = Number($("#adminProductValue")?.value);
+  const status = $("#adminProductStatus")?.value;
+
+  if (!name || !description || !Number.isFinite(estimatedValue) || estimatedValue <= 0) {
+    showToast("Please enter valid product details.");
+    return;
+  }
+
+  const productData = {
+    name,
+    description,
+    image_url: imageUrl || null,
+    estimated_value: estimatedValue,
+    status
+  };
+
+  try {
+    let result;
+
+    if (productId) {
+      result = await client
+        .from("products")
+        .update(productData)
+        .eq("id", productId);
+    } else {
+      result = await client
+        .from("products")
+        .insert(productData);
+    }
+
+    if (result.error) throw result.error;
+
+    $("#adminProductForm")?.reset();
+
+    if ($("#adminProductId")) {
+      $("#adminProductId").value = "";
+    }
+
+    showToast(productId ? "Product updated successfully." : "Product saved successfully.");
+
+    await loadAdminProducts();
+
+  } catch (error) {
+    console.error("Admin product save error:", error);
+    showToast("Unable to save product. Check admin permissions.");
+  }
+}
   // =========================================
   // EVENT LISTENERS
   // =========================================
