@@ -1284,6 +1284,13 @@ if (
       handlePaymentProvider(providerButton);
       return;
     }
+// EDIT ADMIN PRODUCT
+const editButton = target.closest(".edit-admin-product");
+
+if (editButton) {
+  await editAdminProduct(editButton.dataset.id);
+  return;
+}
 
     // PRODUCT FILTER
     const filterButton = target.closest(".filter");
