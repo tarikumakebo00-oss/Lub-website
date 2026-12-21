@@ -1022,7 +1022,9 @@ function closeCompetitionDetails() {
       showToast("Amharic page translation is being prepared. Competition rules are available in both languages.");
     }
   }
-
+// =========================================
+// ADMIN PRODUCT MANAGEMENT FUNCTIONS
+// =========================================
   // =========================================
   // EVENT LISTENERS
   // =========================================
