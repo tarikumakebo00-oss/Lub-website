@@ -1142,6 +1142,32 @@ function closeCompetitionDetails() {
     });
 
     $("#language")?.addEventListener("change", handleLanguageChange);
+    // =========================================
+// ADMIN PRODUCT MANAGEMENT EVENTS
+// =========================================
+
+$("#adminProductsBtn")?.addEventListener("click", () => {
+  const manager = $("#adminProductManager");
+
+  if (manager) {
+    manager.style.display =
+      manager.style.display === "none" ? "block" : "none";
+  }
+
+  if (manager?.style.display === "block") {
+    loadAdminProducts();
+  }
+});
+
+$("#adminProductForm")?.addEventListener("submit", async event => {
+  event.preventDefault();
+  await saveAdminProduct();
+});
+
+$("#cancelProductEdit")?.addEventListener("click", () => {
+  $("#adminProductForm")?.reset();
+  $("#adminProductId").value = "";
+});
   }
 
   // =========================================
