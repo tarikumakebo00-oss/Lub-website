@@ -1116,9 +1116,9 @@ async function saveAdminProduct() {
     await loadAdminProducts();
 
   } catch (error) {
-    console.error("Admin product save error:", error);
-    showToast("Unable to save product. Check admin permissions.");
-  }
+  console.error("Admin product save error:", error);
+  showToast(error.message || "Unknown database error");
+}
 }
 async function editAdminProduct(id) {
   const client = db();
