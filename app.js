@@ -1101,11 +1101,25 @@ async function loadAdminCompetitions() {
       fee.textContent =
         "Entry fee: " + formatETB(competition.bid_price);
 
-      const editButton = document.createElement("button");
+      const editButton = const editButton = document.createElement("button");
 editButton.type = "button";
 editButton.className = "edit-admin-competition";
 editButton.textContent = "Edit";
 editButton.dataset.id = competition.id;
+
+const publishButton = document.createElement("button");
+publishButton.type = "button";
+publishButton.className = "publish-admin-competition";
+publishButton.textContent = "Publish";
+publishButton.dataset.id = competition.id;
+
+if (competition.status === "draft") {
+  item.append(title, status, fee, editButton, publishButton);
+} else {
+  item.append(title, status, fee, editButton);
+}
+
+list.appendChild(item);
 
 item.append(title, status, fee, editButton);
 list.appendChild(item);
