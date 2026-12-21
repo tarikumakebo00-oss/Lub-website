@@ -1190,6 +1190,7 @@ async function saveAdminCompetition() {
   console.error("Competition save error:", error);
   showToast("Could not save competition: " + error.message);
 }
+}
 async function loadAdminProducts() {
   const client = db();
   const list = $("#adminProductsList");
