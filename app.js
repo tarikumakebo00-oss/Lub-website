@@ -1101,9 +1101,14 @@ async function loadAdminCompetitions() {
       fee.textContent =
         "Entry fee: " + formatETB(competition.bid_price);
 
-      item.append(title, status, fee);
-      list.appendChild(item);
-    });
+      const editButton = document.createElement("button");
+editButton.type = "button";
+editButton.className = "edit-admin-competition";
+editButton.textContent = "Edit";
+editButton.dataset.id = competition.id;
+
+item.append(title, status, fee, editButton);
+list.appendChild(item);
 
   } catch (error) {
     console.error("Competition loading error:", error);
