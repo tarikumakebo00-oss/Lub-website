@@ -906,6 +906,71 @@
      style="display:none">
 
   <h3>Manage LUB Competitions</h3>
+<form id="adminCompetitionForm">
+
+  <input type="hidden" id="adminCompetitionId">
+
+  <label>
+    Select Product
+    <select id="adminCompetitionProduct" required>
+      <option value="">Choose a published product</option>
+    </select>
+  </label>
+
+  <label>
+    Competition Title
+    <input id="adminCompetitionTitle"
+      type="text"
+      placeholder="Enter competition title"
+      required>
+  </label>
+
+  <label>
+    Description
+    <textarea id="adminCompetitionDescription"
+      placeholder="Competition description"
+      required></textarea>
+  </label>
+
+  <label>
+    Start Date and Time
+    <input id="adminCompetitionStart"
+      type="datetime-local" required>
+  </label>
+
+  <label>
+    End Date and Time
+    <input id="adminCompetitionEnd"
+      type="datetime-local" required>
+  </label>
+
+  <label>
+    Entry Fee (ETB)
+    <input id="adminCompetitionBidPrice"
+      type="number" min="1" step="1" required>
+  </label>
+
+  <label>
+    Competition Status
+    <select id="adminCompetitionStatus">
+      <option value="draft">Draft</option>
+    </select>
+  </label>
+
+  <button class="gold-btn" type="submit">
+    Save Competition Draft
+  </button>
+
+  <button class="outline-btn" id="cancelCompetitionEdit"
+    type="button">
+    Cancel
+  </button>
+
+</form>
+
+<div id="adminCompetitionsList">
+  <p>Competition records will appear here.</p>
+</div>
   <p>Competition creation and management workspace.</p>
 
 </div>
