@@ -1483,6 +1483,13 @@ if (editButton) {
   // ADMIN PRODUCT MANAGEMENT EVENTS
   // =========================================
   // COMPETITION FORM EVENTS
+$("#adminCompetitionsList")?.addEventListener("click", event => {
+  const button = event.target.closest(".edit-admin-competition");
+
+  if (!button) return;
+
+  editAdminCompetition(button.dataset.id);
+});
   $("#adminCompetitionForm")?.addEventListener(
     "submit",
     async event => {
