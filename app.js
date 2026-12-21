@@ -1120,6 +1120,7 @@ if (competition.status === "draft") {
 }
 
 list.appendChild(item);
+    });
 
   } catch (error) {
     console.error("Competition loading error:", error);
