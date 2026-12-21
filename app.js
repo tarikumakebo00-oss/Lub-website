@@ -1036,7 +1036,7 @@ async function loadAdminProducts() {
   try {
     const { data, error } = await client
       .from("products")
-      .select("*")
+      .select("id, name, description, image_url, estimated_value, status, created_at")
       .order("created_at", { ascending: false });
 
     if (error) throw error;
@@ -1054,7 +1054,7 @@ async function loadAdminProducts() {
         <p>Status: ${escapeHTML(product.status || "")}</p>
         <button type="button"
           class="edit-admin-product"
-          data-id="${product.id}">
+          data-id="${escapeHTML(product.id)}">
           Edit
         </button>
       </div>
