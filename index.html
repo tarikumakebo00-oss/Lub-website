@@ -833,6 +833,66 @@
   </div>
 
   <div class="account-card">
+    <!-- PRODUCT MANAGEMENT WORKSPACE -->
+<div class="account-card" id="adminProductManager"
+     style="display:none">
+
+  <h3>Manage LUB Products</h3>
+  <p>Create and update products for competitions.</p>
+
+  <form id="adminProductForm">
+
+    <input type="hidden" id="adminProductId">
+
+    <label>
+      Product Name
+      <input id="adminProductName" type="text"
+        placeholder="Enter product name" required>
+    </label>
+
+    <label>
+      Description
+      <textarea id="adminProductDescription"
+        placeholder="Describe the product" required></textarea>
+    </label>
+
+    <label>
+      Product Image URL
+      <input id="adminProductImage" type="url"
+        placeholder="https://example.com/image.jpg">
+    </label>
+
+    <label>
+      Estimated Value (ETB)
+      <input id="adminProductValue" type="number"
+        min="1" step="0.01" required>
+    </label>
+
+    <label>
+      Product Status
+      <select id="adminProductStatus">
+        <option value="draft">Draft</option>
+        <option value="published">Published</option>
+      </select>
+    </label>
+
+    <button class="gold-btn" type="submit">
+      Save Product
+    </button>
+
+    <button class="outline-btn" id="cancelProductEdit"
+      type="button">
+      Cancel
+    </button>
+
+  </form>
+
+  <div id="adminProductsList">
+    <p>Loading products will be connected next.</p>
+  </div>
+
+</div>
+<!-- END PRODUCT MANAGEMENT WORKSPACE -->
     <h3>Competition Management</h3>
     <p>Create, review and manage competitions.</p>
     <button class="gold-btn" id="adminCompetitionsBtn" type="button">
