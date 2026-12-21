@@ -1530,10 +1530,12 @@ $("#adminCompetitionsBtn")?.addEventListener("click", () => {
     loadAdminCompetitions();
   }
 });
-  // =========================================
-  // SUPABASE AUTHENTICATION
-  // =========================================
 
+// CLOSE INITIALIZE EVENT LISTENERS
+}
+
+// =========================================
+// SUPABASE AUTHENTICATION
   
 async function initializeAuthentication() {
   const client = db();
