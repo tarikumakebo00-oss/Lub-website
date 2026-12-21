@@ -1216,6 +1216,53 @@ async function loadAdminProducts() {
     list.innerHTML = "<p>Unable to load products. Check admin permissions.</p>";
   }
 }
+async function editAdminCompetition(id) {
+  const client = db();
+
+  if (!client || !id) return;
+
+  try {
+    const { data, error } = await client
+      .from("competitions")
+      .select("*")
+      .eq("id", id)
+      .single();
+
+    if (error) throw error;
+
+    if (data.status !== "draft") {
+      showToast("Only draft competitions can be edited.");
+      return;
+    }
+
+    await loadCompetitionProducts();
+
+    const toLocalDateTime = value => {
+      const date = new Date(value);
+      date.setMinutes(
+        date.getMinutes() - date.getTimezoneOffset()
+      );
+      return date.toISOString().slice(0, 16);
+    };
+
+    $("#adminCompetitionId").value = data.id;
+    $("#adminCompetitionProduct").value = data.product_id;
+    $("#adminCompetitionTitle").value = data.title || "";
+    $("#adminCompetitionDescription").value =
+      data.description || "";
+    $("#adminCompetitionStart").value =
+      toLocalDateTime(data.start_time);
+    $("#adminCompetitionEnd").value =
+      toLocalDateTime(data.end_time);
+    $("#adminCompetitionBidPrice").value = data.bid_price;
+
+    showToast("Draft loaded for editing.");
+
+  } catch (error) {
+    console.error("Edit competition error:", error);
+    showToast("Unable to load competition for editing.");
+  }
+}
 async function saveAdminProduct() {
   const client = db();
   if (!client) return;
