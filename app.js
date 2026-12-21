@@ -1109,6 +1109,7 @@ editButton.dataset.id = competition.id;
 
 item.append(title, status, fee, editButton);
 list.appendChild(item);
+    });
 
   } catch (error) {
     console.error("Competition loading error:", error);
