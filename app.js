@@ -1450,6 +1450,9 @@ async function editAdminProduct(id) {
 
   
 function initializeEventListeners() {
+$("#loginBtn")?.addEventListener("click", () => {
+  openModal("login");
+});
 
   // =========================================
   // AUTHENTICATION FORM
