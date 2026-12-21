@@ -1159,22 +1159,36 @@ async function saveAdminCompetition() {
   };
 
   try {
-    const { error } = await client
+  let result;
+
+  if (competitionId) {
+    result = await client
+      .from("competitions")
+      .update(competition)
+      .eq("id", competitionId)
+      .eq("status", "draft");
+  } else {
+    result = await client
       .from("competitions")
       .insert(competition);
-
-    if (error) throw error;
-
-    showToast("Competition draft saved successfully.");
-
-    $("#adminCompetitionForm")?.reset();
-
-    await loadAdminCompetitions();
-
-  } catch (error) {
-    console.error("Competition save error:", error);
-    showToast("Could not save competition: " + error.message);
   }
+
+  if (result.error) throw result.error;
+
+  showToast(
+    competitionId
+      ? "Competition draft updated successfully."
+      : "Competition draft saved successfully."
+  );
+
+  $("#adminCompetitionForm")?.reset();
+  $("#adminCompetitionId").value = "";
+
+  await loadAdminCompetitions();
+
+} catch (error) {
+  console.error("Competition save error:", error);
+  showToast("Could not save competition: " + error.message);
 }
 async function loadAdminProducts() {
   const client = db();
