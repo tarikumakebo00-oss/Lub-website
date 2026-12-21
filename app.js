@@ -1027,148 +1027,208 @@ function closeCompetitionDetails() {
   // EVENT LISTENERS
   // =========================================
 
-  function initializeEventListeners() {
+  
+function initializeEventListeners() {
 
-    // Authentication form: submit only once.
-    $("#authForm")?.addEventListener("submit", async event => {
-      event.preventDefault();
-      await handleModalSubmit();
-    });
+  // =========================================
+  // AUTHENTICATION FORM
+  // =========================================
 
-    document.addEventListener("click", event => {
-      if (!(event.target instanceof Element)) return;
+  $("#authForm")?.addEventListener("submit", async event => {
+    event.preventDefault();
+    await handleModalSubmit();
+  });
 
-      const target = event.target;
+  // =========================================
+  // MAIN CLICK EVENTS
+  // =========================================
 
-      if (target.closest("#registerBtn")) {
-        openModal("register");
-        return;
-      }
+  document.addEventListener("click", async event => {
+    if (!(event.target instanceof Element)) return;
 
-      if (target.closest("#loginBtn")) {
+    const target = event.target;
+
+    // REGISTER
+    if (target.closest("#registerBtn")) {
+      openModal("register");
+      return;
+    }
+
+    // LOGIN
+    if (target.closest("#loginBtn")) {
+      openModal("login");
+      return;
+    }
+
+    // ACCOUNT
+    if (target.closest("#accountBtn")) {
+      try {
+        const { data, error } = await db().auth.getUser();
+
+        if (error) throw error;
+
+        if (data?.user) {
+          updateAccountDashboard(data.user);
+        } else {
+          openModal("login");
+        }
+      } catch (error) {
+        console.error("Account error:", error);
         openModal("login");
-        return;
       }
+      return;
+    }
 
-      if (target.closest("#accountBtn")) {
-        db()?.auth.getUser().then(({ data }) => {
-          if (data?.user) {
-            updateAccountDashboard(data.user);
-          } else {
-            openModal("login");
-          }
-        });
-        return;
+    // CLOSE LOGIN / REGISTER MODAL
+    if (target.closest("#closeModal")) {
+      closeModal();
+      return;
+    }
+
+    if (target.id === "modalBackdrop") {
+      closeModal();
+      return;
+    }
+
+    // LOGOUT
+    if (target.closest("#logoutBtn")) {
+      logout();
+      return;
+    }
+
+    // VIEW COMPETITION DETAILS
+    const viewButton = target.closest(".view-competition-btn");
+
+    if (viewButton) {
+      showCompetitionDetails(viewButton.dataset.id);
+      return;
+    }
+
+    // CLOSE COMPETITION DETAILS
+    if (target.closest("#closeCompetitionDetails")) {
+      closeCompetitionDetails();
+      return;
+    }
+
+    if (target.id === "competitionDetailsModal") {
+      closeCompetitionDetails();
+      return;
+    }
+
+    // ENTER COMPETITION
+    const enterButton = target.closest(".enter-competition-btn");
+
+    if (enterButton) {
+      closeCompetitionDetails();
+
+      try {
+        const { data, error } = await db().auth.getUser();
+
+        if (error) throw error;
+
+        if (data?.user) {
+          updateAccountDashboard(data.user);
+        } else {
+          openModal("login");
+        }
+      } catch (error) {
+        console.error("Competition entry error:", error);
+        openModal("login");
       }
+      return;
+    }
 
-      if (target.closest("#closeModal")) {
-        closeModal();
-        return;
+    // PRODUCT BUTTON
+    const productButton = target.closest(".view-btn");
+
+    if (productButton) {
+      handleProductButton(productButton);
+      return;
+    }
+
+    // PAYMENT PROVIDER
+    const providerButton = target.closest("[data-provider]");
+
+    if (providerButton) {
+      handlePaymentProvider(providerButton);
+      return;
+    }
+
+    // PRODUCT FILTER
+    const filterButton = target.closest(".filter");
+
+    if (filterButton) {
+      filterProducts(filterButton);
+      return;
+    }
+
+    // MOBILE MENU
+    if (target.closest("#menuBtn")) {
+      toggleMobileMenu();
+      return;
+    }
+
+    // CLOSE MOBILE MENU AFTER NAVIGATION
+    if (target.closest("#mainNavigation a")) {
+      $("#mainNavigation")?.classList.remove("open");
+      $("#menuBtn")?.setAttribute("aria-expanded", "false");
+
+      if ($("#menuBtn")) {
+        $("#menuBtn").textContent = "☰";
       }
+      return;
+    }
 
-      if (target.id === "modalBackdrop") {
-        closeModal();
-        return;
-      }
+  });
 
-      if (target.closest("#logoutBtn")) {
-        logout();
-        return;
-      }
+  // =========================================
+  // LANGUAGE SELECTION
+  // =========================================
 
-      const viewButton = target.closest(".view-competition-btn");
+  $("#language")?.addEventListener(
+    "change",
+    handleLanguageChange
+  );
 
-      if (viewButton) {
-        showCompetitionDetails(viewButton.dataset.id);
-        return;
-      }
+  // =========================================
+  // ADMIN PRODUCT MANAGEMENT EVENTS
+  // =========================================
 
-      if (target.closest("#closeCompetitionDetails")) {
-        closeCompetitionDetails();
-        return;
-      }
+  $("#adminProductsBtn")?.addEventListener("click", () => {
+    const manager = $("#adminProductManager");
 
-      if (target.id === "competitionDetailsModal") {
-        closeCompetitionDetails();
-        return;
-      }
+    if (!manager) return;
 
-      const enterButton = target.closest(".enter-competition-btn");
-
-      if (enterButton) {
-        closeCompetitionDetails();
-
-        db()?.auth.getUser().then(({ data }) => {
-          if (data?.user) {
-            updateAccountDashboard(data.user);
-          } else {
-            openModal("login");
-          }
-        });
-        return;
-      }
-
-      const productButton = target.closest(".view-btn");
-
-      if (productButton) {
-        handleProductButton(productButton);
-        return;
-      }
-
-      const providerButton = target.closest("[data-provider]");
-
-      if (providerButton) {
-        handlePaymentProvider(providerButton);
-        return;
-      }
-
-      const filterButton = target.closest(".filter");
-
-      if (filterButton) {
-        filterProducts(filterButton);
-        return;
-      }
-
-      if (target.closest("#menuBtn")) {
-        toggleMobileMenu();
-        return;
-      }
-
-      if (target.closest("#mainNavigation a")) {
-        $("#mainNavigation")?.classList.remove("open");
-        $("#menuBtn")?.setAttribute("aria-expanded", "false");
-        if ($("#menuBtn")) $("#menuBtn").textContent = "☰";
-      }
-    });
-
-    $("#language")?.addEventListener("change", handleLanguageChange);
-    // =========================================
-// ADMIN PRODUCT MANAGEMENT EVENTS
-// =========================================
-
-$("#adminProductsBtn")?.addEventListener("click", () => {
-  const manager = $("#adminProductManager");
-
-  if (manager) {
     manager.style.display =
-      manager.style.display === "none" ? "block" : "none";
-  }
+      manager.style.display === "none" ||
+      getComputedStyle(manager).display === "none"
+        ? "block"
+        : "none";
 
-  if (manager?.style.display === "block") {
-    loadAdminProducts();
-  }
-});
+    if (manager.style.display === "block") {
+      loadAdminProducts();
+    }
+  });
 
-$("#adminProductForm")?.addEventListener("submit", async event => {
-  event.preventDefault();
-  await saveAdminProduct();
-});
+  $("#adminProductForm")?.addEventListener(
+    "submit",
+    async event => {
+      event.preventDefault();
+      await saveAdminProduct();
+    }
+  );
 
-$("#cancelProductEdit")?.addEventListener("click", () => {
-  $("#adminProductForm")?.reset();
-  $("#adminProductId").value = "";
-});
-  }
+  $("#cancelProductEdit")?.addEventListener("click", () => {
+    $("#adminProductForm")?.reset();
+
+    const productId = $("#adminProductId");
+
+    if (productId) {
+      productId.value = "";
+    }
+  });
+
+}
 
   // =========================================
   // SUPABASE AUTHENTICATION
