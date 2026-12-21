@@ -1475,11 +1475,7 @@ function initializeEventListeners() {
       return;
     }
 
-    // LOGIN
-    if (target.closest("#loginBtn")) {
-      openModal("login");
-      return;
-    }
+    
 
     // ACCOUNT
     if (target.closest("#accountBtn")) {
