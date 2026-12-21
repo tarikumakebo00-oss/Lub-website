@@ -1313,13 +1313,60 @@ async function initializeAuthentication() {
   }
 }
 
+
 async function logout() {
   const client = db();
 
   if (!client) {
+    console.error("Supabase client is missing.");
     showToast("Database connection is not available.");
     return;
   }
+
+  try {
+    showToast("Logging out...");
+
+    const { error } = await client.auth.signOut({
+      scope: "global"
+    });
+
+    if (error) {
+      throw error;
+    }
+
+    const { data } = await client.auth.getSession();
+
+    if (data?.session) {
+      throw new Error("A login session is still active.");
+    }
+
+    const adminDashboard = $("#adminDashboard");
+    const accountDashboard = $("#myAccount");
+
+    if (adminDashboard) {
+      adminDashboard.style.display = "none";
+    }
+
+    if (accountDashboard) {
+      accountDashboard.style.display = "none";
+    }
+
+    const publicHome = $("#publicHome");
+    const publicHeader = $("#publicHeader");
+    const publicFooter = $("#publicFooter");
+
+    if (publicHome) publicHome.style.display = "";
+    if (publicHeader) publicHeader.style.display = "";
+    if (publicFooter) publicFooter.style.display = "";
+
+    showToast("Successfully logged out.");
+
+  } catch (error) {
+    console.error("Logout failed:", error);
+    showToast(error.message || "Logout failed. Please try again.");
+  }
+}
+
 
   try {
     const { error } = await client.auth.signOut();
