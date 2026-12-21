@@ -1148,7 +1148,7 @@ async function saveAdminCompetition() {
     showToast("Please check all competition details.");
     return;
   }
-
+const competitionId = $("#adminCompetitionId")?.value.trim();
   const competition = {
     product_id: productId,
     title,
