@@ -1025,6 +1025,46 @@ function closeCompetitionDetails() {
 // =========================================
 // ADMIN PRODUCT MANAGEMENT FUNCTIONS
 // =========================================
+async function loadAdminProducts() {
+  const client = db();
+  const list = $("#adminProductsList");
+
+  if (!client || !list) return;
+
+  list.innerHTML = "<p>Loading products...</p>";
+
+  try {
+    const { data, error } = await client
+      .from("products")
+      .select("*")
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+
+    if (!data || data.length === 0) {
+      list.innerHTML = "<p>No products found.</p>";
+      return;
+    }
+
+    list.innerHTML = data.map(product => `
+      <div class="admin-product-item">
+        <h4>${escapeHTML(product.name || "")}</h4>
+        <p>${escapeHTML(product.description || "")}</p>
+        <p>Estimated Value: ${formatETB(product.estimated_value)}</p>
+        <p>Status: ${escapeHTML(product.status || "")}</p>
+        <button type="button"
+          class="edit-admin-product"
+          data-id="${product.id}">
+          Edit
+        </button>
+      </div>
+    `).join("");
+
+  } catch (error) {
+    console.error("Admin product loading error:", error);
+    list.innerHTML = "<p>Unable to load products. Check admin permissions.</p>";
+  }
+}
   // =========================================
   // EVENT LISTENERS
   // =========================================
