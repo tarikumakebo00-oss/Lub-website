@@ -1272,7 +1272,11 @@ ${product.image_url ? `
                     <p>
                       Competition #${escapeHTML(competition.id)}:
                       ${escapeHTML(competition.title || "Untitled")}
-                      — ${escapeHTML(competition.status || "")}
+                      — $<span class="competition-status status-${escapeHTML(
+  String(competition.status || "unknown").toLowerCase()
+)}">
+  ${escapeHTML(competition.status || "Unknown")}
+</span>
                     </p>
                   `).join("")
                 : "<p>No linked competitions.</p>"
