@@ -862,11 +862,15 @@ placeholder="Enter your bid (e.g. 11.3 or 50.12)"
 
       const amount = Number(input?.value);
 
-      if (!Number.isSafeInteger(amount) || amount < 1) {
-        showToast("Enter a whole-number bid starting at 1 ETB.");
-        input?.focus();
-        return;
-      }
+      if (
+  !Number.isFinite(amount) ||
+  amount < 1 ||
+  !/^\d+(\.\d{1,2})?$/.test(input?.value.trim() || "")
+) {
+  showToast("Enter a valid bid of at least 1 ETB, with up to 2 decimal places.");
+  input?.focus();
+  return;
+}
 
       const { data: authData, error: authError } =
         await client.auth.getUser();
