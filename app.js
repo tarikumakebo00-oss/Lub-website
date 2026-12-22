@@ -1516,6 +1516,7 @@ $("#loginBtn")?.addEventListener("click", () => {
     if (!(event.target instanceof Element)) return;
 
     const target = event.target;
+console.log("LUB CLICK:", target);
 
     // REGISTER
     if (target.closest("#registerBtn")) {
