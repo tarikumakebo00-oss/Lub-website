@@ -1449,6 +1449,46 @@ async function editAdminProduct(id) {
     showToast("Unable to load product for editing.");
   }
 }
+async function deleteAdminProduct(id) {
+  const client = db();
+
+  if (!client || !id) return;
+
+  const confirmed = confirm(
+    "Are you sure you want to delete this product?"
+  );
+
+  if (!confirmed) return;
+
+  try {
+    const { data: competitions, error: checkError } = await client
+      .from("competitions")
+      .select("id")
+      .eq("product_id", id)
+      .limit(1);
+
+    if (checkError) throw checkError;
+
+    if (competitions && competitions.length > 0) {
+      showToast("Cannot delete: this product is linked to a competition.");
+      return;
+    }
+
+    const { error } = await client
+      .from("products")
+      .delete()
+      .eq("id", id);
+
+    if (error) throw error;
+
+    showToast("Product deleted successfully.");
+    await loadAdminProducts();
+
+  } catch (error) {
+    console.error("Product deletion error:", error);
+    showToast("Unable to delete product: " + error.message);
+  }
+}
   // =========================================
   // EVENT LISTENERS
   // =========================================
