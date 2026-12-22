@@ -1244,6 +1244,13 @@ async function loadAdminProducts() {
 
       return `
         <div class="admin-product-item">
+${product.image_url ? `
+  <img
+    src="${escapeHTML(product.image_url)}"
+    alt="${escapeHTML(product.name || "Product")}"
+    class="admin-product-image"
+  >
+` : ""}
           <h4>${escapeHTML(product.name || "")}</h4>
 
           <p>${escapeHTML(product.description || "")}</p>
