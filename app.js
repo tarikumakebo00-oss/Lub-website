@@ -1479,8 +1479,9 @@ showToast(
   competitionIds
 );
 return;
+}
 
-    const { error } = await client
+const { error } = await client
       .from("products")
       .delete()
       .eq("id", id);
