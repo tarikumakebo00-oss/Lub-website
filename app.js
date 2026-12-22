@@ -912,43 +912,72 @@ function closeCompetitionDetails() {
   // PUBLIC COMPETITION RESULTS
   // =========================================
 
-  async function loadPublicCompetitionResults() {
-    const container = $("#winners .result-panel");
-    const client = db();
+  
+async function loadPublicCompetitionResults() {
+  const container = $("#winners .result-panel");
+  const client = db();
 
-    if (!container || !client) return;
+  if (!container || !client) return;
 
-    container.innerHTML = "<p>Loading competition results...</p>";
+  container.innerHTML = "<p>Loading competition results...</p>";
 
-    try {
-      const { data, error } = await client.rpc(
-        "lub_public_competition_results"
-      );
+  try {
+    const { data, error } = await client.rpc(
+      "lub_public_competition_results"
+    );
 
-      if (error) throw error;
+    if (error) throw error;
 
-      if (!data || data.length === 0) {
-        container.innerHTML = "<p>No completed results yet.</p>";
-        return;
+    if (!data || data.length === 0) {
+      container.innerHTML = "<p>No completed results yet.</p>";
+      return;
+    }
+
+    container.innerHTML = data.map(result => {
+      const status = result.result_status;
+      let outcome = "";
+
+      if (status === "WINNER_FOUND") {
+        outcome = `
+          <p>Result: <strong>WINNER FOUND</strong></p>
+          <p>Winning Bid:
+            <strong>${formatETB(result.winning_bid_amount)}</strong>
+          </p>
+          <p>Verified Winner:
+            <strong>${escapeHTML(result.winner_display_name || "Winner verification pending")}</strong>
+          </p>
+        `;
+      } else if (status === "NO_WINNER") {
+        outcome = `
+          <p>Result: <strong>NO WINNER</strong></p>
+          <p>No qualifying unique paid bid was found.</p>
+        `;
+      } else {
+        outcome = `
+          <p>Result: <strong>UNDER REVIEW</strong></p>
+          <p>Result details are awaiting confirmation.</p>
+        `;
       }
 
-      container.innerHTML = data.map(result => `
+      return `
         <div class="result-item">
           <h3>${escapeHTML(result.competition_title || "LUB Competition")}</h3>
-          <p>Winning Bid: <strong>${formatETB(result.winning_bid_amount)}</strong></p>
+          <p>Product: ${escapeHTML(result.product_name || "LUB Product")}</p>
+          ${outcome}
           <p>Announced: ${
             result.announced_at
               ? escapeHTML(new Date(result.announced_at).toLocaleDateString())
               : "Not available"
           }</p>
         </div>
-      `).join("");
+      `;
+    }).join("");
 
-    } catch (error) {
-      console.error("Results loading error:", error);
-      container.innerHTML = "<p>Results are not available yet.</p>";
-    }
+  } catch (error) {
+    console.error("Results loading error:", error);
+    container.innerHTML = "<p>Results are not available yet.</p>";
   }
+}
 
   // =========================================
   // PRODUCT BUTTONS
