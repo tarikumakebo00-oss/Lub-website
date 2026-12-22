@@ -1686,3 +1686,34 @@ button:disabled {
 .admin-product-item button {
   margin-top: 12px;
 }
+/* LUB ADMIN PRODUCT TEXT AND BUTTONS */
+
+.admin-product-item p {
+  color: #e4eaf2;
+  line-height: 1.7;
+}
+
+.admin-product-item button {
+  background: #d5ac58;
+  color: #102440;
+  border: 1px solid #e7c779;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-right: 8px;
+}
+
+.admin-product-item button:hover {
+  background: #e7c779;
+}
+
+.admin-product-item .delete-admin-product {
+  background: #ffffff;
+  color: #a52a2a;
+  border-color: #a52a2a;
+}
+
+.admin-product-item .delete-admin-product:hover {
+  background: #ffe5e5;
+}
