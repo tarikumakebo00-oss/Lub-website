@@ -786,11 +786,10 @@ async function showCompetitionDetails(id) {
                   id="lubBidAmount"
                   name="bid_amount"
                   type="number"
-                  min="1"
-                  step="1"
-                  inputmode="numeric"
-                  placeholder="Enter a whole number"
-                  required
+min="1.00"
+step="0.01"
+inputmode="decimal"
+placeholder="Enter your bid (e.g. 11.3 or 50.12)"
                   style="display:block;width:100%;box-sizing:border-box;padding:13px;margin:10px 0;border:1px solid #cbd5e1;border-radius:8px;"
                 >
 
