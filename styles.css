@@ -1688,9 +1688,24 @@ button:disabled {
 }
 /* LUB ADMIN PRODUCT TEXT AND BUTTONS */
 
+.admin-product-item,
+.admin-product-item p,
+.admin-product-item div,
+.admin-product-item span {
+  color: #ffffff !important;
+}
+
+.admin-product-item h4,
+.admin-product-item strong {
+  color: #e7c779 !important;
+}
+
 .admin-product-item p {
-  color: #e4eaf2;
   line-height: 1.7;
+}
+
+.linked-competitions {
+  color: #ffffff !important;
 }
 
 .admin-product-item button {
