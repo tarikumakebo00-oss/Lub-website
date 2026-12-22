@@ -1470,9 +1470,15 @@ async function deleteAdminProduct(id) {
     if (checkError) throw checkError;
 
     if (competitions && competitions.length > 0) {
-      showToast("Cannot delete: this product is linked to a competition.");
-      return;
-    }
+      const competitionIds = competitions
+  .map(item => item.id)
+  .join(", ");
+
+showToast(
+  "Cannot delete this product. It is linked to competition(s): " +
+  competitionIds
+);
+return;
 
     const { error } = await client
       .from("products")
