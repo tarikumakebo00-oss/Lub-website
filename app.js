@@ -1235,6 +1235,11 @@ async function loadAdminProducts() {
           data-id="${escapeHTML(product.id)}">
           Edit
         </button>
+<button type="button"
+  class="delete-admin-product"
+  data-id="${escapeHTML(product.id)}">
+  Delete
+</button>
       </div>
     `).join("");
 
