@@ -325,49 +325,77 @@ if (pendingPayments) {
     }
   }
 
-  async function loadMyCompetitionResults() {
-    const container = $("#myCompetitionResults");
-    const client = db();
+  
+async function loadMyCompetitionResults() {
+  const container = $("#myCompetitionResults");
+  const client = db();
 
-    if (!container || !client) return;
-const { data: winCount, error: winError } =
-  await client.rpc("lub_my_win_count");
+  if (!container || !client) return;
 
-if (winError) {
-  console.error("Win count error:", winError);
-} else {
-  const wins = $("#myWins");
-  if (wins) wins.textContent = winCount ?? 0;
-}
-    try {
-      const { data, error } = await client.rpc(
-        "lub_public_competition_results"
-      );
+  const { data: winCount, error: winError } =
+    await client.rpc("lub_my_win_count");
 
-      if (error) throw error;
+  if (winError) {
+    console.error("Win count error:", winError);
+  } else {
+    const wins = $("#myWins");
+    if (wins) wins.textContent = winCount ?? 0;
+  }
 
-      if (!data || data.length === 0) {
-        container.innerHTML = "<p>No competition results yet.</p>";
-        return;
+  container.innerHTML = "<p>Loading your competition results...</p>";
+
+  try {
+    const { data, error } = await client.rpc(
+      "lub_public_competition_results"
+    );
+
+    if (error) throw error;
+
+    if (!data || data.length === 0) {
+      container.innerHTML = "<p>No competition results yet.</p>";
+      return;
+    }
+
+    container.innerHTML = data.map(result => {
+      let outcome = "";
+
+      if (result.result_status === "WINNER_FOUND") {
+        outcome = `
+          <p>Result: <strong>WINNER FOUND</strong></p>
+          <p>Winning Bid:
+            <strong>${formatETB(result.winning_bid_amount)}</strong>
+          </p>
+        `;
+      } else if (result.result_status === "NO_WINNER") {
+        outcome = `
+          <p>Result: <strong>NO WINNER</strong></p>
+          <p>No qualifying unique paid bid was found.</p>
+        `;
+      } else {
+        outcome = `
+          <p>Result: <strong>UNDER REVIEW</strong></p>
+        `;
       }
 
-      container.innerHTML = data.map(result => `
+      return `
         <div class="activity-record">
-          <p>${escapeHTML(result.competition_title || "LUB Competition")}</p>
-          <p>Winning Bid: <strong>${formatETB(result.winning_bid_amount)}</strong></p>
+          <p><strong>${escapeHTML(result.competition_title || "LUB Competition")}</strong></p>
+          ${outcome}
           <p>Announced: ${
             result.announced_at
               ? escapeHTML(new Date(result.announced_at).toLocaleString())
               : "Not available"
           }</p>
         </div>
-      `).join("");
+      `;
+    }).join("");
 
-    } catch (error) {
-      console.error("Competition results error:", error);
-      container.innerHTML = "<p>Unable to load competition results.</p>";
-    }
+  } catch (error) {
+    console.error("Competition results error:", error);
+    container.innerHTML = "<p>Unable to load competition results.</p>";
   }
+}
+
   // =========================================
   // ACCOUNT DASHBOARD
   // =========================================
