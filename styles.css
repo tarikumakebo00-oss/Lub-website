@@ -1620,3 +1620,69 @@ button:disabled {
     animation-duration: .01ms !important;
   }
 }
+/* LUB ADMIN PRODUCT CARDS */
+.admin-product-item {
+  background: #102440;
+  border: 1px solid #d5ac58;
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 18px;
+  color: #ffffff;
+  box-shadow: 0 5px 16px rgba(16, 36, 64, 0.15);
+}
+
+.admin-product-item h4 {
+  color: #e7c779;
+  font-size: 18px;
+  margin: 12px 0;
+}
+
+.admin-product-image {
+  width: 100%;
+  max-width: 260px;
+  height: 180px;
+  object-fit: contain;
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 8px;
+}
+
+.linked-competitions {
+  background: #183553;
+  border: 1px solid rgba(213, 172, 88, 0.5);
+  border-radius: 10px;
+  padding: 12px;
+  margin-top: 14px;
+}
+
+.linked-competitions strong {
+  color: #e7c779;
+}
+
+.competition-status {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.competition-status.status-active {
+  background: #d8f3dc;
+  color: #176b35;
+}
+
+.competition-status.status-draft {
+  background: #fff0c2;
+  color: #805b00;
+}
+
+.competition-status.status-completed {
+  background: #dce8ff;
+  color: #174a91;
+}
+
+.admin-product-item button {
+  margin-top: 12px;
+}
