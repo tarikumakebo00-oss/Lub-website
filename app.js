@@ -1624,9 +1624,15 @@ if (
     }
 // EDIT ADMIN PRODUCT
 const editButton = target.closest(".edit-admin-product");
+const deleteButton = target.closest(".delete-admin-product");
 
 if (editButton) {
   await editAdminProduct(editButton.dataset.id);
+  return;
+}
+
+if (deleteButton) {
+  await deleteAdminProduct(deleteButton.dataset.id);
   return;
 }
 
