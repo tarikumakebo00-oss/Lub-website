@@ -747,7 +747,7 @@ async function showCompetitionDetails(id) {
       <div class="rules-language">
         <h4>English</h4>
         <ol>
-          <li>Every valid bid must be a whole number of at least 1 ETB.</li>
+          <li>Every valid bid must be at least 1 ETB and may include up to 2 decimal places.</li>
           <li>Duplicate bid amounts do not qualify as unique bids.</li>
           <li>The lowest amount submitted exactly once wins.</li>
           <li>Results are calculated after the competition closes.</li>
