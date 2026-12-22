@@ -1203,6 +1203,7 @@ const competitionId = $("#adminCompetitionId")?.value.trim();
   showToast("Could not save competition: " + error.message);
 }
 }
+
 async function loadAdminProducts() {
   const client = db();
   const list = $("#adminProductsList");
@@ -1212,42 +1213,87 @@ async function loadAdminProducts() {
   list.innerHTML = "<p>Loading products...</p>";
 
   try {
-    const { data, error } = await client
+    const { data: products, error } = await client
       .from("products")
       .select("id, name, description, image_url, estimated_value, status, created_at")
       .order("created_at", { ascending: false });
 
     if (error) throw error;
 
-    if (!data || data.length === 0) {
+    if (!products || products.length === 0) {
       list.innerHTML = "<p>No products found.</p>";
       return;
     }
 
-    list.innerHTML = data.map(product => `
-      <div class="admin-product-item">
-        <h4>${escapeHTML(product.name || "")}</h4>
-        <p>${escapeHTML(product.description || "")}</p>
-        <p>Estimated Value: ${formatETB(product.estimated_value)}</p>
-        <p>Status: ${escapeHTML(product.status || "")}</p>
-        <button type="button"
-          class="edit-admin-product"
-          data-id="${escapeHTML(product.id)}">
-          Edit
-        </button>
-<button type="button"
-  class="delete-admin-product"
-  data-id="${escapeHTML(product.id)}">
-  Delete
-</button>
-      </div>
-    `).join("");
+    const productIds = products.map(product => product.id);
+
+    const { data: competitions, error: competitionError } =
+      await client
+        .from("competitions")
+        .select("id, product_id, title, status")
+        .in("product_id", productIds);
+
+    if (competitionError) throw competitionError;
+
+    const linkedCompetitions = competitions || [];
+
+    list.innerHTML = products.map(product => {
+      const linked = linkedCompetitions.filter(
+        competition => String(competition.product_id) === String(product.id)
+      );
+
+      return `
+        <div class="admin-product-item">
+          <h4>${escapeHTML(product.name || "")}</h4>
+
+          <p>${escapeHTML(product.description || "")}</p>
+
+          <p>Estimated Value:
+            ${formatETB(product.estimated_value)}
+          </p>
+
+          <p>Status:
+            ${escapeHTML(product.status || "")}
+          </p>
+
+          <div class="linked-competitions">
+            <strong>Linked Competitions (${linked.length})</strong>
+
+            ${
+              linked.length
+                ? linked.map(competition => `
+                    <p>
+                      Competition #${escapeHTML(competition.id)}:
+                      ${escapeHTML(competition.title || "Untitled")}
+                      — ${escapeHTML(competition.status || "")}
+                    </p>
+                  `).join("")
+                : "<p>No linked competitions.</p>"
+            }
+          </div>
+
+          <button type="button"
+            class="edit-admin-product"
+            data-id="${escapeHTML(product.id)}">
+            Edit
+          </button>
+
+          <button type="button"
+            class="delete-admin-product"
+            data-id="${escapeHTML(product.id)}">
+            Delete
+          </button>
+        </div>
+      `;
+    }).join("");
 
   } catch (error) {
     console.error("Admin product loading error:", error);
-    list.innerHTML = "<p>Unable to load products. Check admin permissions.</p>";
+    list.innerHTML =
+      "<p>Unable to load products. Check admin permissions.</p>";
   }
 }
+
 async function publishAdminCompetition(id) {
   const client = db();
 
