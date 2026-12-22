@@ -1751,3 +1751,36 @@ button:disabled {
   color: #1760B5 !important;
   border: 1px solid #1760B5;
 }
+/* LUB LINKED COMPETITIONS DESIGN */
+
+.linked-competitions {
+  background: #102440 !important;
+  border: 2px solid #D5AC58 !important;
+  border-radius: 14px;
+  padding: 16px;
+  margin-top: 18px;
+  box-shadow: 0 4px 12px rgba(16, 36, 64, 0.18);
+}
+
+.linked-competitions > strong {
+  display: block;
+  color: #E7C779 !important;
+  font-size: 15px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(231, 199, 121, 0.4);
+}
+
+.linked-competitions p {
+  color: #FFFFFF !important;
+  background: #183553;
+  border-radius: 9px;
+  padding: 11px;
+  margin: 9px 0;
+  line-height: 1.7;
+}
+
+.linked-competitions .competition-status {
+  margin-left: 5px;
+  font-weight: 800;
+}
