@@ -1272,7 +1272,7 @@ ${product.image_url ? `
                     <p>
                       Competition #${escapeHTML(competition.id)}:
                       ${escapeHTML(competition.title || "Untitled")}
-                      — $<span class="competition-status status-${escapeHTML(
+                      — <span class="competition-status status-${escapeHTML(
   String(competition.status || "unknown").toLowerCase()
 )}">
   ${escapeHTML(competition.status || "Unknown")}
