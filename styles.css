@@ -1732,3 +1732,22 @@ button:disabled {
 .admin-product-item .delete-admin-product:hover {
   background: #ffe5e5;
 }
+/* LUB COMPETITION STATUS COLORS */
+
+.competition-status.status-active {
+  background: #D8F3DC !important;
+  color: #16803C !important;
+  border: 1px solid #16803C;
+}
+
+.competition-status.status-draft {
+  background: #FFF2CC !important;
+  color: #A87900 !important;
+  border: 1px solid #D5AC58;
+}
+
+.competition-status.status-completed {
+  background: #DCEBFF !important;
+  color: #1760B5 !important;
+  border: 1px solid #1760B5;
+}
