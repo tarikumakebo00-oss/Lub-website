@@ -1625,6 +1625,10 @@ if (editButton) {
   // ADMIN PRODUCT MANAGEMENT EVENTS
   // =========================================
   // COMPETITION FORM EVENTS
+$("#adminCompetitionForm")?.addEventListener("submit", async event => {
+  event.preventDefault();
+  await saveAdminCompetition();
+});
 $("#adminCompetitionsList")?.addEventListener("click", event => {
   const editButton = event.target.closest(".edit-admin-competition");
   const publishButton = event.target.closest(".publish-admin-competition");
