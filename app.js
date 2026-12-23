@@ -1459,7 +1459,7 @@ async function publishAdminCompetition(id) {
 
     const { error: updateError } = await client
       .from("competitions")
-     .update({ status: "active" })
+           .update({ status: "active" })
       .eq("id", id)
       .eq("status", "draft");
 
