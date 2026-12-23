@@ -1846,10 +1846,34 @@ if (deleteButton) {
   // LANGUAGE SELECTION
   // =========================================
 
-  $("#language")?.addEventListener(
+  // =========================================
+// LANGUAGE SELECTION
+// =========================================
+
+const languageSelector = $("#language");
+
+if (languageSelector) {
+  let savedLanguage = "en";
+
+  try {
+    savedLanguage = localStorage.getItem("lubLanguage") || "en";
+  } catch (error) {
+    console.warn("Could not load saved language.");
+  }
+
+  if (!["en", "am"].includes(savedLanguage)) {
+    savedLanguage = "en";
+  }
+
+  languageSelector.value = savedLanguage;
+
+  languageSelector.addEventListener(
     "change",
     handleLanguageChange
   );
+
+  applyTranslations(savedLanguage);
+}
 
   // =========================================
   // ADMIN PRODUCT MANAGEMENT EVENTS
