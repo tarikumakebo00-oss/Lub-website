@@ -1984,20 +1984,10 @@ $("#adminCompetitionsBtn")?.addEventListener("click", () => {
   }
 });
 // ADMIN BID MANAGEMENT
-$("#adminBidsBtn")?.addEventListener("click", async () => {
-showToast("BID BUTTON CLICKED");
-  const manager = $("#adminBidsManager");
-
-  if (!manager) {
-    showToast("Bid management workspace is not available.");
-    return;
-  }
-
-  manager.style.display =
-    manager.style.display === "block" ? "none" : "block";
-
-  if (manager.style.display === "block") {
-    await loadAdminBids();
+// TEMPORARY MANAGE BIDS CLICK TEST
+document.addEventListener("click", event => {
+  if (event.target.closest("#adminBidsBtn")) {
+    alert("MANAGE BIDS BUTTON DETECTED");
   }
 });
 
