@@ -1076,46 +1076,10 @@ async function loadPublicCompetitionResults() {
   // =========================================
 
   
-const lubTranslations = {
-  en: {
-    products: "Products",
-    how: "How it works",
-    competitions: "Competitions",
-    results: "Results",
-    account: "Account",
-    login: "Login",
-    step2desc: "Choose a bid of at least 1 ETB, with up to 2 decimal places."
-  },
-
-  am: {
-    products: "ምርቶች",
-    how: "እንዴት ይሰራል",
-    competitions: "ውድድሮች",
-    results: "ውጤቶች",
-    account: "መለያ",
-    login: "ግባ",
-    step2desc: "ቢያንስ 1 ብር እና እስከ 2 የአስርዮሽ ቦታዎች ያሉትን ጨረታ ያስገቡ።"
-  }
-};
-
-function applyLUBTranslations(language) {
-  const translations = lubTranslations[language] || lubTranslations.en;
-
-  document.documentElement.lang = language;
-
-  document.querySelectorAll("[data-i18n]").forEach(element => {
-    const key = element.dataset.i18n;
-
-    if (translations[key]) {
-      element.textContent = translations[key];
-    }
-  });
-}
-
 function handleLanguageChange() {
   const language = $("#language")?.value || "en";
 
-  applyLUBTranslations(language);
+  document.documentElement.lang = language;
 
   showToast(
     language === "am"
@@ -1123,7 +1087,6 @@ function handleLanguageChange() {
       : "English language selected."
   );
 }
-
 // =========================================
 // ADMIN PRODUCT MANAGEMENT FUNCTIONS
 // =========================================
