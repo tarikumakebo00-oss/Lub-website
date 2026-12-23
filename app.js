@@ -1985,6 +1985,7 @@ $("#adminCompetitionsBtn")?.addEventListener("click", () => {
 });
 // ADMIN BID MANAGEMENT
 $("#adminBidsBtn")?.addEventListener("click", async () => {
+showToast("BID BUTTON CLICKED");
   const manager = $("#adminBidsManager");
 
   if (!manager) {
