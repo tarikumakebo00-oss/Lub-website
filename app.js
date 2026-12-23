@@ -1076,12 +1076,16 @@ async function loadPublicCompetitionResults() {
   // =========================================
 
   function handleLanguageChange() {
-    const language = $("#language")?.value;
+  const language = $("#language")?.value || "en";
 
-    if (language === "am") {
-      showToast("Amharic page translation is being prepared. Competition rules are available in both languages.");
-    }
-  }
+  document.documentElement.lang = language;
+
+  showToast(
+    language === "am"
+      ? "የአማርኛ ቋንቋ ተመርጧል።"
+      : "English language selected."
+  );
+}
 // =========================================
 // ADMIN PRODUCT MANAGEMENT FUNCTIONS
 // =========================================
