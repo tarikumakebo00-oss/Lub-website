@@ -2018,10 +2018,6 @@ if (deleteButton) {
     }
 // ADMIN BID MANAGEMENT
 if (target.closest("#adminBidsBtn")) {
-  showToast("Bid Management button clicked.");
-
-  const manager = $("#adminBidsManager");
-if (target.closest("#adminBidsBtn")) {
   const manager = $("#adminBidsManager");
 
   if (!manager) {
