@@ -2033,6 +2033,7 @@ async function initializeAuthentication() {
 
         const status = $("#adminAccessStatus");
         if (status) status.textContent = "Authorized administrator";
+await loadAdminBids();
 
         return;
       }
