@@ -1731,9 +1731,10 @@ async function loadAdminPayments() {
 
     if (error) throw error;
 
-    const payments = data || [];
+    adminPaymentRecords = data || [];
 
-    // PAYMENT SUMMARY COUNTS
+    const payments = adminPaymentRecords;
+
     const totalCount = $("#paymentTotalCount");
     const pendingCount = $("#paymentPendingCount");
     const paidCount = $("#paymentPaidCount");
@@ -1753,27 +1754,90 @@ async function loadAdminPayments() {
         payments.filter(p => p.status === "failed").length;
     }
 
-    if (payments.length === 0) {
-      list.innerHTML = "<p>No payment records found.</p>";
-      return;
+    list.innerHTML = `
+      <div class="payment-tools">
+        <input
+          type="search"
+          id="adminPaymentSearch"
+          placeholder="Search Payment ID or Bid ID"
+        >
+
+        <select id="adminPaymentStatusFilter">
+          <option value="all">All statuses</option>
+          <option value="pending">Pending</option>
+          <option value="paid">Paid</option>
+          <option value="failed">Failed</option>
+          <option value="cancelled">Cancelled</option>
+        </select>
+
+        <button type="button" id="refreshAdminPayments">
+          Refresh Payments
+        </button>
+      </div>
+
+      <div id="adminPaymentRecords"></div>
+    `;
+
+    const search = $("#adminPaymentSearch");
+    const filter = $("#adminPaymentStatusFilter");
+    const records = $("#adminPaymentRecords");
+    const refresh = $("#refreshAdminPayments");
+
+    function renderPayments() {
+      const query = search.value.trim().toLowerCase();
+      const status = filter.value;
+
+      const filtered = payments.filter(payment => {
+        const matchesSearch =
+          String(payment.id).toLowerCase().includes(query) ||
+          String(payment.bid_id).toLowerCase().includes(query);
+
+        const matchesStatus =
+          status === "all" || payment.status === status;
+
+        return matchesSearch && matchesStatus;
+      });
+
+      if (filtered.length === 0) {
+        records.innerHTML = "<p>No matching payment records found.</p>";
+        return;
+      }
+
+      records.innerHTML = filtered.map(payment => `
+        <div class="activity-record">
+          <p>Payment ID: ${escapeHTML(payment.id)}</p>
+          <p>Bid ID: ${escapeHTML(payment.bid_id)}</p>
+          <p>User ID: ${escapeHTML(payment.user_id)}</p>
+          <p>Amount:
+            <strong>
+              ${escapeHTML(payment.amount)}
+              ${escapeHTML(payment.currency || "ETB")}
+            </strong>
+          </p>
+          <p>Provider: ${escapeHTML(payment.provider || "Unselected")}</p>
+          <p>Status: <strong>${escapeHTML(payment.status)}</strong></p>
+          <p>Verified:
+            ${payment.verified_at
+              ? escapeHTML(new Date(payment.verified_at).toLocaleString())
+              : "Not verified"}
+          </p>
+          <p>Created:
+            ${escapeHTML(new Date(payment.created_at).toLocaleString())}
+          </p>
+        </div>
+      `).join("");
     }
 
-    list.innerHTML = payments.map(payment => `
-      <div class="activity-record">
-        <p>Payment ID: ${escapeHTML(payment.id)}</p>
-        <p>Bid ID: ${escapeHTML(payment.bid_id)}</p>
-        <p>User ID: ${escapeHTML(payment.user_id)}</p>
-        <p>Amount: <strong>${escapeHTML(payment.amount)} ${escapeHTML(payment.currency || "ETB")}</strong></p>
-        <p>Provider: ${escapeHTML(payment.provider || "Unselected")}</p>
-        <p>Status: <strong>${escapeHTML(payment.status)}</strong></p>
-        <p>Verified: ${payment.verified_at ? escapeHTML(new Date(payment.verified_at).toLocaleString()) : "Not verified"}</p>
-        <p>Created: ${escapeHTML(new Date(payment.created_at).toLocaleString())}</p>
-      </div>
-    `).join("");
+    search.addEventListener("input", renderPayments);
+    filter.addEventListener("change", renderPayments);
+    refresh.addEventListener("click", loadAdminPayments);
+
+    renderPayments();
 
   } catch (error) {
     console.error("Admin payment monitoring error:", error);
-    list.innerHTML = "<p>Unable to load payments. Check administrator permissions.</p>";
+    list.innerHTML =
+      "<p>Unable to load payments. Check administrator permissions.</p>";
   }
 }
   // =========================================
