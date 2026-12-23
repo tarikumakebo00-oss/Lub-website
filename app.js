@@ -1738,7 +1738,7 @@ $("#loginBtn")?.addEventListener("click", () => {
 
     const target = event.target;
 console.log("LUB CLICK:", target);
-
+console.log("ADMIN BIDS CLICK HANDLER READY");
     // REGISTER
     if (target.closest("#registerBtn")) {
       openModal("register");
