@@ -62,26 +62,9 @@
 
   return new Intl.NumberFormat("en-US", {
     minimumFractionDigits: 0,
-    maximumFractionDigits: 0
+    maximumFractionDigits: 2
   }).format(amount) + " ETB";
 }
-
-  function normalizePhone(value) {
-    let phone = String(value || "").trim().replace(/[\s()-]/g, "");
-
-    if (phone.startsWith("09") || phone.startsWith("07")) {
-      phone = "+251" + phone.substring(1);
-    } else if (phone.startsWith("251")) {
-      phone = "+" + phone;
-    }
-
-    return phone;
-  }
-
-  function getErrorMessage(error) {
-    return error?.message || "Something went wrong. Please try again.";
-  }
-
   // =========================================
   // LOGIN AND REGISTRATION MODAL
   // =========================================
