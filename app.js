@@ -2101,6 +2101,10 @@ if (status) status.textContent = "Authorized administrator";
 console.log("LUB ADMIN: Loading bid monitoring...");
 await loadAdminBids();
 
+console.log("LUB ADMIN: Loading payment monitoring...");
+await loadAdminPayments();
+
+return;
 return;
         return;
       }
