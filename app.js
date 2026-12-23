@@ -2032,9 +2032,12 @@ async function initializeAuthentication() {
         if (publicFooter) publicFooter.style.display = "none";
 
         const status = $("#adminAccessStatus");
-        if (status) status.textContent = "Authorized administrator";
+if (status) status.textContent = "Authorized administrator";
+
+console.log("LUB ADMIN: Loading bid monitoring...");
 await loadAdminBids();
 
+return;
         return;
       }
 
