@@ -1931,11 +1931,12 @@ if (deleteButton) {
       return;
     }
     // ADMIN BID MANAGEMENT
-    if (target.closest("#adminBidsBtn")) {
-      const manager = $("#adminBidsManager");
+    
+    if (target.closest("#adminPaymentsBtn")) {
+      const manager = $("#adminPaymentsManager");
 
       if (!manager) {
-        showToast("Bid management workspace is not available.");
+        showToast("Payment management workspace is not available.");
         return;
       }
 
@@ -1945,11 +1946,12 @@ if (deleteButton) {
           : "none";
 
       if (manager.style.display === "block") {
-        await loadAdminBids();
+        await loadAdminPayments();
       }
 
       return;
     }
+
     // MOBILE MENU
     if (target.closest("#menuBtn")) {
       toggleMobileMenu();
