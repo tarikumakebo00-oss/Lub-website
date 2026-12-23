@@ -1216,6 +1216,9 @@ publishButton.dataset.id = competition.id;
 if (competition.status === "draft") {
   item.append(title, status, fee, editButton, publishButton);
 } else {
+  item.append(title, status, fee);
+}
+} else {
   item.append(title, status, fee, editButton);
 }
 
