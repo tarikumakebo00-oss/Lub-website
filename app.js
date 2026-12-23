@@ -1730,12 +1730,34 @@ async function loadAdminPayments() {
 
     if (error) throw error;
 
-    if (!data || data.length === 0) {
+    const payments = data || [];
+
+    // PAYMENT SUMMARY COUNTS
+    const totalCount = $("#paymentTotalCount");
+    const pendingCount = $("#paymentPendingCount");
+    const paidCount = $("#paymentPaidCount");
+    const failedCount = $("#paymentFailedCount");
+
+    if (totalCount) totalCount.textContent = payments.length;
+    if (pendingCount) {
+      pendingCount.textContent =
+        payments.filter(p => p.status === "pending").length;
+    }
+    if (paidCount) {
+      paidCount.textContent =
+        payments.filter(p => p.status === "paid").length;
+    }
+    if (failedCount) {
+      failedCount.textContent =
+        payments.filter(p => p.status === "failed").length;
+    }
+
+    if (payments.length === 0) {
       list.innerHTML = "<p>No payment records found.</p>";
       return;
     }
 
-    list.innerHTML = data.map(payment => `
+    list.innerHTML = payments.map(payment => `
       <div class="activity-record">
         <p>Payment ID: ${escapeHTML(payment.id)}</p>
         <p>Bid ID: ${escapeHTML(payment.bid_id)}</p>
