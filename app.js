@@ -2015,8 +2015,7 @@ async function logout() {
   async function initializeLUB() {
     initializeEventListeners();
 
-    await initializeAuthentication();
-
+    // await initializeAuthentication();
     await loadActiveCompetitions("#publicActiveCompetitionList");
 
     await loadPublicCompetitionResults();
