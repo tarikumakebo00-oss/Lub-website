@@ -1081,6 +1081,7 @@ async function loadPublicCompetitionResults() {
 
 const lubTranslations = {
   en: {
+    home: "Home",
     products: "Products",
     how: "How it works",
     competitions: "Competitions",
@@ -1091,6 +1092,7 @@ const lubTranslations = {
   },
 
   am: {
+    home: "መነሻ",
     products: "ምርቶች",
     how: "እንዴት ይሰራል",
     competitions: "ውድድሮች",
