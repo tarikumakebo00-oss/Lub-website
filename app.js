@@ -1074,30 +1074,7 @@ async function loadPublicCompetitionResults() {
   // =========================================
   // LANGUAGE SELECTOR
   // =========================================
-const languageSelector = $("#language");
 
-if (languageSelector) {
-  let savedLanguage = "en";
-
-  try {
-    savedLanguage = localStorage.getItem("lubLanguage") || "en";
-  } catch (error) {
-    console.warn("Could not load saved language.");
-  }
-
-  if (!["en", "am"].includes(savedLanguage)) {
-    savedLanguage = "en";
-  }
-
-  languageSelector.value = savedLanguage;
-
-  languageSelector.addEventListener(
-    "change",
-    handleLanguageChange
-  );
-
-  applyTranslations(savedLanguage);
-}
 // =========================================
 // LUB ETHIOPIA — ENGLISH / AMHARIC
 // =========================================
