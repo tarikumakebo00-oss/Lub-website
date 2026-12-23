@@ -992,7 +992,19 @@
 
 </div>
  
+
 <div class="account-card">
+  <h3>Payment Management</h3>
+  <p>Review payment records and verification status.</p>
+
+  <button class="gold-btn" id="adminPaymentsBtn" type="button">
+    Manage Payments
+  </button>
+</div>
+
+<div class="account-card" id="adminPaymentsManager"
+     style="display:none">
+
   <h3>Payment Monitoring</h3>
   <p>Review payment records and verification status.</p>
 
@@ -1017,6 +1029,13 @@
       <h3 id="paymentFailedCount">0</h3>
     </div>
   </div>
+
+  <div id="adminPaymentsList">
+    <p>Payment records will appear here.</p>
+  </div>
+
+</div>
+
 
   <div id="adminPaymentsList">
     <p>Payment records will appear here.</p>
