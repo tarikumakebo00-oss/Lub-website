@@ -1710,6 +1710,49 @@ async function loadAdminBids() {
     list.innerHTML = "<p>Unable to load bids. Check administrator permissions.</p>";
   }
 }
+// =========================================
+// ADMIN PAYMENT MONITORING — READ ONLY
+// =========================================
+
+async function loadAdminPayments() {
+  const client = db();
+  const list = $("#adminPaymentsList");
+
+  if (!client || !list) return;
+
+  list.innerHTML = "<p>Loading payment records...</p>";
+
+  try {
+    const { data, error } = await client
+      .from("payment_transactions")
+      .select("id, bid_id, user_id, amount, currency, provider, status, verified_at, created_at")
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+
+    if (!data || data.length === 0) {
+      list.innerHTML = "<p>No payment records found.</p>";
+      return;
+    }
+
+    list.innerHTML = data.map(payment => `
+      <div class="activity-record">
+        <p>Payment ID: ${escapeHTML(payment.id)}</p>
+        <p>Bid ID: ${escapeHTML(payment.bid_id)}</p>
+        <p>User ID: ${escapeHTML(payment.user_id)}</p>
+        <p>Amount: <strong>${escapeHTML(payment.amount)} ${escapeHTML(payment.currency || "ETB")}</strong></p>
+        <p>Provider: ${escapeHTML(payment.provider || "Unselected")}</p>
+        <p>Status: <strong>${escapeHTML(payment.status)}</strong></p>
+        <p>Verified: ${payment.verified_at ? escapeHTML(new Date(payment.verified_at).toLocaleString()) : "Not verified"}</p>
+        <p>Created: ${escapeHTML(new Date(payment.created_at).toLocaleString())}</p>
+      </div>
+    `).join("");
+
+  } catch (error) {
+    console.error("Admin payment monitoring error:", error);
+    list.innerHTML = "<p>Unable to load payments. Check administrator permissions.</p>";
+  }
+}
   // =========================================
   // EVENT LISTENERS
   // =========================================
