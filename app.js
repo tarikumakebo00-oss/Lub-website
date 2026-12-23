@@ -1984,12 +1984,7 @@ $("#adminCompetitionsBtn")?.addEventListener("click", () => {
   }
 });
 // ADMIN BID MANAGEMENT
-// TEMPORARY MANAGE BIDS CLICK TEST
-document.addEventListener("click", event => {
-  if (event.target.closest("#adminBidsBtn")) {
-    alert("MANAGE BIDS BUTTON DETECTED");
-  }
-});
+//
 
 // CLOSE INITIALIZE EVENT LISTENERS
 }
