@@ -1983,6 +1983,22 @@ $("#adminCompetitionsBtn")?.addEventListener("click", () => {
     loadAdminCompetitions();
   }
 });
+// ADMIN BID MANAGEMENT
+$("#adminBidsBtn")?.addEventListener("click", async () => {
+  const manager = $("#adminBidsManager");
+
+  if (!manager) {
+    showToast("Bid management workspace is not available.");
+    return;
+  }
+
+  manager.style.display =
+    manager.style.display === "block" ? "none" : "block";
+
+  if (manager.style.display === "block") {
+    await loadAdminBids();
+  }
+});
 
 // CLOSE INITIALIZE EVENT LISTENERS
 }
