@@ -1669,6 +1669,47 @@ const { error } = await client
     showToast("Unable to delete product: " + error.message);
   }
 }
+// =========================================
+// ADMIN BID MONITORING
+// =========================================
+
+async function loadAdminBids() {
+  const client = db();
+  const list = $("#adminBidsList");
+
+  if (!client || !list) return;
+
+  list.innerHTML = "<p>Loading submitted bids...</p>";
+
+  try {
+    const { data, error } = await client
+      .from("bids")
+      .select("id, competition_id, user_id, bid_amount, status, created_at")
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+
+    if (!data || data.length === 0) {
+      list.innerHTML = "<p>No submitted bids found.</p>";
+      return;
+    }
+
+    list.innerHTML = data.map(bid => `
+      <div class="activity-record">
+        <p>Bid ID: ${escapeHTML(bid.id)}</p>
+        <p>Competition: ${escapeHTML(bid.competition_id)}</p>
+        <p>User ID: ${escapeHTML(bid.user_id)}</p>
+        <p>Bid Amount: <strong>${formatETB(bid.bid_amount)}</strong></p>
+        <p>Status: <strong>${escapeHTML(bid.status)}</strong></p>
+        <p>Date: ${escapeHTML(new Date(bid.created_at).toLocaleString())}</p>
+      </div>
+    `).join("");
+
+  } catch (error) {
+    console.error("Admin bid monitoring error:", error);
+    list.innerHTML = "<p>Unable to load bids. Check administrator permissions.</p>";
+  }
+}
   // =========================================
   // EVENT LISTENERS
   // =========================================
