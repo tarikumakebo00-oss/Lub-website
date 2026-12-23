@@ -1865,7 +1865,26 @@ if (deleteButton) {
       filterProducts(filterButton);
       return;
     }
+    // ADMIN BID MANAGEMENT
+    if (target.closest("#adminBidsBtn")) {
+      const manager = $("#adminBidsManager");
 
+      if (!manager) {
+        showToast("Bid management workspace is not available.");
+        return;
+      }
+
+      manager.style.display =
+        getComputedStyle(manager).display === "none"
+          ? "block"
+          : "none";
+
+      if (manager.style.display === "block") {
+        await loadAdminBids();
+      }
+
+      return;
+    }
     // MOBILE MENU
     if (target.closest("#menuBtn")) {
       toggleMobileMenu();
