@@ -1081,6 +1081,16 @@ function handleLanguageChange() {
 
   document.documentElement.lang = language;
 
+  try {
+    localStorage.setItem("lubLanguage", language);
+  } catch (error) {
+    console.warn("Language preference could not be saved.");
+  }
+
+  if (typeof applyTranslations === "function") {
+    applyTranslations(language);
+  }
+
   showToast(
     language === "am"
       ? "የአማርኛ ቋንቋ ተመርጧል።"
