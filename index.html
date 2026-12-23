@@ -992,13 +992,36 @@
 
 </div>
  
-<div class="account-card">
-    <h3>Payment Monitoring</h3>
-    <p>Review payment records and verification status.</p>
-    <div id="adminPaymentsList">
-      <p>Payment monitoring will be connected next.</p>
+<<div class="account-card">
+  <h3>Payment Monitoring</h3>
+  <p>Review payment records and verification status.</p>
+
+  <div class="admin-payment-summary">
+    <div class="activity-record">
+      <p>Total Payments</p>
+      <h3 id="paymentTotalCount">0</h3>
+    </div>
+
+    <div class="activity-record">
+      <p>Pending</p>
+      <h3 id="paymentPendingCount">0</h3>
+    </div>
+
+    <div class="activity-record">
+      <p>Paid</p>
+      <h3 id="paymentPaidCount">0</h3>
+    </div>
+
+    <div class="activity-record">
+      <p>Failed</p>
+      <h3 id="paymentFailedCount">0</h3>
     </div>
   </div>
+
+  <div id="adminPaymentsList">
+    <p>Payment records will appear here.</p>
+  </div>
+</div>
 
   <button class="outline-btn" id="adminLogoutBtn" type="button">
     Log Out
