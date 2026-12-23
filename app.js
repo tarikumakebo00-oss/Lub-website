@@ -17,6 +17,7 @@
   let currentProduct = null;
   let countdownInterval = null;
   let currentAuthMode = "login";
+  let adminPaymentRecords = [];
 
   // =========================================
   // GENERAL HELPERS
