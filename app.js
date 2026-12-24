@@ -1844,9 +1844,10 @@ async function loadAdminPayments() {
   // =========================================
 
   $("#authForm")?.addEventListener("submit", async event => {
-    event.preventDefault();
-    await handleModalSubmit();
-  });
+  event.preventDefault();
+  alert("LOGIN FORM SUBMITTED");
+  await handleModalSubmit();
+});
 
   // =========================================
   // MAIN CLICK EVENTS
