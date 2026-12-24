@@ -1833,6 +1833,13 @@ function initializeEventListeners() {
 $("#loginBtn")?.addEventListener("click", () => {
   openModal("login");
 });
+document.addEventListener("click", function(event) {
+  if (!(event.target instanceof Element)) return;
+
+  if (event.target.closest("#registerBtn")) {
+    openModal("register");
+  }
+});
 
   // =========================================
   // AUTHENTICATION FORM
