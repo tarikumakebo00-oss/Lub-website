@@ -137,34 +137,42 @@
     backdrop.setAttribute("aria-hidden", "true");
   }
 
-  async function handleModalSubmit() {
+  
+async function handleModalSubmit() {
+  const submit = document.querySelector("#modalSubmit");
+  const registering = currentAuthMode === "register";
+
+  try {
     const client = db();
 
     if (!client) {
-      showToast("Connection error. Please check the Supabase configuration.");
-      return;
+      throw new Error("Supabase connection is unavailable.");
     }
 
-    const name = $("#nameInput")?.value.trim() || "";
-    const phone = normalizePhone($("#phoneInput")?.value);
-    const password = $("#passwordInput")?.value || "";
-    const submit = $("#modalSubmit");
+    const name = document.querySelector("#nameInput")?.value.trim() || "";
+    const rawPhone = document.querySelector("#phoneInput")?.value.trim() || "";
+    const password = document.querySelector("#passwordInput")?.value || "";
 
-    const registering = currentAuthMode === "register";
-
-    if (registering && !name) {
-      showToast("Please enter your full name.");
-      return;
+    if (!rawPhone || !password) {
+      throw new Error("Please enter your phone number and password.");
     }
 
-    if (!phone) {
-      showToast("Please enter your phone number.");
-      return;
-    }
+    let phone;
 
-    if (!password || password.length < 6) {
-      showToast("Password must contain at least 6 characters.");
-      return;
+    if (typeof normalizePhone === "function") {
+      phone = normalizePhone(rawPhone);
+    } else {
+      let cleaned = rawPhone.replace(/[^\d+]/g, "");
+
+      if (cleaned.startsWith("0")) {
+        cleaned = "+251" + cleaned.slice(1);
+      } else if (cleaned.startsWith("251")) {
+        cleaned = "+" + cleaned;
+      } else if (/^[97]\d{8}$/.test(cleaned)) {
+        cleaned = "+251" + cleaned;
+      }
+
+      phone = cleaned;
     }
 
     if (submit) {
@@ -172,53 +180,54 @@
       submit.textContent = "Please wait...";
     }
 
-    try {
-      let result;
+    let result;
 
-      if (registering) {
-        result = await client.auth.signUp({
-          phone,
-          password,
-          options: {
-            data: {
-              full_name: name
-            }
-          }
-        });
-      } else {
-        result = await client.auth.signInWithPassword({
-          phone,
-          password
-        });
-      }
-
-      if (result.error) throw result.error;
-
-      if (registering) {
-        closeModal();
-
-        if (result.data?.session) {
-          await updateAccountDashboard(result.data.user);
-          showToast("Your LUB account has been created.");
-        } else {
-          showToast("Registration submitted. Follow the phone verification instructions if required.");
+    if (registering) {
+      result = await client.auth.signUp({
+        phone,
+        password,
+        options: {
+          data: { full_name: name }
         }
-      } else {
-        closeModal();
-        await updateAccountDashboard(result.data.user);
-        showToast("Login successful.");
-      }
+      });
+    } else {
+      result = await client.auth.signInWithPassword({
+        phone,
+        password
+      });
+    }
 
-    } catch (error) {
-      console.error("LUB authentication error:", error);
-      showToast(getErrorMessage(error));
-    } finally {
-      if (submit) {
-        submit.disabled = false;
-        submit.textContent = registering ? "Create Account" : "Login";
-      }
+    if (result.error) {
+      throw result.error;
+    }
+
+    if (registering) {
+      closeModal();
+      showToast("Registration submitted. Check your phone for verification.");
+    } else {
+      closeModal();
+      await updateAccountDashboard(result.data.user);
+      showToast("Login successful.");
+    }
+
+  } catch (error) {
+    console.error("LUB authentication error:", error);
+
+    const message =
+      typeof getErrorMessage === "function"
+        ? getErrorMessage(error)
+        : (error.message || "Authentication failed. Please try again.");
+
+    showToast(message);
+
+  } finally {
+    if (submit) {
+      submit.disabled = false;
+      submit.textContent = registering ? "Create Account" : "Login";
     }
   }
+}
+
   // =========================================
   // MY ACCOUNT ACTIVITIES
   // =========================================
