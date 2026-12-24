@@ -2357,17 +2357,26 @@ if (target.closest("#adminBidsBtn")) {
     }
 
     // CLOSE MOBILE MENU AFTER NAVIGATION
+    
+    // CLOSE MOBILE MENU AND RETURN FROM RULES PAGE
     if (target.closest("#mainNavigation a")) {
+
+      const rulesPage = $("#rulesPage");
+      if (rulesPage) rulesPage.style.display = "none";
+
+      const publicHome = $("#publicHome");
+      if (publicHome) publicHome.style.display = "";
+
       $("#mainNavigation")?.classList.remove("open");
       $("#menuBtn")?.setAttribute("aria-expanded", "false");
 
       if ($("#menuBtn")) {
         $("#menuBtn").textContent = "☰";
       }
+
       return;
     }
 
-    });
 
   // =========================================
 // LANGUAGE SELECTION
