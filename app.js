@@ -1667,43 +1667,343 @@ const { error } = await client
 // ADMIN BID MONITORING
 // =========================================
 
+
 async function loadAdminBids() {
   const client = db();
   const list = $("#adminBidsList");
 
   if (!client || !list) return;
 
-  list.innerHTML = "<p>Loading submitted bids...</p>";
+  list.innerHTML = "<p>Loading all submitted bids...</p>";
 
   try {
-    const { data, error } = await client
+    // 1. Load every submitted bid
+    const { data: bids, error: bidsError } = await client
       .from("bids")
-      .select("id, competition_id, user_id, bid_amount, status, created_at")
+      .select(
+        "id, competition_id, user_id, bid_amount, status, created_at"
+      )
       .order("created_at", { ascending: false });
 
-    if (error) throw error;
+    if (bidsError) throw bidsError;
 
-    if (!data || data.length === 0) {
+    if (!bids || bids.length === 0) {
       list.innerHTML = "<p>No submitted bids found.</p>";
       return;
     }
 
-    list.innerHTML = data.map(bid => `
-      <div class="activity-record">
-        <p>Bid ID: ${escapeHTML(bid.id)}</p>
-        <p>Competition: ${escapeHTML(bid.competition_id)}</p>
-        <p>User ID: ${escapeHTML(bid.user_id)}</p>
-        <p>Bid Amount: <strong>${formatETB(bid.bid_amount)}</strong></p>
-        <p>Status: <strong>${escapeHTML(bid.status)}</strong></p>
-        <p>Date: ${escapeHTML(new Date(bid.created_at).toLocaleString())}</p>
+    // 2. Load payment records for these bids
+    const bidIds = bids.map(bid => bid.id);
+
+    const { data: payments, error: paymentsError } = await client
+      .from("payment_transactions")
+      .select(
+        "id, bid_id, status, provider, verified_at, provider_reference"
+      )
+      .in("bid_id", bidIds);
+
+    if (paymentsError) throw paymentsError;
+
+    const paymentByBid = new Map(
+      (payments || []).map(payment => [
+        String(payment.bid_id),
+        payment
+      ])
+    );
+
+    // 3. Get UNIQUE / DUPLICATE reports for each competition
+    const competitionIds = [
+      ...new Set(bids.map(bid => String(bid.competition_id)))
+    ];
+
+    const reports = await Promise.all(
+      competitionIds.map(async competitionId => {
+        const { data, error } = await client.rpc(
+          "lub_bid_report",
+          { p_competition_id: competitionId }
+        );
+
+        if (error) {
+          console.error(
+            "Bid report error for competition:",
+            competitionId,
+            error
+          );
+
+          return {
+            competitionId,
+            available: false,
+            amounts: new Map()
+          };
+        }
+
+        const amounts = new Map(
+          (data || []).map(item => [
+            Number(item.bid_amount).toFixed(2),
+            item.bid_result
+          ])
+        );
+
+        return {
+          competitionId,
+          available: true,
+          amounts
+        };
+      })
+    );
+
+    const reportByCompetition = new Map(
+      reports.map(report => [
+        report.competitionId,
+        report
+      ])
+    );
+
+    // 4. Build bid records with payment and eligibility details
+    const records = bids.map(bid => {
+      const payment = paymentByBid.get(String(bid.id));
+
+      const paymentStatus = payment
+        ? String(payment.status).toLowerCase()
+        : "missing";
+
+      const eligible =
+        String(bid.status).toLowerCase() === "accepted" &&
+        paymentStatus === "paid" &&
+        Boolean(payment.verified_at);
+
+      let classification = "NOT ELIGIBLE";
+
+      if (eligible) {
+        const report = reportByCompetition.get(
+          String(bid.competition_id)
+        );
+
+        if (!report || !report.available) {
+          classification = "REPORT UNAVAILABLE";
+        } else {
+          classification =
+            report.amounts.get(
+              Number(bid.bid_amount).toFixed(2)
+            ) || "UNCLASSIFIED";
+        }
+      }
+
+      return {
+        bid,
+        payment,
+        paymentStatus,
+        eligible,
+        classification
+      };
+    });
+
+    // 5. Summary counts
+    const totalBids = records.length;
+    const eligibleBids = records.filter(item => item.eligible).length;
+    const uniqueBids = records.filter(
+      item => item.classification === "UNIQUE"
+    ).length;
+    const duplicateBids = records.filter(
+      item => item.classification === "DUPLICATE"
+    ).length;
+
+    // 6. Display summary and filters
+    list.innerHTML = `
+      <div class="admin-bid-summary">
+        <div class="activity-record">
+          <p>Total submitted bids</p>
+          <h3>${totalBids}</h3>
+        </div>
+
+        <div class="activity-record">
+          <p>Eligible bids</p>
+          <h3>${eligibleBids}</h3>
+        </div>
+
+        <div class="activity-record">
+          <p>UNIQUE amounts</p>
+          <h3>${uniqueBids}</h3>
+        </div>
+
+        <div class="activity-record">
+          <p>DUPLICATE amounts</p>
+          <h3>${duplicateBids}</h3>
+        </div>
       </div>
-    `).join("");
+
+      <div class="admin-bid-filters">
+        <input
+          type="search"
+          id="adminBidSearch"
+          placeholder="Search bid, user or competition..."
+        >
+
+        <select id="adminBidFilter">
+          <option value="all">All bids</option>
+          <option value="eligible">Eligible bids</option>
+          <option value="pending">Pending payments</option>
+          <option value="paid">Paid payments</option>
+          <option value="failed">Failed payments</option>
+          <option value="cancelled">Cancelled payments</option>
+          <option value="unique">UNIQUE bids</option>
+          <option value="duplicate">DUPLICATE bids</option>
+        </select>
+
+        <button type="button" id="adminBidRefresh">
+          Refresh bids
+        </button>
+      </div>
+
+      <div id="adminBidRecords"></div>
+    `;
+
+    // 7. Render individual bid records
+    const recordsContainer = $("#adminBidRecords");
+
+    recordsContainer.innerHTML = records.map(item => {
+      const bid = item.bid;
+      const payment = item.payment;
+
+      const paymentLabel = payment
+        ? item.paymentStatus.toUpperCase()
+        : "NO PAYMENT RECORD";
+
+      const provider = payment?.provider || "Not selected";
+
+      const verified = payment?.verified_at
+        ? new Date(payment.verified_at).toLocaleString()
+        : "Not verified";
+
+      const reference = payment?.provider_reference || "Not available";
+
+      const date = bid.created_at
+        ? new Date(bid.created_at).toLocaleString()
+        : "Not available";
+
+      const searchText = [
+        bid.id,
+        bid.competition_id,
+        bid.user_id,
+        bid.bid_amount,
+        bid.status,
+        paymentLabel,
+        provider,
+        item.classification
+      ].join(" ").toLowerCase();
+
+      return `
+        <div
+          class="activity-record admin-bid-record"
+          data-payment="${escapeHTML(item.paymentStatus)}"
+          data-classification="${escapeHTML(item.classification.toLowerCase())}"
+          data-eligible="${item.eligible}"
+          data-search="${escapeHTML(searchText)}"
+        >
+          <p>Bid ID: <strong>${escapeHTML(bid.id)}</strong></p>
+
+          <p>
+            Competition:
+            <strong>${escapeHTML(bid.competition_id)}</strong>
+          </p>
+
+          <p>
+            User ID:
+            <strong>${escapeHTML(bid.user_id || "Not available")}</strong>
+          </p>
+
+          <p>
+            Bid Amount:
+            <strong>${formatETB(bid.bid_amount)}</strong>
+          </p>
+
+          <p>
+            Bid Status:
+            <strong>${escapeHTML(bid.status)}</strong>
+          </p>
+
+          <p>
+            Payment Status:
+            <strong>${escapeHTML(paymentLabel)}</strong>
+          </p>
+
+          <p>
+            Payment Provider:
+            ${escapeHTML(provider)}
+          </p>
+
+          <p>
+            Payment Reference:
+            ${escapeHTML(reference)}
+          </p>
+
+          <p>
+            Verified At:
+            ${escapeHTML(verified)}
+          </p>
+
+          <p>
+            Classification:
+            <strong>${escapeHTML(item.classification)}</strong>
+          </p>
+
+          <p>Date Submitted: ${escapeHTML(date)}</p>
+        </div>
+      `;
+    }).join("");
+
+    // 8. Search and filter
+    const searchInput = $("#adminBidSearch");
+    const filterSelect = $("#adminBidFilter");
+
+    function applyBidFilters() {
+      const searchTerm = searchInput.value.trim().toLowerCase();
+      const filter = filterSelect.value;
+
+      recordsContainer
+        .querySelectorAll(".admin-bid-record")
+        .forEach(record => {
+          const matchesSearch =
+            record.dataset.search.includes(searchTerm);
+
+          let matchesFilter = true;
+
+          if (filter === "eligible") {
+            matchesFilter = record.dataset.eligible === "true";
+          } else if (filter === "unique") {
+            matchesFilter =
+              record.dataset.classification === "unique";
+          } else if (filter === "duplicate") {
+            matchesFilter =
+              record.dataset.classification === "duplicate";
+          } else if (
+            ["pending", "paid", "failed", "cancelled"].includes(filter)
+          ) {
+            matchesFilter = record.dataset.payment === filter;
+          }
+
+          record.style.display =
+            matchesSearch && matchesFilter ? "" : "none";
+        });
+    }
+
+    searchInput.addEventListener("input", applyBidFilters);
+    filterSelect.addEventListener("change", applyBidFilters);
+
+    $("#adminBidRefresh").addEventListener("click", () => {
+      loadAdminBids();
+    });
 
   } catch (error) {
-    console.error("Admin bid monitoring error:", error);
-    list.innerHTML = "<p>Unable to load bids. Check administrator permissions.</p>";
+    console.error("Admin bid management error:", error);
+
+    list.innerHTML = `
+      <p>Unable to load bid management records.</p>
+      <p>Please check administrator permissions and database access.</p>
+    `;
   }
 }
+
 // =========================================
 // ADMIN PAYMENT MONITORING — READ ONLY
 // =========================================
