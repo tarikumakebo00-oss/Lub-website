@@ -2329,6 +2329,27 @@ if (target.closest("#adminBidsBtn")) {
   return;
 }
 
+    // OPEN RULES & REGULATIONS PAGE
+    if (target.closest("#rulesNavLink")) {
+      event.preventDefault();
+
+      $("#publicHome")?.style.setProperty("display", "none");
+      $("#myAccount")?.style.setProperty("display", "none");
+      $("#adminDashboard")?.style.setProperty("display", "none");
+
+      const rulesPage = $("#rulesPage");
+
+      if (rulesPage) {
+        rulesPage.style.display = "block";
+        rulesPage.scrollIntoView({ behavior: "smooth" });
+      }
+
+      $("#mainNavigation")?.classList.remove("open");
+      $("#menuBtn")?.setAttribute("aria-expanded", "false");
+
+      return;
+    }
+
     // MOBILE MENU
     if (target.closest("#menuBtn")) {
       toggleMobileMenu();
