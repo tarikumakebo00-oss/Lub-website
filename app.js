@@ -735,27 +735,7 @@ async function showCompetitionDetails(id) {
         </p>
       </div>
 
-      <h3>Rules and Regulations</h3>
-
-      <div class="rules-language">
-        <h4>English</h4>
-        <ol>
-          <li>Every valid bid must be at least 1 ETB and may include up to 2 decimal places.</li>
-          <li>Duplicate bid amounts do not qualify as unique bids.</li>
-          <li>The lowest amount submitted exactly once wins.</li>
-          <li>Results are calculated after the competition closes.</li>
-          <li>The winner is announced after verification.</li>
-        </ol>
-
-        <h4>አማርኛ</h4>
-        <ol>
-          <li>እያንዳንዱ ጨረታ ቢያንስ 1 ብር መሆን አለበት።</li>
-          <li>ተመሳሳይ የጨረታ መጠኖች እንደ ልዩ ጨረታ አይቆጠሩም።</li>
-          <li>አነስተኛው አንድ ጊዜ ብቻ የቀረበ ጨረታ አሸናፊ ይሆናል።</li>
-          <li>ውጤቱ ውድድሩ ከተዘጋ በኋላ ይሰላል።</li>
-          <li>አሸናፊው ከማረጋገጫ በኋላ ይገለጻል።</li>
-        </ol>
-      </div>
+      
 
       <section class="lub-bid-section"
         style="margin:20px 0;padding:18px;border:1px solid #d5ac58;border-radius:14px;">
