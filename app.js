@@ -1828,7 +1828,7 @@ async function loadAdminPayments() {
   // EVENT LISTENERS
   // =========================================
 
-  
+  function initializeEventListeners() {
 
   // =========================================
   // AUTHENTICATION FORM
@@ -2040,12 +2040,6 @@ if (target.closest("#adminBidsBtn")) {
     }
 
     });
-
-}
-
-  // =========================================
-  // LANGUAGE SELECTION
-  // =========================================
 
   // =========================================
 // LANGUAGE SELECTION
