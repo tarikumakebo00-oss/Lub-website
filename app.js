@@ -1847,7 +1847,7 @@ async function loadAdminPayments() {
     if (!(event.target instanceof Element)) return;
 
     const target = event.target;
-alert("LUB CLICK DETECTED");
+
 console.log("LUB CLICK:", target);
 console.log("ADMIN BIDS CLICK HANDLER READY");
     // REGISTER
