@@ -1859,7 +1859,11 @@ console.log("ADMIN BIDS CLICK HANDLER READY");
       return;
     }
 
-    
+    // LOGIN
+if (target.closest("#loginBtn")) {
+  openModal("login");
+  return;
+}
 
     // ACCOUNT
     if (target.closest("#accountBtn")) {
