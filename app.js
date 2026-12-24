@@ -1187,50 +1187,41 @@ async function loadAdminCompetitions() {
       return;
     }
 
-    data.forEach(competition => {
-      const item = document.createElement("div");
-      item.className = "account-card";
+    
+data.forEach(competition => {
+  const item = document.createElement("div");
+  item.className = "account-card";
 
-      const title = document.createElement("h4");
-      title.textContent = competition.title;
+  const title = document.createElement("h4");
+  title.textContent = competition.title;
 
-      const status = document.createElement("p");
-      status.textContent = "Status: " + competition.status;
+  const status = document.createElement("p");
+  status.textContent = "Status: " + competition.status;
 
-      const fee = document.createElement("p");
-      fee.textContent =
-        "Entry fee: " + formatETB(competition.bid_price);
+  const fee = document.createElement("p");
+  fee.textContent =
+    "Entry fee: " + formatETB(competition.bid_price);
 
-      const editButton = document.createElement("button");
-editButton.type = "button";
-editButton.className = "edit-admin-competition";
-editButton.textContent = "Edit";
-editButton.dataset.id = competition.id;
+  const editButton = document.createElement("button");
+  editButton.type = "button";
+  editButton.className = "edit-admin-competition";
+  editButton.textContent = "Edit";
+  editButton.dataset.id = competition.id;
 
-const publishButton = document.createElement("button");
-publishButton.type = "button";
-publishButton.className = "publish-admin-competition";
-publishButton.textContent = "Publish";
-publishButton.dataset.id = competition.id;
+  const publishButton = document.createElement("button");
+  publishButton.type = "button";
+  publishButton.className = "publish-admin-competition";
+  publishButton.textContent = "Publish";
+  publishButton.dataset.id = competition.id;
 
-if (competition.status === "draft") {
-  item.append(title, status, fee, editButton, publishButton);
-} else {
-  item.append(title, status, fee);
-}
-} else {
-  item.append(title, status, fee, editButton);
-}
-
-list.appendChild(item);
-    });
-
-  } catch (error) {
-    console.error("Competition loading error:", error);
-    list.textContent = "Unable to load competitions.";
-    showToast("Could not load competitions.");
+  if (competition.status === "draft") {
+    item.append(title, status, fee, editButton, publishButton);
+  } else {
+    item.append(title, status, fee);
   }
-}
+
+  list.appendChild(item);
+});
 
 async function saveAdminCompetition() {
   const client = db();
