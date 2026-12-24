@@ -2330,7 +2330,10 @@ if (target.closest("#adminBidsBtn")) {
 }
 
     // OPEN RULES & REGULATIONS PAGE
-    if (target.closest("#rulesNavLink")) {
+    if (
+  target.closest("#rulesNavLink") ||
+  target.closest("#mobileRulesBtn")
+) {
       event.preventDefault();
 
       $("#publicHome")?.style.setProperty("display", "none");
