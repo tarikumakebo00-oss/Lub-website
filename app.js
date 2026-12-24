@@ -2042,7 +2042,9 @@ if (target.closest("#adminBidsBtn")) {
       return;
     }
 
-  });
+    });
+
+}
 
   // =========================================
   // LANGUAGE SELECTION
