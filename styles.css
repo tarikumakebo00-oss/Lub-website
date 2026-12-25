@@ -1454,23 +1454,6 @@ th { background: #F4F6FA; color: var(--navy); font-weight: 850; }
 
 /* MOBILE — REDUCE OVERSIZED WEBSITE LAYOUT */
 
-@media (max-width: 650px) {
-  #publicHeader {
-    padding: 10px 10px !important;
-    gap: 8px !important;
-  }
-
-  #publicHeader .brand-mark {
-    font-size: 27px;
-  }
-
-  #publicHeader .brand b {
-    font-size: 27px;
-  }
-
-  #publicHeader .brand small {
-    font-size: 11px;
-  }
 
   #publicHome .hero {
     padding-top: 28px !important;
