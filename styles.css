@@ -967,3 +967,149 @@ th { background: #F4F6FA; color: var(--navy); font-weight: 850; }
     animation-iteration-count: 1 !important;
   }
 }
+
+/* =========================================
+   LUB ETHIOPIA — HOMEPAGE MOBILE REPAIR
+   Keeps account and admin styling unchanged
+========================================= */
+
+@media (max-width: 650px) {
+
+  /* HEADER */
+  .topbar {
+    min-height: 64px;
+    height: auto;
+    padding: 10px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .topbar nav {
+    display: none !important;
+  }
+
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  /* HERO */
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr;
+    min-height: auto;
+    padding: 42px 20px 35px;
+    gap: 28px;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .hero-copy {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .hero .eyebrow {
+    font-size: 13px;
+    margin-bottom: 12px;
+    letter-spacing: 1px;
+  }
+
+  .hero h1 {
+    font-size: clamp(36px, 10vw, 48px);
+    line-height: 1.13;
+    margin: 10px 0 22px;
+  }
+
+  .hero-copy > p {
+    font-size: 17px;
+    line-height: 1.6;
+    max-width: 440px;
+    margin: 0 auto 25px;
+  }
+
+  /* HERO BUTTONS */
+  .hero-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    gap: 14px;
+    width: 100%;
+    max-width: 340px;
+    margin: 0 auto 25px;
+  }
+
+  .hero-actions .gold-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 54px;
+    padding: 14px 12px;
+    text-align: center;
+    white-space: normal;
+    border-radius: 13px;
+  }
+
+  .hero-actions .text-link {
+    display: block;
+    padding: 9px;
+    text-align: center;
+    line-height: 1.5;
+  }
+
+  /* TRUST MESSAGES */
+  .trust-line {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px 16px;
+    max-width: 380px;
+    margin: 0 auto;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  /* HERO ART */
+  .hero-art {
+    width: 100%;
+    min-height: 260px;
+    margin: 0 auto;
+  }
+
+  .hero-card {
+    width: min(100%, 300px);
+    margin: 0 auto;
+  }
+
+  /* BOTTOM NAVIGATION */
+  .lub-bottom-nav {
+    height: 76px;
+    min-height: 76px;
+    padding: 6px 3px;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    align-items: center;
+  }
+
+  .lub-bottom-nav a,
+  .lub-bottom-nav button {
+    min-width: 0;
+    padding: 5px 1px;
+    font-size: 9px;
+    gap: 5px;
+  }
+
+  .lub-bottom-nav .nav-icon {
+    font-size: 17px;
+  }
+
+  body {
+    padding-bottom: 90px;
+  }
+}
