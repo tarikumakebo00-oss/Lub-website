@@ -1113,3 +1113,37 @@ th { background: #F4F6FA; color: var(--navy); font-weight: 850; }
     padding-bottom: 90px;
   }
 }
+/* LUB MOBILE HEADER FINAL POLISH */
+
+@media (max-width: 650px) {
+
+  .topbar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 14px 12px;
+  }
+
+  .brand {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .top-actions {
+    justify-content: center;
+    width: 100%;
+    gap: 9px;
+  }
+
+  .top-actions select,
+  .top-actions button {
+    min-height: 44px;
+  }
+
+  .top-actions .outline-btn {
+    padding: 9px 16px;
+    font-size: 13px;
+  }
+}
