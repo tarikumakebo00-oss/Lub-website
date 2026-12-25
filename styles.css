@@ -1451,3 +1451,48 @@ th { background: #F4F6FA; color: var(--navy); font-weight: 850; }
     padding-top: 48px !important;
   }
 }
+
+/* MOBILE — REDUCE OVERSIZED WEBSITE LAYOUT */
+
+@media (max-width: 650px) {
+  #publicHeader {
+    padding: 10px 10px !important;
+    gap: 8px !important;
+  }
+
+  #publicHeader .brand-mark {
+    font-size: 27px;
+  }
+
+  #publicHeader .brand b {
+    font-size: 27px;
+  }
+
+  #publicHeader .brand small {
+    font-size: 11px;
+  }
+
+  #publicHome .hero {
+    padding-top: 28px !important;
+    padding-bottom: 24px !important;
+  }
+
+  #publicHome .hero-copy h1 {
+    font-size: clamp(34px, 9vw, 43px) !important;
+    line-height: 1.12 !important;
+  }
+
+  #publicHome .hero-copy p {
+    font-size: 16px !important;
+    line-height: 1.5 !important;
+  }
+
+  #publicHome .hero-actions {
+    gap: 14px !important;
+  }
+
+  #publicHome .hero-art {
+    transform: scale(.92);
+    transform-origin: top center;
+  }
+}
