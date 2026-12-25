@@ -1088,66 +1088,7 @@ th { background: #F4F6FA; color: var(--navy); font-weight: 850; }
     margin: 0 auto;
   }
 
-  /* BOTTOM NAVIGATION */
-  .lub-bottom-nav {
-    height: 76px;
-    min-height: 76px;
-    padding: 6px 3px;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    align-items: center;
-  }
-
-  .lub-bottom-nav a,
-  .lub-bottom-nav button {
-    min-width: 0;
-    padding: 5px 1px;
-    font-size: 9px;
-    gap: 5px;
-  }
-
-  .lub-bottom-nav .nav-icon {
-    font-size: 17px;
-  }
-
-  body {
-    padding-bottom: 90px;
-  }
-}
-/* LUB MOBILE HEADER FINAL POLISH */
-
-@media (max-width: 650px) {
-
-  .topbar {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    padding: 14px 12px;
-  }
-
-  .brand {
-    justify-content: center;
-    width: 100%;
-  }
-
-  .top-actions {
-    justify-content: center;
-    width: 100%;
-    gap: 9px;
-  }
-
-  .top-actions select,
-  .top-actions button {
-    min-height: 44px;
-  }
-
-  .top-actions .outline-btn {
-    padding: 9px 16px;
-    font-size: 13px;
-  }
-}
-
+  
 /* =========================================
    LUB ETHIOPIA — PREMIUM HOMEPAGE FINISH
    Mobile layout only
@@ -1155,25 +1096,8 @@ th { background: #F4F6FA; color: var(--navy); font-weight: 850; }
 
 @media (max-width: 650px) {
 
-  /* HEADER BRAND */
-  #publicHeader .brand {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    text-decoration: none;
-  }
-
-  #publicHeader .brand-mark {
-    width: 43px;
-    height: 43px;
-    display: grid;
-    place-items: center;
-    border-radius: 12px;
-    font-size: 16px;
-    font-weight: 900;
-    flex-shrink: 0;
-  }
+  
+  
 
   #publicHeader .brand b {
     font-size: 19px;
@@ -1304,29 +1228,7 @@ th { background: #F4F6FA; color: var(--navy); font-weight: 850; }
     padding: 19px;
   }
 
-  /* RESULTS */
-  #publicHome .results-section {
-    padding: 34px 5% 45px;
-  }
-
-  /* BOTTOM NAV */
-  .lub-bottom-nav {
-    height: 72px;
-    min-height: 72px;
-    padding: 5px 2px;
-  }
-
-  .lub-bottom-nav a,
-  .lub-bottom-nav button {
-    font-size: 9px;
-    font-weight: 700;
-    gap: 4px;
-  }
-
-  .lub-bottom-nav .nav-icon {
-    font-size: 17px;
-  }
-}
+  
 
 /* =========================================
    LUB ETHIOPIA — PREMIUM HERO FEATURE CARD
@@ -1444,13 +1346,7 @@ th { background: #F4F6FA; color: var(--navy); font-weight: 850; }
   }
 }
 
-/* MOBILE FIX — PREVENT HEADER OVERLAPPING HERO */
 
-@media (max-width: 650px) {
-  #publicHome .hero {
-    padding-top: 48px !important;
-  }
-}
 
 /* MOBILE — REDUCE OVERSIZED WEBSITE LAYOUT */
 
