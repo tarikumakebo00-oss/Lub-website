@@ -1443,3 +1443,11 @@ th { background: #F4F6FA; color: var(--navy); font-weight: 850; }
     font-size: 26px;
   }
 }
+
+/* MOBILE FIX — PREVENT HEADER OVERLAPPING HERO */
+
+@media (max-width: 650px) {
+  #publicHome .hero {
+    padding-top: 48px !important;
+  }
+}
