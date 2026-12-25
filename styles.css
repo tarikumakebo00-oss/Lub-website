@@ -1496,3 +1496,62 @@ th { background: #F4F6FA; color: var(--navy); font-weight: 850; }
     transform-origin: top center;
   }
 }
+
+/* LUB MOBILE — COMPACT HEADER AND FOOTER */
+
+@media (max-width: 650px) {
+
+  /* HEADER */
+  #publicHeader {
+    padding: 8px 12px !important;
+    gap: 7px !important;
+  }
+
+  #publicHeader .brand {
+    gap: 8px;
+  }
+
+  #publicHeader .brand-mark {
+    font-size: 23px !important;
+  }
+
+  #publicHeader .brand b {
+    font-size: 19px !important;
+  }
+
+  #publicHeader .brand small {
+    font-size: 9px !important;
+    letter-spacing: 1px;
+  }
+
+  #publicHeader .top-actions {
+    gap: 7px !important;
+  }
+
+  #publicHeader .top-actions button,
+  #publicHeader .top-actions select {
+    min-height: 36px !important;
+    padding: 7px 11px !important;
+    font-size: 12px !important;
+  }
+
+  /* FOOTER */
+  #publicFooter {
+    padding: 22px 14px !important;
+    font-size: 12px !important;
+    line-height: 1.5 !important;
+  }
+
+  #publicFooter h2,
+  #publicFooter h3 {
+    font-size: 16px !important;
+    margin-bottom: 8px !important;
+  }
+
+  #publicFooter p,
+  #publicFooter a,
+  #publicFooter li {
+    font-size: 12px !important;
+    line-height: 1.5 !important;
+  }
+}
