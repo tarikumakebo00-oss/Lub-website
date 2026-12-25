@@ -430,6 +430,79 @@
         display: none;
       }
     }
+/* LUB HOMEPAGE — FINAL VISUAL POLISH */
+
+:root {
+  --lub-navy: #102440;
+  --lub-navy2: #183553;
+  --lub-gold: #D5AC58;
+  --lub-gold2: #E7C779;
+  --lub-bg: #F4F6FA;
+}
+
+body {
+  color: #24364B;
+  background: var(--lub-bg);
+}
+
+.hero {
+  background:
+    radial-gradient(
+      circle at 82% 28%,
+      rgba(75, 112, 148, 0.42),
+      transparent 42%
+    ),
+    linear-gradient(120deg, #102440, #183553);
+}
+
+.notice {
+  max-width: 1100px;
+  margin: 24px auto;
+  box-shadow: 0 4px 15px rgba(16, 36, 64, 0.04);
+}
+
+.product-card,
+.competition-card {
+  border: 1px solid #E1E6EF;
+  box-shadow: 0 6px 20px rgba(16, 36, 64, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.product-card:hover,
+.competition-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(16, 36, 64, 0.10);
+}
+
+.section-heading h2 {
+  letter-spacing: -0.6px;
+}
+
+.gold-btn {
+  color: #102440;
+  font-weight: 800;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #D5AC58;
+  outline-offset: 3px;
+}
+
+@media (max-width: 650px) {
+  .notice {
+    margin: 16px 4%;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+  }
+
+  .product-card,
+  .competition-card {
+    border-radius: 15px;
+  }
+}
   </style>
 </head>
 
