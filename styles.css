@@ -1819,3 +1819,71 @@ body {
     max-width: 90%;
   }
 }
+/* LUB ACCOUNT & ADMIN DESIGN POLISH */
+
+.account-section {
+  background: #F4F6FA;
+  color: #24364B;
+}
+
+.account-section > h2 {
+  font-size: clamp(25px, 4vw, 32px);
+  font-weight: 800;
+  margin: 12px 0;
+}
+
+.account-section > p {
+  color: #64748B;
+  line-height: 1.6;
+}
+
+.account-card {
+  border: 1px solid #E1E6EF;
+  border-radius: 18px;
+  background: #FFFFFF;
+  box-shadow: 0 5px 18px rgba(16, 36, 64, 0.06);
+  margin: 18px 0;
+  padding: 22px;
+}
+
+.account-card h3 {
+  color: #102440;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.account-card button,
+.account-section > button {
+  min-height: 44px;
+  border-radius: 10px;
+}
+
+.account-card input,
+.account-card textarea,
+.account-card select {
+  width: 100%;
+  border: 1px solid #CBD5E1;
+  border-radius: 9px;
+  padding: 12px;
+  background: #FFFFFF;
+  color: #102440;
+  margin: 7px 0 15px;
+}
+
+.activity-item h4 {
+  color: #183553;
+  font-weight: 800;
+}
+
+.activity-record {
+  border: 1px solid #E1E6EF;
+  background: #F4F6FA;
+  border-radius: 11px;
+}
+
+@media (max-width: 650px) {
+  .account-card {
+    padding: 17px;
+    border-radius: 15px;
+  }
+}
