@@ -2332,7 +2332,40 @@ if (target.closest("#adminBidsBtn")) {
 
       return;
     }
+// MOBILE BOTTOM NAVIGATION
+const bottomNavLink = target.closest(
+  ".lub-bottom-nav a:not(#mobileRulesBtn)"
+);
 
+if (bottomNavLink) {
+  event.preventDefault();
+
+  const destinationId = bottomNavLink.getAttribute("href");
+  const destination = document.querySelector(destinationId);
+
+  if (!destination) return;
+
+  $("#myAccount")?.style.setProperty("display", "none");
+  $("#adminDashboard")?.style.setProperty("display", "none");
+  $("#rulesPage")?.style.setProperty("display", "none");
+
+  $("#publicHome")?.style.setProperty("display", "");
+  $("#publicHeader")?.style.setProperty("display", "");
+  $("#publicFooter")?.style.setProperty("display", "");
+
+  bottomNavLink.parentElement
+    .querySelectorAll("a")
+    .forEach(link => link.classList.remove("active"));
+
+  bottomNavLink.classList.add("active");
+
+  destination.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+
+  return;
+}
     // MOBILE MENU
     if (target.closest("#menuBtn")) {
       toggleMobileMenu();
