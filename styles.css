@@ -1147,3 +1147,183 @@ th { background: #F4F6FA; color: var(--navy); font-weight: 850; }
     font-size: 13px;
   }
 }
+
+/* =========================================
+   LUB ETHIOPIA — PREMIUM HOMEPAGE FINISH
+   Mobile layout only
+========================================= */
+
+@media (max-width: 650px) {
+
+  /* HEADER BRAND */
+  #publicHeader .brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+
+  #publicHeader .brand-mark {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+
+  #publicHeader .brand b {
+    font-size: 19px;
+    letter-spacing: 1px;
+  }
+
+  #publicHeader .brand small {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 1.2px;
+    margin-top: 3px;
+  }
+
+  /* HERO SPACING */
+  #publicHome .hero {
+    padding: 34px 18px 28px;
+    gap: 22px;
+  }
+
+  #publicHome .hero h1 {
+    font-size: clamp(35px, 9.5vw, 45px);
+    line-height: 1.12;
+    letter-spacing: -1.4px;
+    margin: 12px 0 18px;
+  }
+
+  #publicHome .hero-copy > p {
+    font-size: 16px;
+    line-height: 1.55;
+    max-width: 360px;
+    margin: 0 auto 22px;
+  }
+
+  /* BUTTON POLISH */
+  #publicHome .hero-actions {
+    max-width: 350px;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  #publicHome .hero-actions .gold-btn {
+    min-height: 54px;
+    font-size: 16px;
+    box-shadow: 0 7px 18px rgba(213,172,88,.20);
+  }
+
+  #publicHome .hero-actions .text-link {
+    font-size: 15px;
+    padding: 8px;
+  }
+
+  /* TRUST LINE */
+  #publicHome .trust-line {
+    max-width: 350px;
+    gap: 8px 13px;
+    font-size: 12px;
+  }
+
+  /* HERO ART */
+  #publicHome .hero-art {
+    min-height: 240px;
+    max-width: 360px;
+    margin: 0 auto;
+  }
+
+  #publicHome .hero-card {
+    min-height: 220px;
+    padding: 20px;
+  }
+
+  #publicHome .hero-trophy {
+    font-size: 48px;
+    margin: 8px 0;
+  }
+
+  #publicHome .floating-tag {
+    font-size: 9px;
+    padding: 7px 9px;
+  }
+
+  /* NOTICE */
+  #publicHome .notice {
+    margin: 16px 4%;
+    padding: 15px;
+    border-radius: 14px;
+  }
+
+  /* SECTION HEADINGS */
+  #publicHome .section {
+    padding: 32px 5%;
+  }
+
+  #publicHome .section-heading h2 {
+    font-size: 25px;
+    line-height: 1.2;
+  }
+
+  #publicHome .section-heading p {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  #publicHome .section-pill {
+    font-size: 9px;
+    padding: 7px 9px;
+  }
+
+  /* PRODUCT CARDS */
+  #publicHome .product-grid {
+    gap: 12px;
+  }
+
+  #publicHome .product-card {
+    overflow: hidden;
+    border-radius: 14px;
+  }
+
+  #publicHome .product-image {
+    height: 135px;
+  }
+
+  /* HOW IT WORKS */
+  #publicHome .how-section {
+    padding: 35px 5%;
+  }
+
+  #publicHome .step {
+    padding: 19px;
+  }
+
+  /* RESULTS */
+  #publicHome .results-section {
+    padding: 34px 5% 45px;
+  }
+
+  /* BOTTOM NAV */
+  .lub-bottom-nav {
+    height: 72px;
+    min-height: 72px;
+    padding: 5px 2px;
+  }
+
+  .lub-bottom-nav a,
+  .lub-bottom-nav button {
+    font-size: 9px;
+    font-weight: 700;
+    gap: 4px;
+  }
+
+  .lub-bottom-nav .nav-icon {
+    font-size: 17px;
+  }
+}
