@@ -1818,3 +1818,47 @@ body {
     max-width: 90%;
   }
 }
+/* =========================================
+   LUB LIVE TOP 5 LEADERBOARD
+========================================= */
+
+.lub-top5-board {
+  margin-top: 16px;
+  padding: 14px;
+  border: 1px solid #D5AC58;
+  border-radius: 12px;
+  background: #F4F6FA;
+  color: #102440;
+}
+
+.lub-top5-board h4 {
+  margin: 0 0 12px;
+  color: #102440;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.lub-top5-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.lub-top5-row {
+  display: grid;
+  grid-template-columns: 40px 1fr 1fr;
+  gap: 8px;
+  align-items: center;
+  padding: 10px 4px;
+  border-bottom: 1px solid #DCE2EA;
+  color: #102440;
+  font-size: 13px;
+}
+
+.lub-top5-row:last-child {
+  border-bottom: none;
+}
+
+.lub-top5-row strong {
+  color: #A77B25;
+  font-weight: 800;
+}
