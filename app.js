@@ -2249,9 +2249,13 @@ async function loadAdminPayments() {
   });
   // COMPETITION FORM EVENTS
   $("#adminCompetitionForm")?.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    await saveAdminCompetition();
-  });
+  event.preventDefault();
+
+  console.log("COMPETITION FORM SUBMITTED");
+  showToast("Competition form submitted.");
+
+  await saveAdminCompetition();
+});
   $("#cancelProductEdit")?.addEventListener("click", () => {
     $("#adminProductForm")?.reset();
 
