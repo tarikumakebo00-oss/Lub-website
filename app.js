@@ -654,7 +654,17 @@ async function loadActiveCompetitions(targetSelector) {
                 <strong class="days">00</strong>
                 <span class="countdown-unit">DAYS</span>
               </div>
+<section class="lub-top5-board"
+  data-lub-top5
+  data-competition-id="${escapeHTML(competition.id)}">
 
+  <h4>LIVE TOP 5 — LOWEST UNIQUE BIDS</h4>
+
+  <div id="lubTop5-${escapeHTML(competition.id)}">
+    <p>Loading leaderboard...</p>
+  </div>
+
+</section>
               <div class="countdown-unit-box">
                 <strong class="hours">00</strong>
                 <span class="countdown-unit">HOURS</span>
