@@ -2369,24 +2369,27 @@ if (languageSelector) {
   // ADMIN PRODUCT MANAGEMENT EVENTS
   // =========================================
   // COMPETITION FORM EVENTS
-$("#adminCompetitionForm")?.addEventListener("submit", async event => {
-  event.preventDefault();
-  await saveAdminCompetition();
-});
-$("#adminCompetitionsList")?.addEventListener("click", event => {
+$$("#adminCompetitionsList")?.addEventListener("click", async event => {
+  if (!(event.target instanceof Element)) return;
+
   const editButton = event.target.closest(".edit-admin-competition");
   const publishButton = event.target.closest(".publish-admin-competition");
+  const finalizeButton = event.target.closest(".finalize-admin-competition");
 
   if (editButton) {
-    editAdminCompetition(editButton.dataset.id);
+    await editAdminCompetition(editButton.dataset.id);
     return;
   }
 
   if (publishButton) {
-    publishAdminCompetition(publishButton.dataset.id);
+    await publishAdminCompetition(publishButton.dataset.id);
+    return;
   }
-});
-  $("#cancelCompetitionEdit")?.addEventListener("click", () => {
+
+  if (finalizeButton) {
+    await finalizeAdminCompetition(finalizeButton.dataset.id);
+  }
+});$("#cancelCompetitionEdit")?.addEventListener("click", () => {
     $("#adminCompetitionForm")?.reset();
 
     const competitionId = $("#adminCompetitionId");
