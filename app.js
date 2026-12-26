@@ -648,15 +648,50 @@ async function loadActiveCompetitions(targetSelector) {
               <strong>${formatETB(competition.bid_price)}</strong>
             </div>
 
-            <div class="countdown-clock"
-                 data-end-time="${escapeHTML(competition.end_time || "")}">
-              <div class="countdown-unit-box">
-                <strong class="days">00</strong>
-                <span class="countdown-unit">DAYS</span>
-              </div>
+            
+<div class="countdown-clock"
+     data-end-time="${escapeHTML(competition.end_time || "")}">
+  <div class="countdown-unit-box">
+    <strong class="days">00</strong>
+    <span class="countdown-unit">DAYS</span>
+  </div>
 
+  <div class="countdown-unit-box">
+    <strong class="hours">00</strong>
+    <span class="countdown-unit">HOURS</span>
+  </div>
 
+  <div class="countdown-unit-box">
+    <strong class="minutes">00</strong>
+    <span class="countdown-unit">MINUTES</span>
+  </div>
+
+  <div class="countdown-unit-box">
+    <strong class="seconds">00</strong>
+    <span class="countdown-unit">SECONDS</span>
+  </div>
+
+  <div class="countdown-label">Time remaining</div>
+</div>
+
+<section class="lub-top5-board"
+  data-lub-top5
+  data-competition-id="${escapeHTML(competition.id)}">
+
+  <h4>LIVE TOP 5 — LOWEST UNIQUE BIDS</h4>
+
+  <div id="lubTop5-${escapeHTML(competition.id)}">
+    <p>Loading leaderboard...</p>
+  </div>
 </section>
+
+<button
+  type="button"
+  class="gold-btn view-competition-btn"
+  data-id="${escapeHTML(competition.id)}">
+  View Competition Details
+</button>
+
               <div class="countdown-unit-box">
                 <strong class="hours">00</strong>
                 <span class="countdown-unit">HOURS</span>
@@ -695,7 +730,8 @@ async function loadActiveCompetitions(targetSelector) {
       `;
     }).join("");
 
-    startCountdowns();
+startCountdowns();
+startLeaderboardRefresh();
 
   } catch (error) {
     console.error("Competition loading error:", error);
