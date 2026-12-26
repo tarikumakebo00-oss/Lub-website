@@ -1424,9 +1424,10 @@ async function saveAdminCompetition() {
         .eq("status", "draft");
     } else {
       result = await client
-        .from("competitions")
-        .insert(competition);
-    }
+  .from("competitions")
+  .insert(competition)
+  .select("id, product_id, title, status")
+  .single();
 
     if (result.error) throw result.error;
 
