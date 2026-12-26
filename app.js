@@ -1428,6 +1428,70 @@ const competitionId = $("#adminCompetitionId")?.value.trim();
 }
 }
 
+async function saveAdminProduct() {
+  const client = db();
+
+  if (!client) {
+    alert("Database connection is unavailable.");
+    return;
+  }
+
+  const productId = $("#adminProductId")?.value.trim();
+  const name = $("#adminProductName")?.value.trim();
+  const description = $("#adminProductDescription")?.value.trim();
+  const imageUrl = $("#adminProductImage")?.value.trim();
+  const estimatedValue = Number($("#adminProductValue")?.value);
+  const status = $("#adminProductStatus")?.value;
+
+  if (!name || !description || !Number.isFinite(estimatedValue) || estimatedValue <= 0) {
+    alert("Please enter valid product information.");
+    return;
+  }
+
+  const productData = {
+    name,
+    description,
+    image_url: imageUrl || null,
+    estimated_value: estimatedValue,
+    status
+  };
+
+  try {
+    let result;
+
+    if (productId) {
+      result = await client
+        .from("products")
+        .update(productData)
+        .eq("id", productId);
+    } else {
+      result = await client
+        .from("products")
+        .insert([productData]);
+    }
+
+    if (result.error) {
+      console.error("Product save error:", result.error);
+      alert("Unable to save product: " + result.error.message);
+      return;
+    }
+
+    $("#adminProductForm")?.reset();
+
+    if ($("#adminProductId")) {
+      $("#adminProductId").value = "";
+    }
+
+    alert(productId ? "Product updated successfully." : "Product added successfully.");
+
+    await loadAdminProducts();
+
+  } catch (error) {
+    console.error("Product save error:", error);
+    alert("An unexpected error occurred while saving the product.");
+  }
+}
+
 async function loadAdminProducts() {
   const client = db();
   const list = $("#adminProductsList");
