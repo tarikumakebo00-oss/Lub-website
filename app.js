@@ -2247,7 +2247,11 @@ async function loadAdminPayments() {
     event.preventDefault();
     await saveAdminProduct();
   });
-
+  // COMPETITION FORM EVENTS
+  $("#adminCompetitionForm")?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    await saveAdminCompetition();
+  });
   $("#cancelProductEdit")?.addEventListener("click", () => {
     $("#adminProductForm")?.reset();
 
