@@ -1353,6 +1353,7 @@ async function loadAdminCompetitions() {
   }
 }
 
+
 async function saveAdminCompetition() {
   const client = db();
 
@@ -1361,29 +1362,47 @@ async function saveAdminCompetition() {
     return;
   }
 
-  const productId = $("#adminCompetitionProduct")?.value;
+  const productId = Number(
+    $("#adminCompetitionProduct")?.value
+  );
+
   const title = $("#adminCompetitionTitle")?.value.trim();
   const description =
     $("#adminCompetitionDescription")?.value.trim();
+
   const startValue = $("#adminCompetitionStart")?.value;
   const endValue = $("#adminCompetitionEnd")?.value;
-  const bidPrice =
-    Number($("#adminCompetitionBidPrice")?.value);
+
+  const bidPrice = Number(
+    $("#adminCompetitionBidPrice")?.value
+  );
 
   const startTime = new Date(startValue);
   const endTime = new Date(endValue);
 
-  if (!productId || !title || !description ||
-      !startValue || !endValue ||
-      !Number.isFinite(bidPrice) || bidPrice < 1 ||
-      !Number.isInteger(bidPrice) ||
-      !Number.isFinite(startTime.getTime()) ||
-      !Number.isFinite(endTime.getTime()) ||
-      endTime <= startTime) {
+  if (
+    !Number.isInteger(productId) ||
+    productId <= 0 ||
+    !title ||
+    !description ||
+    !startValue ||
+    !endValue ||
+    !Number.isFinite(bidPrice) ||
+    bidPrice < 1 ||
+    !/^\d+(\.\d{1,2})?$/.test(
+      $("#adminCompetitionBidPrice")?.value.trim() || ""
+    ) ||
+    !Number.isFinite(startTime.getTime()) ||
+    !Number.isFinite(endTime.getTime()) ||
+    endTime <= startTime
+  ) {
     showToast("Please check all competition details.");
     return;
   }
-const competitionId = $("#adminCompetitionId")?.value.trim();
+
+  const competitionId =
+    $("#adminCompetitionId")?.value.trim();
+
   const competition = {
     product_id: productId,
     title,
@@ -1395,37 +1414,38 @@ const competitionId = $("#adminCompetitionId")?.value.trim();
   };
 
   try {
-  let result;
+    let result;
 
-  if (competitionId) {
-    result = await client
-      .from("competitions")
-      .update(competition)
-      .eq("id", competitionId)
-      .eq("status", "draft");
-  } else {
-    result = await client
-      .from("competitions")
-      .insert(competition);
+    if (competitionId) {
+      result = await client
+        .from("competitions")
+        .update(competition)
+        .eq("id", competitionId)
+        .eq("status", "draft");
+    } else {
+      result = await client
+        .from("competitions")
+        .insert(competition);
+    }
+
+    if (result.error) throw result.error;
+
+    showToast(
+      competitionId
+        ? "Competition draft updated successfully."
+        : "Competition draft saved successfully."
+    );
+
+    $("#adminCompetitionForm")?.reset();
+    $("#adminCompetitionId").value = "";
+
+    await loadAdminCompetitions();
+    await loadAdminProducts();
+
+  } catch (error) {
+    console.error("Competition save error:", error);
+    showToast("Could not save competition: " + error.message);
   }
-
-  if (result.error) throw result.error;
-
-  showToast(
-    competitionId
-      ? "Competition draft updated successfully."
-      : "Competition draft saved successfully."
-  );
-
-  $("#adminCompetitionForm")?.reset();
-  $("#adminCompetitionId").value = "";
-
-  await loadAdminCompetitions();
-
-} catch (error) {
-  console.error("Competition save error:", error);
-  showToast("Could not save competition: " + error.message);
-}
 }
 
 async function saveAdminProduct() {
