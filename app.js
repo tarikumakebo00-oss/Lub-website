@@ -494,6 +494,80 @@ loadMyCompetitionResults();
     countdownInterval = setInterval(updateCountdowns, 1000);
   }
 
+// =========================================
+// LUB LIVE TOP 5 LEADERBOARD
+// =========================================
+
+let leaderboardInterval = null;
+
+async function loadTop5Leaderboard(competitionId) {
+  const container = document.getElementById(
+    `lubTop5-${competitionId}`
+  );
+
+  const client = db();
+
+  if (!container || !client) return;
+
+  try {
+    const { data, error } = await client.rpc(
+      "lub_public_top5_leaderboard",
+      {
+        p_competition_id: Number(competitionId)
+      }
+    );
+
+    if (error) throw error;
+
+    if (!data || data.length === 0) {
+      container.innerHTML =
+        "<p>No qualifying unique bids yet.</p>";
+      return;
+    }
+
+    container.innerHTML = `
+      <div class="lub-top5-list">
+        ${data.map(item => `
+          <div class="lub-top5-row">
+            <strong> #${escapeHTML(item.rank)} </strong>
+            <span>${escapeHTML(item.bid_amount)} ETB</span>
+            <span>${escapeHTML(item.masked_phone || "****")}</span>
+          </div>
+        `).join("")}
+      </div>
+    `;
+
+  } catch (error) {
+    console.error("LUB leaderboard error:", error);
+
+    container.innerHTML =
+      "<p>Leaderboard temporarily unavailable.</p>";
+  }
+}
+
+async function refreshAllTop5Leaderboards() {
+  const containers = $$("[data-lub-top5]");
+
+  await Promise.all(
+    containers.map(container =>
+      loadTop5Leaderboard(container.dataset.competitionId)
+    )
+  );
+}
+
+function startLeaderboardRefresh() {
+  if (leaderboardInterval) {
+    clearInterval(leaderboardInterval);
+  }
+
+  refreshAllTop5Leaderboards();
+
+  leaderboardInterval = setInterval(
+    refreshAllTop5Leaderboards,
+    5000
+  );
+}
+
   // =========================================
   // ACTIVE COMPETITIONS
   // =========================================
