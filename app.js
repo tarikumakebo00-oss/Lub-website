@@ -581,7 +581,8 @@ async function loadActiveCompetitions(targetSelector) {
   const client = db();
 
   if (!client) {
-    container.innerHTML = "<p>Database connection is unavailable.</p>";
+    container.innerHTML =
+      "<p>Database connection is unavailable.</p>";
     return;
   }
 
@@ -614,87 +615,100 @@ async function loadActiveCompetitions(targetSelector) {
     if (error) throw error;
 
     if (!data || data.length === 0) {
-      container.innerHTML = "<p>No active competitions at the moment.</p>";
+      container.innerHTML =
+        "<p>No active competitions at the moment.</p>";
+      return;
+    }
+
+    container.innerHTML = data.map(competition => {
+      const product = competition.products || {};
+
+      const image = product.image_url
+        ? `<img src="${escapeHTML(product.image_url)}"
+            alt="${escapeHTML(product.name || "LUB product")}"
+            loading="lazy">`
+        : `<div class="product-placeholder">LUB</div>`;
+
       return `
-  <article class="competition-card">
-    <div class="competition-image">
-      ${image}
-    </div>
+        <article class="competition-card">
+          <div class="competition-image">
+            ${image}
+          </div>
 
-    <div class="competition-info">
-      <span class="featured-label">★ FEATURED COMPETITION</span>
+          <div class="competition-info">
+            <span class="featured-label">
+              ★ FEATURED COMPETITION
+            </span>
 
-      <h3>${escapeHTML(competition.title || product.name || "LUB Competition")}</h3>
+            <h3>${escapeHTML(
+              competition.title ||
+              product.name ||
+              "LUB Competition"
+            )}</h3>
 
-      <p>${escapeHTML(product.name || "")}</p>
+            <p>${escapeHTML(product.name || "")}</p>
 
-      <div class="competition-price">
-        <span>Estimated Value</span>
-        <strong>${formatETB(product.estimated_value)}</strong>
-      </div>
+            <div class="competition-price">
+              <span>Estimated Value</span>
+              <strong>${formatETB(product.estimated_value)}</strong>
+            </div>
 
-      <div class="competition-price">
-        <span>Entry Fee</span>
-        <strong>${formatETB(competition.bid_price)}</strong>
-      </div>
+            <div class="competition-price">
+              <span>Entry Fee</span>
+              <strong>${formatETB(competition.bid_price)}</strong>
+            </div>
 
-      <div class="countdown-clock"
-           data-end-time="${escapeHTML(competition.end_time || "")}">
+            <div class="countdown-clock"
+              data-end-time="${escapeHTML(competition.end_time || "")}">
+              <div class="countdown-unit-box">
+                <strong class="days">00</strong>
+                <span class="countdown-unit">DAYS</span>
+              </div>
+              <div class="countdown-unit-box">
+                <strong class="hours">00</strong>
+                <span class="countdown-unit">HOURS</span>
+              </div>
+              <div class="countdown-unit-box">
+                <strong class="minutes">00</strong>
+                <span class="countdown-unit">MINUTES</span>
+              </div>
+              <div class="countdown-unit-box">
+                <strong class="seconds">00</strong>
+                <span class="countdown-unit">SECONDS</span>
+              </div>
+              <div class="countdown-label">Time remaining</div>
+            </div>
 
-        <div class="countdown-unit-box">
-          <strong class="days">00</strong>
-          <span class="countdown-unit">DAYS</span>
-        </div>
+            <section class="lub-top5-board"
+              data-lub-top5
+              data-competition-id="${escapeHTML(competition.id)}">
+              <h4>LIVE TOP 5 — LOWEST UNIQUE BIDS</h4>
+              <div id="lubTop5-${escapeHTML(competition.id)}">
+                <p>Loading leaderboard...</p>
+              </div>
+            </section>
 
-        <div class="countdown-unit-box">
-          <strong class="hours">00</strong>
-          <span class="countdown-unit">HOURS</span>
-        </div>
+            <button
+              type="button"
+              class="gold-btn view-competition-btn"
+              data-id="${escapeHTML(competition.id)}">
+              View Competition Details
+            </button>
+          </div>
+        </article>
+      `;
+    }).join("");
 
-        <div class="countdown-unit-box">
-          <strong class="minutes">00</strong>
-          <span class="countdown-unit">MINUTES</span>
-        </div>
-
-        <div class="countdown-unit-box">
-          <strong class="seconds">00</strong>
-          <span class="countdown-unit">SECONDS</span>
-        </div>
-
-        <div class="countdown-label">Time remaining</div>
-      </div>
-
-      <section class="lub-top5-board"
-        data-lub-top5
-        data-competition-id="${escapeHTML(competition.id)}">
-
-        <h4>LIVE TOP 5 — LOWEST UNIQUE BIDS</h4>
-
-        <div id="lubTop5-${escapeHTML(competition.id)}">
-          <p>Loading leaderboard...</p>
-        </div>
-      </section>
-
-      <button
-        type="button"
-        class="gold-btn view-competition-btn"
-        data-id="${escapeHTML(competition.id)}">
-        View Competition Details
-      </button>
-
-    </div>
-  </article>
-`;
-}).join("");
-
-startCountdowns();
-startLeaderboardRefresh();
+    startCountdowns();
+    startLeaderboardRefresh();
 
   } catch (error) {
     console.error("Competition loading error:", error);
-    container.innerHTML = "<p>Unable to load competitions. Please refresh the page.</p>";
+    container.innerHTML =
+      "<p>Unable to load competitions. Please refresh the page.</p>";
   }
 }
+
 
   // =========================================
   // COMPETITION DETAILS AND RULES
