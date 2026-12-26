@@ -710,13 +710,23 @@ async function loadActiveCompetitions(targetSelector) {
               <div class="countdown-label">Time remaining</div>
             </div>
 
-            <button
-              type="button"
-              class="gold-btn view-competition-btn"
-              data-id="${escapeHTML(competition.id)}">
-<section class="lub-top5-board"
+            <section class="lub-top5-board"
   data-lub-top5
   data-competition-id="${escapeHTML(competition.id)}">
+
+  <h4>LIVE TOP 5 — LOWEST UNIQUE BIDS</h4>
+
+  <div id="lubTop5-${escapeHTML(competition.id)}">
+    <p>Loading leaderboard...</p>
+  </div>
+</section>
+
+<button
+  type="button"
+  class="gold-btn view-competition-btn"
+  data-id="${escapeHTML(competition.id)}">
+  View Competition Details
+</button>
 
   <h4>LIVE TOP 5 — LOWEST UNIQUE BIDS</h4>
 
