@@ -567,7 +567,18 @@ function startLeaderboardRefresh() {
     5000
   );
 }
+function startLeaderboardRefresh() {
+  if (leaderboardInterval) {
+    clearInterval(leaderboardInterval);
+  }
 
+  refreshAllTop5Leaderboards();
+
+  leaderboardInterval = setInterval(
+    refreshAllTop5Leaderboards,
+    5000
+  );
+}
   // =========================================
   // ACTIVE COMPETITIONS
   // =========================================
