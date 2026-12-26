@@ -1154,6 +1154,7 @@ async function loadCompetitionProducts() {
 }
 
 
+
 async function loadAdminCompetitions() {
   const client = db();
   const list = $("#adminCompetitionsList");
@@ -1165,7 +1166,16 @@ async function loadAdminCompetitions() {
   try {
     const { data, error } = await client
       .from("competitions")
-      .select("id, product_id, title, description, status, start_time, end_time, bid_price")
+      .select(`
+        id,
+        product_id,
+        title,
+        description,
+        status,
+        start_time,
+        end_time,
+        bid_price
+      `)
       .order("start_time", { ascending: false });
 
     if (error) throw error;
@@ -1182,7 +1192,8 @@ async function loadAdminCompetitions() {
       item.className = "account-card";
 
       const title = document.createElement("h4");
-      title.textContent = competition.title;
+      title.textContent =
+        competition.title || "Untitled Competition";
 
       const status = document.createElement("p");
       status.textContent = "Status: " + competition.status;
@@ -1191,22 +1202,53 @@ async function loadAdminCompetitions() {
       fee.textContent =
         "Entry fee: " + formatETB(competition.bid_price);
 
-      const editButton = document.createElement("button");
-      editButton.type = "button";
-      editButton.className = "edit-admin-competition";
-      editButton.textContent = "Edit";
-      editButton.dataset.id = competition.id;
+      const endDate = document.createElement("p");
+      endDate.textContent =
+        "Closes: " +
+        (competition.end_time
+          ? new Date(competition.end_time).toLocaleString()
+          : "Not scheduled");
 
-      const publishButton = document.createElement("button");
-      publishButton.type = "button";
-      publishButton.className = "publish-admin-competition";
-      publishButton.textContent = "Publish";
-      publishButton.dataset.id = competition.id;
+      item.append(title, status, fee, endDate);
 
       if (competition.status === "draft") {
-        item.append(title, status, fee, editButton, publishButton);
-      } else {
-        item.append(title, status, fee);
+        const editButton = document.createElement("button");
+        editButton.type = "button";
+        editButton.className = "edit-admin-competition";
+        editButton.textContent = "Edit";
+        editButton.dataset.id = competition.id;
+
+        const publishButton = document.createElement("button");
+        publishButton.type = "button";
+        publishButton.className = "publish-admin-competition";
+        publishButton.textContent = "Publish";
+        publishButton.dataset.id = competition.id;
+
+        item.append(editButton, publishButton);
+      }
+
+      const expired =
+        competition.end_time &&
+        new Date(competition.end_time).getTime() <= Date.now();
+
+      if (
+        competition.status === "active" &&
+        expired
+      ) {
+        const finalizeButton = document.createElement("button");
+        finalizeButton.type = "button";
+        finalizeButton.className =
+          "finalize-admin-competition";
+        finalizeButton.textContent = "Finalize Competition";
+        finalizeButton.dataset.id = competition.id;
+
+        item.appendChild(finalizeButton);
+      }
+
+      if (competition.status === "completed") {
+        const completedLabel = document.createElement("p");
+        completedLabel.textContent = "Competition finalized.";
+        item.appendChild(completedLabel);
       }
 
       list.appendChild(item);
