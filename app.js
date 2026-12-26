@@ -1437,176 +1437,69 @@ ${product.image_url ? `
   }
 }
 
-async function publishAdminCompetition(id) {
+async function finalizeAdminCompetition(id) {
   const client = db();
 
-  if (!client || !id) return;
+  if (!client || !id) {
+    showToast("Database connection unavailable.");
+    return;
+  }
+
+  const competitionId = Number(id);
+
+  if (!Number.isSafeInteger(competitionId) || competitionId <= 0) {
+    showToast("Invalid competition ID.");
+    return;
+  }
 
   const confirmed = confirm(
-    "Publish this competition? Real-money bidding will remain disabled."
+    "Finalize this competition?\n\n" +
+    "The database will check payment verification and " +
+    "calculate the winning bid.\n\n" +
+    "This action cannot be undone."
   );
 
   if (!confirmed) return;
 
   try {
-    const { data: competition, error: loadError } = await client
-      .from("competitions")
-      .select("id, product_id, status, start_time, end_time, bid_price")
-      .eq("id", id)
-      .single();
+    const { data, error } = await client.rpc(
+      "lub_finalize_competition",
+      {
+        p_competition_id: competitionId
+      }
+    );
 
-    if (loadError) throw loadError;
+    if (error) throw error;
 
-    if (competition.status !== "draft") {
-      showToast("Only draft competitions can be published.");
-      return;
+    const result = Array.isArray(data) ? data[0] : data;
+
+    if (!result) {
+      throw new Error("No finalization result was returned.");
     }
 
-    const startTime = new Date(competition.start_time);
-    const endTime = new Date(competition.end_time);
-
-    if (
-      !Number.isFinite(startTime.getTime()) ||
-      !Number.isFinite(endTime.getTime()) ||
-      endTime <= startTime ||
-      !Number.isInteger(Number(competition.bid_price)) ||
-      Number(competition.bid_price) < 1
-    ) {
-      showToast("Competition details are invalid.");
-      return;
+    if (result.result_status === "WINNER_FOUND") {
+      showToast(
+        "Competition finalized. Winning bid: " +
+        formatETB(result.winning_amount)
+      );
+    } else if (result.result_status === "NO_WINNER") {
+      showToast(
+        "Competition finalized. No qualifying unique bid was found."
+      );
+    } else {
+      showToast("Competition finalized. Please review the result.");
     }
-
-    const { data: product, error: productError } = await client
-      .from("products")
-      .select("id, status")
-      .eq("id", competition.product_id)
-      .single();
-
-    if (productError) throw productError;
-
-    if (product.status !== "published") {
-      showToast("Publish the product before publishing this competition.");
-      return;
-    }
-
-    const { error: updateError } = await client
-      .from("competitions")
-           .update({ status: "active" })
-      .eq("id", id)
-      .eq("status", "draft");
-
-    if (updateError) throw updateError;
-
-    showToast("Competition published. Real-money bidding remains disabled.");
 
     await loadAdminCompetitions();
 
   } catch (error) {
-    console.error("Publish competition error:", error);
-    showToast("Could not publish competition: " + error.message);
+    console.error("Competition finalization error:", error);
+
+    showToast(
+      "Could not finalize competition: " +
+      (error.message || "Unknown error")
+    );
   }
-}
-async function editAdminCompetition(id) {
-  const client = db();
-
-  if (!client || !id) return;
-
-  try {
-    const { data, error } = await client
-      .from("competitions")
-      .select("*")
-      .eq("id", id)
-      .single();
-
-    if (error) throw error;
-
-    if (data.status !== "draft") {
-      showToast("Only draft competitions can be edited.");
-      return;
-    }
-
-    await loadCompetitionProducts();
-
-    const toLocalDateTime = value => {
-      const date = new Date(value);
-      date.setMinutes(
-        date.getMinutes() - date.getTimezoneOffset()
-      );
-      return date.toISOString().slice(0, 16);
-    };
-
-    $("#adminCompetitionId").value = data.id;
-    $("#adminCompetitionProduct").value = data.product_id;
-    $("#adminCompetitionTitle").value = data.title || "";
-    $("#adminCompetitionDescription").value =
-      data.description || "";
-    $("#adminCompetitionStart").value =
-      toLocalDateTime(data.start_time);
-    $("#adminCompetitionEnd").value =
-      toLocalDateTime(data.end_time);
-    $("#adminCompetitionBidPrice").value = data.bid_price;
-
-    showToast("Draft loaded for editing.");
-
-  } catch (error) {
-    console.error("Edit competition error:", error);
-    showToast("Unable to load competition for editing.");
-  }
-}
-async function saveAdminProduct() {
-  const client = db();
-  if (!client) return;
-
-  const productId = $("#adminProductId")?.value.trim();
-  const name = $("#adminProductName")?.value.trim();
-  const description = $("#adminProductDescription")?.value.trim();
-  const imageUrl = $("#adminProductImage")?.value.trim();
-  const estimatedValue = Number($("#adminProductValue")?.value);
-  const status = $("#adminProductStatus")?.value;
-
-  if (!name || !description || !Number.isFinite(estimatedValue) || estimatedValue <= 0) {
-    showToast("Please enter valid product details.");
-    return;
-  }
-
-  const productData = {
-    name,
-    description,
-    image_url: imageUrl || null,
-    estimated_value: estimatedValue,
-    status
-  };
-
-  try {
-    let result;
-
-    if (productId) {
-      result = await client
-        .from("products")
-        .update(productData)
-        .eq("id", productId);
-    } else {
-      result = await client
-        .from("products")
-        .insert(productData);
-    }
-
-    if (result.error) throw result.error;
-
-    $("#adminProductForm")?.reset();
-
-    if ($("#adminProductId")) {
-      $("#adminProductId").value = "";
-    }
-
-    showToast(productId ? "Product updated successfully." : "Product saved successfully.");
-
-    await loadAdminProducts();
-
-  } catch (error) {
-  console.error("Admin product save error:", error);
-  showToast(error.message || "Unknown database error");
-}
 }
 async function editAdminProduct(id) {
   const client = db();
