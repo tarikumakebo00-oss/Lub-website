@@ -1432,7 +1432,7 @@ async function saveAdminCompetition() {
 
     if (result.error) throw result.error;
 
-    console.log("Saved competition row:", result.data); result.data);
+    console.log("Saved competition row:", result.data);
     showToast(
       competitionId
         ? "Competition draft updated successfully."
