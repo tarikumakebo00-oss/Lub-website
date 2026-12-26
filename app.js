@@ -1422,15 +1422,17 @@ async function saveAdminCompetition() {
         .update(competition)
         .eq("id", competitionId)
         .eq("status", "draft");
-    } else {
+        } else {
       result = await client
-  .from("competitions")
-  .insert(competition)
-  .select("id, product_id, title, status")
-  .single();
+        .from("competitions")
+        .insert(competition)
+        .select("id, product_id, title, status")
+        .single();
+    }
 
     if (result.error) throw result.error;
-console.log("Saved competition row:", result.data);
+
+    console.log("Saved competition row:", result.data); result.data);
     showToast(
       competitionId
         ? "Competition draft updated successfully."
