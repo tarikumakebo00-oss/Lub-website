@@ -2369,7 +2369,7 @@ if (languageSelector) {
   // ADMIN PRODUCT MANAGEMENT EVENTS
   // =========================================
   // COMPETITION FORM EVENTS
-$$("#adminCompetitionsList")?.addEventListener("click", async event => {
+$("#adminCompetitionsList")?.addEventListener("click", async event => {
   if (!(event.target instanceof Element)) return;
 
   const editButton = event.target.closest(".edit-admin-competition");
