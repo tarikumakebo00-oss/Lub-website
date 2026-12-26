@@ -1680,6 +1680,131 @@ async function finalizeAdminCompetition(id) {
     );
   }
 }
+
+// =========================================
+// EDIT ADMIN COMPETITION
+// =========================================
+async function editAdminCompetition(id) {
+  const client = db();
+
+  if (!client || !id) {
+    showToast("Database connection unavailable.");
+    return;
+  }
+
+  try {
+    const { data, error } = await client
+      .from("competitions")
+      .select("*")
+      .eq("id", id)
+      .eq("status", "draft")
+      .single();
+
+    if (error) throw error;
+
+    await loadCompetitionProducts();
+
+    $("#adminCompetitionId").value = data.id;
+    $("#adminCompetitionProduct").value = data.product_id;
+    $("#adminCompetitionTitle").value = data.title || "";
+    $("#adminCompetitionDescription").value =
+      data.description || "";
+
+    const toLocalDateTime = value => {
+      if (!value) return "";
+
+      const date = new Date(value);
+      const offset = date.getTimezoneOffset();
+
+      return new Date(
+        date.getTime() - offset * 60000
+      ).toISOString().slice(0, 16);
+    };
+
+    $("#adminCompetitionStart").value =
+      toLocalDateTime(data.start_time);
+
+    $("#adminCompetitionEnd").value =
+      toLocalDateTime(data.end_time);
+
+    $("#adminCompetitionBidPrice").value =
+      data.bid_price ?? "";
+
+    $("#adminCompetitionManager").style.display = "block";
+
+    showToast("Competition loaded for editing.");
+
+    $("#adminCompetitionForm")?.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+
+  } catch (error) {
+    console.error("Edit competition error:", error);
+    showToast(
+      "Unable to load competition: " + error.message
+    );
+  }
+}
+
+
+// =========================================
+// PUBLISH ADMIN COMPETITION
+// =========================================
+async function publishAdminCompetition(id) {
+  const client = db();
+
+  if (!client || !id) {
+    showToast("Database connection unavailable.");
+    return;
+  }
+
+  const competitionId = Number(id);
+
+  if (
+    !Number.isSafeInteger(competitionId) ||
+    competitionId <= 0
+  ) {
+    showToast("Invalid competition ID.");
+    return;
+  }
+
+  const confirmed = confirm(
+    "Publish this competition?\n\n" +
+    "It will become visible as an active competition."
+  );
+
+  if (!confirmed) return;
+
+  try {
+    const { data, error } = await client
+      .from("competitions")
+      .update({ status: "active" })
+      .eq("id", competitionId)
+      .eq("status", "draft")
+      .select("id, status")
+      .maybeSingle();
+
+    if (error) throw error;
+
+    if (!data) {
+      throw new Error(
+        "Competition was not published. Check its current status."
+      );
+    }
+
+    showToast("Competition published successfully.");
+
+    await loadAdminCompetitions();
+
+  } catch (error) {
+    console.error("Publish competition error:", error);
+    showToast(
+      "Could not publish competition: " + error.message
+    );
+  }
+}
+
 async function editAdminProduct(id) {
   const client = db();
 
