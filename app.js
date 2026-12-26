@@ -2219,7 +2219,19 @@ async function loadAdminPayments() {
   
   await handleModalSubmit();
 });
+  // PRODUCT FORM EVENTS
+  $("#adminProductForm")?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    await saveAdminProduct();
+  });
 
+  $("#cancelProductEdit")?.addEventListener("click", () => {
+    $("#adminProductForm")?.reset();
+
+    if ($("#adminProductId")) {
+      $("#adminProductId").value = "";
+    }
+  });
   // =========================================
   // MAIN CLICK EVENTS
   // =========================================
