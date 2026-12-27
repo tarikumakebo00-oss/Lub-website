@@ -977,12 +977,18 @@ async function showCompetitionDetails(id) {
         bid is not a valid paid competition entry.
       </p>
 
-      <button type="button"
+            <button type="button"
         class="gold-btn enter-competition-btn"
         data-id="${escapeHTML(data.id)}">
         Continue to Account
       </button>
-    `;
+    </form>
+  `
+  : `<p class="demo-notice">
+       Bidding is currently unavailable for this competition.
+     </p>`
+}
+`;
 
     const bidForm = $("#lubBidForm", content);
 
