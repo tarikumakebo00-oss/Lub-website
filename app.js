@@ -498,7 +498,14 @@ loadMyCompetitionResults();
 // LUB LIVE TOP 5 LEADERBOARD
 // =========================================
 
+
+// =========================================
+// LUB LIVE TOP 5 LEADERBOARD
+// Refresh every second; prevent overlapping requests
+// =========================================
+
 let leaderboardInterval = null;
+let leaderboardRefreshing = false;
 
 async function loadTop5Leaderboard(competitionId) {
   const container = document.getElementById(
@@ -529,7 +536,7 @@ async function loadTop5Leaderboard(competitionId) {
       <div class="lub-top5-list">
         ${data.map(item => `
           <div class="lub-top5-row">
-            <strong> #${escapeHTML(item.rank)} </strong>
+            <strong>#${escapeHTML(item.rank)}</strong>
             <span>${escapeHTML(item.bid_amount)} ETB</span>
             <span>${escapeHTML(item.masked_phone || "****")}</span>
           </div>
@@ -546,19 +553,28 @@ async function loadTop5Leaderboard(competitionId) {
 }
 
 async function refreshAllTop5Leaderboards() {
-  const containers = $$("[data-lub-top5]");
+  if (leaderboardRefreshing) return;
 
-  await Promise.all(
-    containers.map(container =>
-      loadTop5Leaderboard(container.dataset.competitionId)
-    )
-  );
+  leaderboardRefreshing = true;
+
+  try {
+    const containers = $$("[data-lub-top5]");
+
+    await Promise.all(
+      containers.map(container =>
+        loadTop5Leaderboard(
+          container.dataset.competitionId
+        )
+      )
+    );
+
+  } finally {
+    leaderboardRefreshing = false;
+  }
 }
 
 function startLeaderboardRefresh() {
-  if (leaderboardInterval) {
-    clearInterval(leaderboardInterval);
-  }
+  stopLeaderboardRefresh();
 
   refreshAllTop5Leaderboards();
 
@@ -566,6 +582,15 @@ function startLeaderboardRefresh() {
     refreshAllTop5Leaderboards,
     1000
   );
+}
+
+function stopLeaderboardRefresh() {
+  if (leaderboardInterval) {
+    clearInterval(leaderboardInterval);
+    leaderboardInterval = null;
+  }
+
+  leaderboardRefreshing = false;
 }
 
   // =========================================
