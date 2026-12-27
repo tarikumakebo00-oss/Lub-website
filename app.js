@@ -1066,9 +1066,8 @@ async function showCompetitionDetails(id) {
 
       [
         "lubMultipleAmounts",
-        "lubRangeStart",
-        "lubRangeEnd",
-        "lubRangeStep"
+"lubRangeStart",
+"lubRangeEnd"
       ].forEach(fieldId => {
         $("#" + fieldId, content)?.addEventListener("input", updateCost);
       });
