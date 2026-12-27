@@ -2227,6 +2227,7 @@ async function loadAdminBids() {
 // ADMIN PAYMENT MONITORING — READ ONLY
 // =========================================
 
+
 async function loadAdminPayments() {
   const client = db();
   const list = $("#adminPaymentsList");
@@ -2238,12 +2239,36 @@ async function loadAdminPayments() {
   try {
     const { data, error } = await client
       .from("payment_transactions")
-      .select("id, bid_id, user_id, amount, currency, provider, status, verified_at, created_at")
+      .select(`
+        id,
+        bid_id,
+        user_id,
+        competition_id,
+        amount,
+        currency,
+        provider,
+        status,
+        verified_at,
+        simulated_at,
+        created_at
+      `)
       .order("created_at", { ascending: false });
 
     if (error) throw error;
 
     adminPaymentRecords = data || [];
+
+    const { data: testCompetitions, error: testError } =
+      await client
+        .from("competitions")
+        .select("id")
+        .eq("is_test", true);
+
+    if (testError) throw testError;
+
+    const testCompetitionIds = new Set(
+      (testCompetitions || []).map(c => String(c.id))
+    );
 
     const payments = adminPaymentRecords;
 
@@ -2253,14 +2278,17 @@ async function loadAdminPayments() {
     const failedCount = $("#paymentFailedCount");
 
     if (totalCount) totalCount.textContent = payments.length;
+
     if (pendingCount) {
       pendingCount.textContent =
         payments.filter(p => p.status === "pending").length;
     }
+
     if (paidCount) {
       paidCount.textContent =
         payments.filter(p => p.status === "paid").length;
     }
+
     if (failedCount) {
       failedCount.textContent =
         payments.filter(p => p.status === "failed").length;
@@ -2278,6 +2306,7 @@ async function loadAdminPayments() {
           <option value="all">All statuses</option>
           <option value="pending">Pending</option>
           <option value="paid">Paid</option>
+          <option value="simulated">Simulated</option>
           <option value="failed">Failed</option>
           <option value="cancelled">Cancelled</option>
         </select>
@@ -2311,47 +2340,141 @@ async function loadAdminPayments() {
       });
 
       if (filtered.length === 0) {
-        records.innerHTML = "<p>No matching payment records found.</p>";
+        records.innerHTML =
+          "<p>No matching payment records found.</p>";
         return;
       }
 
-      records.innerHTML = filtered.map(payment => `
-        <div class="activity-record">
-          <p>Payment ID: ${escapeHTML(payment.id)}</p>
-          <p>Bid ID: ${escapeHTML(payment.bid_id)}</p>
-          <p>User ID: ${escapeHTML(payment.user_id)}</p>
-          <p>Amount:
-            <strong>
-              ${escapeHTML(payment.amount)}
-              ${escapeHTML(payment.currency || "ETB")}
-            </strong>
-          </p>
-          <p>Provider: ${escapeHTML(payment.provider || "Unselected")}</p>
-          <p>Status: <strong>${escapeHTML(payment.status)}</strong></p>
-          <p>Verified:
-            ${payment.verified_at
-              ? escapeHTML(new Date(payment.verified_at).toLocaleString())
-              : "Not verified"}
-          </p>
-          <p>Created:
-            ${escapeHTML(new Date(payment.created_at).toLocaleString())}
-          </p>
-        </div>
-      `).join("");
+      records.innerHTML = filtered.map(payment => {
+        const isTestPayment =
+          testCompetitionIds.has(String(payment.competition_id));
+
+        const canSimulate =
+          isTestPayment &&
+          payment.status === "pending" &&
+          payment.provider === "unselected";
+
+        return `
+          <div class="activity-record">
+            <p>Payment ID: ${escapeHTML(payment.id)}</p>
+            <p>Bid ID: ${escapeHTML(payment.bid_id)}</p>
+            <p>Competition ID:
+              ${escapeHTML(payment.competition_id)}
+            </p>
+            <p>User ID: ${escapeHTML(payment.user_id)}</p>
+
+            <p>Amount:
+              <strong>
+                ${escapeHTML(payment.amount)}
+                ${escapeHTML(payment.currency || "ETB")}
+              </strong>
+            </p>
+
+            <p>Provider:
+              ${escapeHTML(payment.provider || "Unselected")}
+            </p>
+
+            <p>Status:
+              <strong>${escapeHTML(payment.status)}</strong>
+            </p>
+
+            <p>Verified:
+              ${payment.verified_at
+                ? escapeHTML(new Date(
+                    payment.verified_at
+                  ).toLocaleString())
+                : "Not verified"}
+            </p>
+
+            ${payment.simulated_at ? `
+              <p>Simulated:
+                ${escapeHTML(new Date(
+                  payment.simulated_at
+                ).toLocaleString())}
+              </p>
+            ` : ""}
+
+            <p>Created:
+              ${escapeHTML(new Date(
+                payment.created_at
+              ).toLocaleString())}
+            </p>
+
+            ${canSimulate ? `
+              <button
+                type="button"
+                class="simulate-test-payment"
+                data-payment-id="${escapeHTML(payment.id)}"
+              >
+                Simulate Test Payment
+              </button>
+            ` : ""}
+          </div>
+        `;
+      }).join("");
     }
 
     search.addEventListener("input", renderPayments);
     filter.addEventListener("change", renderPayments);
     refresh.addEventListener("click", loadAdminPayments);
 
+    records.addEventListener("click", async event => {
+      const button = event.target.closest(
+        ".simulate-test-payment"
+      );
+
+      if (!button) return;
+
+      const paymentId = button.dataset.paymentId;
+
+      if (!paymentId) return;
+
+      const confirmed = confirm(
+        "Simulate a test payment? This is NOT a real payment."
+      );
+
+      if (!confirmed) return;
+
+      button.disabled = true;
+      button.textContent = "Simulating...";
+
+      try {
+        const { data, error } = await client.rpc(
+          "lub_simulate_test_payment",
+          {
+            p_payment_id: paymentId
+          }
+        );
+
+        if (error) throw error;
+
+        alert("Test payment simulated successfully.");
+
+        await loadAdminPayments();
+
+      } catch (error) {
+        console.error("Test payment simulation error:", error);
+
+        alert(
+          error.message ||
+          "Unable to simulate test payment."
+        );
+
+        button.disabled = false;
+        button.textContent = "Simulate Test Payment";
+      }
+    });
+
     renderPayments();
 
   } catch (error) {
     console.error("Admin payment monitoring error:", error);
+
     list.innerHTML =
       "<p>Unable to load payments. Check administrator permissions.</p>";
   }
 }
+
   // =========================================
   // EVENT LISTENERS
   // =========================================
