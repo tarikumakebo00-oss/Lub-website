@@ -1073,42 +1073,39 @@ async function showCompetitionDetails(id) {
         $("#" + fieldId, content)?.addEventListener("input", updateCost);
       });
 
-      const buildRangeAmounts = () => {
-        const startText = $("#lubRangeStart", content).value.trim();
-        const endText = $("#lubRangeEnd", content).value.trim();
-        const stepText = $("#lubRangeStep", content).value.trim();
+      
+const buildRangeAmounts = () => {
+  const startText = $("#lubRangeStart", content).value.trim();
+  const endText = $("#lubRangeEnd", content).value.trim();
 
-        if (
-          !validDecimal(startText) ||
-          !validDecimal(endText) ||
-          !validDecimal(stepText)
-        ) {
-          throw new Error("Enter valid range amounts with up to 2 decimal places.");
-        }
+  if (
+    !validDecimal(startText) ||
+    !validDecimal(endText)
+  ) {
+    throw new Error("Enter valid starting and ending amounts with up to 2 decimal places.");
+  }
 
-        const start = toCents(startText);
-        const end = toCents(endText);
-        const step = toCents(stepText);
+  const start = toCents(startText);
+  const end = toCents(endText);
 
-        if (start < 100 || end < start || step < 1) {
-          throw new Error("Check your range. Amounts must be at least 1 ETB and increment must be positive.");
-        }
+  if (start < 100 || end < start) {
+    throw new Error("The starting amount must be at least 1 ETB and the ending amount must not be lower.");
+  }
 
-        const count = Math.floor((end - start) / step) + 1;
+  const count = end - start + 1;
 
-        if (count > 1000) {
-          throw new Error("A maximum of 1,000 bids is allowed per batch.");
-        }
+  if (count > 1000) {
+    throw new Error("A maximum of 1,000 bids is allowed per batch. Please reduce your range.");
+  }
 
-        const amounts = [];
+  const amounts = [];
 
-        for (let value = start; value <= end; value += step) {
-          amounts.push(value / 100);
-        }
+  for (let value = start; value <= end; value++) {
+    amounts.push(value / 100);
+  }
 
-        return amounts;
-      };
-
+  return amounts;
+};
       const getBatchAmounts = () => {
         const mode = modeSelect.value;
 
