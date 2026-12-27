@@ -917,83 +917,33 @@ async function showCompetitionDetails(id) {
                 </div>
 
                 <div id="lubRangeFields" style="display:none;">
-                  <label for="lubRangeStart">Starting Amount (ETB)</label>
+  <label for="lubRangeStart">Starting Amount (ETB)</label>
 
-                  <input
-                    id="lubRangeStart"
-                    type="number"
-                    min="1.00"
-                    step="0.01"
-                    placeholder="Example: 1.00"
-                    style="display:block;width:100%;box-sizing:border-box;padding:13px;margin:10px 0;border:1px solid #cbd5e1;border-radius:8px;"
-                  >
+  <input
+    id="lubRangeStart"
+    type="number"
+    min="1.00"
+    step="0.01"
+    placeholder="Example: 1.00"
+    style="display:block;width:100%;box-sizing:border-box;padding:13px;margin:10px 0;border:1px solid #cbd5e1;border-radius:8px;"
+  >
 
-                  <label for="lubRangeEnd">Ending Amount (ETB)</label>
+  <label for="lubRangeEnd">Ending Amount (ETB)</label>
 
-                  <input
-                    id="lubRangeEnd"
-                    type="number"
-                    min="1.00"
-                    step="0.01"
-                    placeholder="Example: 10.00"
-                    style="display:block;width:100%;box-sizing:border-box;padding:13px;margin:10px 0;border:1px solid #cbd5e1;border-radius:8px;"
-                  >
+  <input
+    id="lubRangeEnd"
+    type="number"
+    min="1.00"
+    step="0.01"
+    placeholder="Example: 5.00"
+    style="display:block;width:100%;box-sizing:border-box;padding:13px;margin:10px 0;border:1px solid #cbd5e1;border-radius:8px;"
+  >
 
-                  <label for="lubRangeStep">Increment (ETB)</label>
-
-                  <input
-                    id="lubRangeStep"
-                    type="number"
-                    min="0.01"
-                    step="0.01"
-                    placeholder="Example: 0.50"
-                    style="display:block;width:100%;box-sizing:border-box;padding:13px;margin:10px 0;border:1px solid #cbd5e1;border-radius:8px;"
-                  >
-
-                  <small>
-                    The range includes the starting amount and
-                    each increment that does not exceed the ending amount.
-                    Maximum 1,000 bids.
-                  </small>
-                </div>
-
-                <p id="lubBidCost"
-                  style="font-weight:bold;margin-top:12px;">
-                  Total entry fee: ${formatETB(data.bid_price)}
-                </p>
-
-                <button
-                  type="submit"
-                  id="lubSubmitBid"
-                  class="gold-btn"
-                  style="width:100%;margin-top:10px;">
-                  Submit Bid Request
-                </button>
-
-                <p id="lubBidMessage"
-                  role="status"
-                  aria-live="polite"></p>
-
-                <button
-                  type="button"
-                  id="lubSimulateBatchPayment"
-                  class="gold-btn"
-                  style="display:none;width:100%;margin-top:10px;">
-                  Simulate Test Batch Payment
-                </button>
-
-                <p id="lubSimulationMessage"
-                  role="status"
-                  aria-live="polite"></p>
-
-              </form>
-            `
-            : `
-              <p>This competition is not currently accepting bids.</p>
-            `
-        }
-      </section>
-
+  <small>
+    The system automatically generates every bid in
+    0.01 ETB increments. Maximum 1,000 bids.
+  </small>
+</div>
       <section class="lub-payment-section">
         <h3>Payment Methods</h3>
         <p>Payment integration is not yet activated.</p>
