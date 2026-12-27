@@ -564,7 +564,7 @@ function startLeaderboardRefresh() {
 
   leaderboardInterval = setInterval(
     refreshAllTop5Leaderboards,
-    5000
+    1000
   );
 }
 
