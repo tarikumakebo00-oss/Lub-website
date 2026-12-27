@@ -2868,12 +2868,7 @@ if (deleteButton) {
   return;
 }
 // FINALIZE ADMIN COMPETITION
-const finalizeButton = target.closest(".finalize-admin-competition");
 
-if (finalizeButton) {
-  await finalizeAdminCompetition(finalizeButton.dataset.id);
-  return;
-}
     // PRODUCT FILTER
     const filterButton = target.closest(".filter");
 
