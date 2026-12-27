@@ -2589,7 +2589,7 @@ async function loadAdminPayments() {
   try {
     const { data, error } = await client
       .from("payment_transactions")
-      .select("id, bid_id, user_id, amount, currency, provider, status, verified_at, created_at")
+      ..select("id, bid_id, batch_id, user_id, amount, currency, provider, status, verified_at, simulated_at, created_at")
       .order("created_at", { ascending: false });
 
     if (error) throw error;
@@ -2602,7 +2602,7 @@ async function loadAdminPayments() {
     const pendingCount = $("#paymentPendingCount");
     const paidCount = $("#paymentPaidCount");
     const failedCount = $("#paymentFailedCount");
-
+const simulatedCount = $("#paymentSimulatedCount");
     if (totalCount) totalCount.textContent = payments.length;
 
     if (pendingCount) {
@@ -2619,7 +2619,10 @@ async function loadAdminPayments() {
       failedCount.textContent =
         payments.filter(p => p.status === "failed").length;
     }
-
+if (simulatedCount) {
+  simulatedCount.textContent =
+    payments.filter(p => p.status === "simulated").length;
+}
     list.innerHTML = `
       <div class="payment-tools">
         <input
@@ -2634,6 +2637,7 @@ async function loadAdminPayments() {
           <option value="paid">Paid</option>
           <option value="failed">Failed</option>
           <option value="cancelled">Cancelled</option>
+<option value="simulated">Simulated (Test)</option>
         </select>
 
         <button type="button" id="refreshAdminPayments">
@@ -2681,6 +2685,12 @@ async function loadAdminPayments() {
             </strong>
           </p>
           <p>Provider: ${escapeHTML(payment.provider || "Unselected")}</p>
+<p>Batch ID: ${escapeHTML(payment.batch_id || "Single bid")}</p>
+<p>Simulation:
+  <strong>
+    ${payment.status === "simulated" ? "TEST PAYMENT" : "Not simulated"}
+  </strong>
+</p>
           <p>Status: <strong>${escapeHTML(payment.status)}</strong></p>
           <p>Verified:
             ${payment.verified_at
