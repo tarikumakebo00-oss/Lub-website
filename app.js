@@ -2725,10 +2725,7 @@ if (simulatedCount) {
 
   function initializeEventListeners() {
 console.log("LUB EVENT LISTENERS INITIALIZED");
-  // DIRECT LOGIN BUTTON EVENT
-  $("#loginBtn")?.addEventListener("click", () => {
-    openModal("login");
-  });
+  
   // =========================================
   // AUTHENTICATION FORM
   // =========================================
