@@ -3282,7 +3282,7 @@ async function logout() {
   // =========================================
 
   async function initializeLUB() {
-alert("LUB JavaScript started successfully");
+
     initializeEventListeners();
 
     await initializeAuthentication(); loadActiveCompetitions("#publicActiveCompetitionList");
