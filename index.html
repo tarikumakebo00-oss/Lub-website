@@ -739,17 +739,23 @@
 <div class="toast" id="toast"
      role="status" aria-live="polite"></div>
 
+
 <!-- JAVASCRIPT -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase.js"></script>
 <script src="products.js?v=2"></script>
-alert(
-  "Error: " + event.message +
-  "\nFile: " + event.filename +
-  "\nLine: " + event.lineno +
-  "\nColumn: " + event.colno
-);
-<script src="app.js?v=56" defer></script>
+
+<script>
+window.addEventListener("error", function(event) {
+  alert(
+    "LUB ERROR: " + event.message +
+    "\nFile: " + event.filename +
+    "\nLine: " + event.lineno
+  );
+});
+</script>
+
+<script src="app.js?v=57" defer></script>
 
 <script>
 document.getElementById("mobileAccountBtn")?.addEventListener("click", () => {
