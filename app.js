@@ -1010,49 +1010,40 @@ async function showCompetitionDetails(id) {
       };
 
       const updateCost = () => {
-        let count = 1;
-        const mode = modeSelect.value;
+  let count = 1;
+  const mode = modeSelect.value;
 
-        if (mode === "multiple") {
-          const raw = $("#lubMultipleAmounts", content).value.trim();
+  if (mode === "multiple") {
+    const raw = $("#lubMultipleAmounts", content).value.trim();
 
-          count = raw
-            ? raw.split(/[,\n]+/).filter(value => value.trim()).length
-            : 0;
-        }
+    count = raw
+      ? raw.split(/[,\n]+/).filter(value => value.trim()).length
+      : 0;
+  }
 
-        if (mode === "range") {
-          const start = Number($("#lubRangeStart", content).value);
-          const end = Number($("#lubRangeEnd", content).value);
-          const step = Number($("#lubRangeStep", content).value);
+  if (mode === "range") {
+    const startText = $("#lubRangeStart", content).value.trim();
+    const endText = $("#lubRangeEnd", content).value.trim();
 
-          if (
-            start >= 1 &&
-            end >= start &&
-            step > 0 &&
-            validDecimal($("#lubRangeStart", content).value) &&
-            validDecimal($("#lubRangeEnd", content).value) &&
-            validDecimal($("#lubRangeStep", content).value)
-          ) {
-            const startCents = toCents(start);
-            const endCents = toCents(end);
-            const stepCents = toCents(step);
+    if (validDecimal(startText) && validDecimal(endText)) {
+      const start = toCents(startText);
+      const end = toCents(endText);
 
-            count = stepCents > 0
-              ? Math.floor((endCents - startCents) / stepCents) + 1
-              : 0;
-          } else {
-            count = 0;
-          }
-        }
+      count = start >= 100 && end >= start
+        ? end - start + 1
+        : 0;
+    } else {
+      count = 0;
+    }
+  }
 
-        const total = count * feePerBid;
+  const total = count * feePerBid;
 
-        costDisplay.textContent =
-          count > 0 && count <= 1000
-            ? `Total entry fee: ${formatETB(total)} (${count} bid${count === 1 ? "" : "s"})`
-            : "Enter valid bid details (maximum 1,000 bids).";
-      };
+  costDisplay.textContent =
+    count > 0 && count <= 1000
+      ? `Total entry fee: ${formatETB(total)} (${count} bid${count === 1 ? "" : "s"})`
+      : "Enter valid bid details (maximum 1,000 bids).";
+};
 
       modeSelect.addEventListener("change", () => {
         const mode = modeSelect.value;
