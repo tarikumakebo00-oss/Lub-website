@@ -2589,7 +2589,7 @@ async function loadAdminPayments() {
   try {
     const { data, error } = await client
       .from("payment_transactions")
-      ..select("id, bid_id, batch_id, user_id, amount, currency, provider, status, verified_at, simulated_at, created_at")
+      .select("id, bid_id, batch_id, user_id, amount, currency, provider, status, verified_at, simulated_at, created_at")
       .order("created_at", { ascending: false });
 
     if (error) throw error;
