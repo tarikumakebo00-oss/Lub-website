@@ -1761,10 +1761,18 @@ async function saveAdminCompetition() {
 
     if (competitionId) {
       result = await client
-        .from("competitions")
-        .update(competition)
-        .eq("id", competitionId)
-        .eq("status", "draft");
+  .from("competitions")
+  .update(competition)
+  .eq("id", competitionId)
+  .eq("status", "draft")
+  .select("id, product_id, title, status")
+  .maybeSingle();
+
+if (!result.data) {
+  throw new Error(
+    "No matching draft competition was updated. Check its ID and status."
+  );
+}
         } else {
       result = await client
         .from("competitions")
