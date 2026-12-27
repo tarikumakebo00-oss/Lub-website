@@ -2724,7 +2724,10 @@ if (simulatedCount) {
   // =========================================
 
   function initializeEventListeners() {
-
+  // DIRECT LOGIN BUTTON EVENT
+  $("#loginBtn")?.addEventListener("click", () => {
+    openModal("login");
+  });
   // =========================================
   // AUTHENTICATION FORM
   // =========================================
