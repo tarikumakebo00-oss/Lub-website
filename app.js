@@ -741,6 +741,7 @@ async function loadActiveCompetitions(targetSelector) {
 
   
 
+
 async function showCompetitionDetails(id) {
   const client = db();
   const modal = $("#competitionDetailsModal");
@@ -773,6 +774,7 @@ async function showCompetitionDetails(id) {
         end_time,
         status,
         bid_price,
+        is_test,
         products (
           name,
           description,
@@ -786,6 +788,7 @@ async function showCompetitionDetails(id) {
     if (error) throw error;
 
     const product = data.products || {};
+    const isTest = data.is_test === true;
 
     const image = product.image_url
       ? `<img class="details-image"
@@ -795,6 +798,7 @@ async function showCompetitionDetails(id) {
 
     const dateFormat = date => {
       if (!date) return "Not scheduled";
+
       const parsed = new Date(date);
 
       return Number.isNaN(parsed.getTime())
@@ -852,8 +856,6 @@ async function showCompetitionDetails(id) {
         </p>
       </div>
 
-      
-
       <section class="lub-bid-section"
         style="margin:20px 0;padding:18px;border:1px solid #d5ac58;border-radius:14px;">
 
@@ -868,31 +870,122 @@ async function showCompetitionDetails(id) {
           canSubmit
             ? `
               <form id="lubBidForm" novalidate>
-                <label for="lubBidAmount">
-                  Your Bid Amount (ETB)
+
+                <label for="lubBidMode">
+                  Select Bidding Mode
                 </label>
 
-                <input
-                  id="lubBidAmount"
-                  name="bid_amount"
-                  type="number"
-min="1.00"
-step="0.01"
-inputmode="decimal"
-placeholder="Enter your bid (e.g. 11.3 or 50.12)"
-                  style="display:block;width:100%;box-sizing:border-box;padding:13px;margin:10px 0;border:1px solid #cbd5e1;border-radius:8px;"
-                >
+                <select id="lubBidMode"
+                  style="display:block;width:100%;box-sizing:border-box;padding:13px;margin:10px 0;border:1px solid #cbd5e1;border-radius:8px;">
+                  <option value="single">Single Bid</option>
+                  <option value="multiple">Multiple Bids</option>
+                  <option value="range">Range Bid</option>
+                </select>
+
+                <div id="lubSingleFields">
+                  <label for="lubBidAmount">
+                    Your Bid Amount (ETB)
+                  </label>
+
+                  <input
+                    id="lubBidAmount"
+                    type="number"
+                    min="1.00"
+                    step="0.01"
+                    inputmode="decimal"
+                    placeholder="Example: 11.30 or 50.12"
+                    style="display:block;width:100%;box-sizing:border-box;padding:13px;margin:10px 0;border:1px solid #cbd5e1;border-radius:8px;"
+                  >
+                </div>
+
+                <div id="lubMultipleFields" style="display:none;">
+                  <label for="lubMultipleAmounts">
+                    Enter Multiple Bid Amounts (ETB)
+                  </label>
+
+                  <textarea
+                    id="lubMultipleAmounts"
+                    rows="5"
+                    placeholder="Example:&#10;1.25&#10;2.50&#10;3.75"
+                    style="display:block;width:100%;box-sizing:border-box;padding:13px;margin:10px 0;border:1px solid #cbd5e1;border-radius:8px;"
+                  ></textarea>
+
+                  <small>
+                    Separate amounts with commas or new lines.
+                    Maximum 1,000 bids per batch.
+                  </small>
+                </div>
+
+                <div id="lubRangeFields" style="display:none;">
+                  <label for="lubRangeStart">Starting Amount (ETB)</label>
+
+                  <input
+                    id="lubRangeStart"
+                    type="number"
+                    min="1.00"
+                    step="0.01"
+                    placeholder="Example: 1.00"
+                    style="display:block;width:100%;box-sizing:border-box;padding:13px;margin:10px 0;border:1px solid #cbd5e1;border-radius:8px;"
+                  >
+
+                  <label for="lubRangeEnd">Ending Amount (ETB)</label>
+
+                  <input
+                    id="lubRangeEnd"
+                    type="number"
+                    min="1.00"
+                    step="0.01"
+                    placeholder="Example: 10.00"
+                    style="display:block;width:100%;box-sizing:border-box;padding:13px;margin:10px 0;border:1px solid #cbd5e1;border-radius:8px;"
+                  >
+
+                  <label for="lubRangeStep">Increment (ETB)</label>
+
+                  <input
+                    id="lubRangeStep"
+                    type="number"
+                    min="0.01"
+                    step="0.01"
+                    placeholder="Example: 0.50"
+                    style="display:block;width:100%;box-sizing:border-box;padding:13px;margin:10px 0;border:1px solid #cbd5e1;border-radius:8px;"
+                  >
+
+                  <small>
+                    The range includes the starting amount and
+                    each increment that does not exceed the ending amount.
+                    Maximum 1,000 bids.
+                  </small>
+                </div>
+
+                <p id="lubBidCost"
+                  style="font-weight:bold;margin-top:12px;">
+                  Total entry fee: ${formatETB(data.bid_price)}
+                </p>
 
                 <button
                   type="submit"
                   id="lubSubmitBid"
                   class="gold-btn"
                   style="width:100%;margin-top:10px;">
-                  Submit Test Bid
+                  Submit Bid Request
                 </button>
 
-                <p id="lubBidMessage" role="status"
+                <p id="lubBidMessage"
+                  role="status"
                   aria-live="polite"></p>
+
+                <button
+                  type="button"
+                  id="lubSimulateBatchPayment"
+                  class="gold-btn"
+                  style="display:none;width:100%;margin-top:10px;">
+                  Simulate Test Batch Payment
+                </button>
+
+                <p id="lubSimulationMessage"
+                  role="status"
+                  aria-live="polite"></p>
+
               </form>
             `
             : `
@@ -927,10 +1020,11 @@ placeholder="Enter your bid (e.g. 11.3 or 50.12)"
       </section>
 
       <p class="demo-notice">
-        TEST MODE: No real payment is collected.
+        ${isTest ? "TEST MODE:" : "NOTICE:"}
+        No real payment is collected.
         Submitted bids remain pending until secure payment
-        verification is implemented. A pending bid is not
-        a valid paid competition entry.
+        verification is implemented. A pending or simulated
+        bid is not a valid paid competition entry.
       </p>
 
       <button type="button"
@@ -940,75 +1034,362 @@ placeholder="Enter your bid (e.g. 11.3 or 50.12)"
       </button>
     `;
 
-    // Bid submission handler
     const bidForm = $("#lubBidForm", content);
 
-    bidForm?.addEventListener("submit", async event => {
-      event.preventDefault();
-
-      const input = $("#lubBidAmount", content);
-      const button = $("#lubSubmitBid", content);
+    if (bidForm) {
+      const modeSelect = $("#lubBidMode", content);
+      const singleFields = $("#lubSingleFields", content);
+      const multipleFields = $("#lubMultipleFields", content);
+      const rangeFields = $("#lubRangeFields", content);
+      const costDisplay = $("#lubBidCost", content);
+      const submitButton = $("#lubSubmitBid", content);
       const message = $("#lubBidMessage", content);
+      const simulationButton = $("#lubSimulateBatchPayment", content);
+      const simulationMessage = $("#lubSimulationMessage", content);
 
-      const amount = Number(input?.value);
+      let lastBatchId = null;
 
-      if (
-  !Number.isFinite(amount) ||
-  amount < 1 ||
-  !/^\d+(\.\d{1,2})?$/.test(input?.value.trim() || "")
-) {
-  showToast("Enter a valid bid of at least 1 ETB, with up to 2 decimal places.");
-  input?.focus();
-  return;
-}
+      const feePerBid = Number(data.bid_price);
 
-      const { data: authData, error: authError } =
-        await client.auth.getUser();
+      const validDecimal = value =>
+        /^\d+(\.\d{1,2})?$/.test(String(value).trim());
 
-      if (authError || !authData?.user) {
-        closeCompetitionDetails();
-        openModal("login");
-        showToast("Please log in before submitting a bid.");
-        return;
-      }
+      const toCents = value => {
+        const number = Number(value);
+        return Math.round(number * 100);
+      };
 
-      button.disabled = true;
-      button.textContent = "Submitting...";
-      message.textContent = "Please wait...";
+      const updateCost = () => {
+        let count = 1;
+        const mode = modeSelect.value;
 
-      try {
-        const { data: result, error: bidError } =
-          await client.rpc("submit_lub_bid", {
-            p_competition_id: competitionId,
-            p_bid_amount: amount
-          });
+        if (mode === "multiple") {
+          const raw = $("#lubMultipleAmounts", content).value.trim();
 
-        if (bidError) throw bidError;
-
-        const bid = Array.isArray(result) ? result[0] : result;
-
-        if (!bid?.new_bid_id) {
-          throw new Error("The bid request could not be confirmed.");
+          count = raw
+            ? raw.split(/[,\n]+/).filter(value => value.trim()).length
+            : 0;
         }
 
-        input.disabled = true;
-        button.textContent = "Request Recorded";
+        if (mode === "range") {
+          const start = Number($("#lubRangeStart", content).value);
+          const end = Number($("#lubRangeEnd", content).value);
+          const step = Number($("#lubRangeStep", content).value);
 
-        message.textContent =
-          `Pending test request recorded. Bid ID: ${bid.new_bid_id}. ` +
-          `Payment required: ${formatETB(bid.required_payment)}. ` +
-          "No money has been collected.";
+          if (
+            start >= 1 &&
+            end >= start &&
+            step > 0 &&
+            validDecimal($("#lubRangeStart", content).value) &&
+            validDecimal($("#lubRangeEnd", content).value) &&
+            validDecimal($("#lubRangeStep", content).value)
+          ) {
+            const startCents = toCents(start);
+            const endCents = toCents(end);
+            const stepCents = toCents(step);
 
-        showToast("Pending test bid recorded successfully.");
+            count = stepCents > 0
+              ? Math.floor((endCents - startCents) / stepCents) + 1
+              : 0;
+          } else {
+            count = 0;
+          }
+        }
 
-      } catch (error) {
-        console.error("LUB bid submission error:", error);
+        const total = count * feePerBid;
 
-        message.textContent = getErrorMessage(error);
-        button.disabled = false;
-        button.textContent = "Submit Test Bid";
-      }
-    });
+        costDisplay.textContent =
+          count > 0 && count <= 1000
+            ? `Total entry fee: ${formatETB(total)} (${count} bid${count === 1 ? "" : "s"})`
+            : "Enter valid bid details (maximum 1,000 bids).";
+      };
+
+      modeSelect.addEventListener("change", () => {
+        const mode = modeSelect.value;
+
+        singleFields.style.display =
+          mode === "single" ? "block" : "none";
+
+        multipleFields.style.display =
+          mode === "multiple" ? "block" : "none";
+
+        rangeFields.style.display =
+          mode === "range" ? "block" : "none";
+
+        message.textContent = "";
+        simulationMessage.textContent = "";
+        simulationButton.style.display = "none";
+
+        updateCost();
+      });
+
+      [
+        "lubMultipleAmounts",
+        "lubRangeStart",
+        "lubRangeEnd",
+        "lubRangeStep"
+      ].forEach(fieldId => {
+        $("#" + fieldId, content)?.addEventListener("input", updateCost);
+      });
+
+      const buildRangeAmounts = () => {
+        const startText = $("#lubRangeStart", content).value.trim();
+        const endText = $("#lubRangeEnd", content).value.trim();
+        const stepText = $("#lubRangeStep", content).value.trim();
+
+        if (
+          !validDecimal(startText) ||
+          !validDecimal(endText) ||
+          !validDecimal(stepText)
+        ) {
+          throw new Error("Enter valid range amounts with up to 2 decimal places.");
+        }
+
+        const start = toCents(startText);
+        const end = toCents(endText);
+        const step = toCents(stepText);
+
+        if (start < 100 || end < start || step < 1) {
+          throw new Error("Check your range. Amounts must be at least 1 ETB and increment must be positive.");
+        }
+
+        const count = Math.floor((end - start) / step) + 1;
+
+        if (count > 1000) {
+          throw new Error("A maximum of 1,000 bids is allowed per batch.");
+        }
+
+        const amounts = [];
+
+        for (let value = start; value <= end; value += step) {
+          amounts.push(value / 100);
+        }
+
+        return amounts;
+      };
+
+      const getBatchAmounts = () => {
+        const mode = modeSelect.value;
+
+        if (mode === "multiple") {
+          const raw = $("#lubMultipleAmounts", content).value.trim();
+
+          if (!raw) {
+            throw new Error("Enter your bid amounts.");
+          }
+
+          const values = raw.split(/[,\n]+/)
+            .map(value => value.trim());
+
+          if (
+            values.some(value =>
+              !value || !validDecimal(value)
+            )
+          ) {
+            throw new Error("Use valid numbers with up to 2 decimal places, separated by commas or new lines.");
+          }
+
+          if (values.length > 1000) {
+            throw new Error("A maximum of 1,000 bids is allowed per batch.");
+          }
+
+          const amounts = values.map(Number);
+
+          if (amounts.some(value =>
+            !Number.isFinite(value) || value < 1
+          )) {
+            throw new Error("Every bid must be at least 1 ETB.");
+          }
+
+          return amounts;
+        }
+
+        if (mode === "range") {
+          return buildRangeAmounts();
+        }
+
+        return [];
+      };
+
+      bidForm.addEventListener("submit", async event => {
+        event.preventDefault();
+
+        if (submitButton.disabled) return;
+
+        message.textContent = "";
+        simulationMessage.textContent = "";
+        simulationButton.style.display = "none";
+        lastBatchId = null;
+
+        const mode = modeSelect.value;
+        let amount = null;
+        let amounts = [];
+
+        try {
+          if (mode === "single") {
+            const input = $("#lubBidAmount", content);
+            const raw = input.value.trim();
+
+            if (
+              !validDecimal(raw) ||
+              !Number.isFinite(Number(raw)) ||
+              Number(raw) < 1
+            ) {
+              throw new Error("Enter a valid bid of at least 1 ETB, with up to 2 decimal places.");
+            }
+
+            amount = Number(raw);
+          } else {
+            amounts = getBatchAmounts();
+
+            if (amounts.length === 0 || amounts.length > 1000) {
+              throw new Error("Enter between 1 and 1,000 bids.");
+            }
+
+            const cents = amounts.map(toCents);
+
+            if (new Set(cents).size !== cents.length) {
+              throw new Error("Duplicate amounts are not allowed within the same batch.");
+            }
+          }
+        } catch (validationError) {
+          message.textContent = validationError.message;
+          showToast(validationError.message);
+          return;
+        }
+
+        const { data: authData, error: authError } =
+          await client.auth.getUser();
+
+        if (authError || !authData?.user) {
+          closeCompetitionDetails();
+          openModal("login");
+          showToast("Please log in before submitting a bid.");
+          return;
+        }
+
+        submitButton.disabled = true;
+        submitButton.textContent = "Submitting...";
+        message.textContent = "Please wait...";
+
+        try {
+          if (mode === "single") {
+            const { data: result, error: bidError } =
+              await client.rpc("submit_lub_bid", {
+                p_competition_id: competitionId,
+                p_bid_amount: amount
+              });
+
+            if (bidError) throw bidError;
+
+            const bid = Array.isArray(result) ? result[0] : result;
+
+            if (!bid?.new_bid_id) {
+              throw new Error("The bid request could not be confirmed.");
+            }
+
+            message.textContent =
+              `Pending single-bid request recorded. Bid ID: ${bid.new_bid_id}. ` +
+              `Payment required: ${formatETB(bid.required_payment)}. ` +
+              "No money has been collected.";
+
+            submitButton.textContent = "Request Recorded";
+            showToast("Pending single-bid request recorded.");
+            return;
+          }
+
+          const { data: result, error: batchError } =
+            await client.rpc("submit_lub_bid_batch", {
+              p_competition_id: competitionId,
+              p_bid_amounts: amounts
+            });
+
+          if (batchError) throw batchError;
+
+          const batch = Array.isArray(result) ? result[0] : result;
+
+          const batchId =
+            batch?.batch_id ||
+            batch?.new_batch_id ||
+            batch?.id;
+
+          if (!batchId) {
+            throw new Error("The batch request was not confirmed. Check your account before retrying.");
+          }
+
+          lastBatchId = batchId;
+
+          const bidCount = batch.bid_count || amounts.length;
+          const totalFee =
+            batch.total_amount ??
+            batch.total_fee ??
+            (feePerBid * amounts.length);
+
+          message.textContent =
+            `Pending ${mode === "range" ? "range" : "multiple"}-bid batch recorded. ` +
+            `Batch ID: ${batchId}. ` +
+            `Number of bids: ${bidCount}. ` +
+            `Combined entry fee: ${formatETB(totalFee)}. ` +
+            "No money has been collected.";
+
+          submitButton.textContent = "Batch Recorded";
+          showToast("Pending bid batch recorded successfully.");
+
+          if (isTest) {
+            simulationButton.style.display = "block";
+          }
+
+        } catch (submitError) {
+          console.error("LUB bid submission error:", submitError);
+
+          message.textContent = getErrorMessage(submitError);
+          submitButton.disabled = false;
+          submitButton.textContent = "Submit Bid Request";
+        }
+      });
+
+      simulationButton?.addEventListener("click", async () => {
+        if (!lastBatchId || simulationButton.disabled) return;
+
+        simulationButton.disabled = true;
+        simulationButton.textContent = "Simulating...";
+        simulationMessage.textContent = "Checking test batch...";
+
+        try {
+          const { data: result, error: simulationError } =
+            await client.rpc("lub_simulate_test_batch_payment", {
+              p_batch_id: lastBatchId
+            });
+
+          if (simulationError) throw simulationError;
+
+          const simulation = Array.isArray(result)
+            ? result[0]
+            : result;
+
+          simulationMessage.textContent =
+            `Test simulation completed. ` +
+            `Status: ${simulation?.status || "simulated"}. ` +
+            `Bids: ${simulation?.bid_count ?? "recorded"}. ` +
+            `Total: ${formatETB(simulation?.total_amount ?? feePerBid * amounts.length)}. ` +
+            "These are simulated records, not real paid or verified entries.";
+
+          simulationButton.textContent = "Test Simulation Complete";
+          showToast("Test batch simulation completed.");
+
+        } catch (simulationError) {
+          console.error("LUB test batch simulation error:", simulationError);
+
+          simulationMessage.textContent =
+            getErrorMessage(simulationError);
+
+          simulationButton.disabled = false;
+          simulationButton.textContent = "Simulate Test Batch Payment";
+        }
+      });
+
+      updateCost();
+    }
 
   } catch (error) {
     console.error("Competition details error:", error);
