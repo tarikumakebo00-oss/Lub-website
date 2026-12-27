@@ -1985,7 +1985,7 @@ async function finalizeAdminCompetition(id) {
 
   try {
     const { data, error } = await client.rpc(
-      "lub_finalize_competition",
+      "lub_finalize_competition_secure",
       {
         p_competition_id: competitionId
       }
