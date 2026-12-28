@@ -969,6 +969,7 @@ async function showCompetitionDetails(id) {
         </div>
       </section>
 
+      
       <p class="demo-notice">
         ${isTest ? "TEST MODE:" : "NOTICE:"}
         No real payment is collected.
