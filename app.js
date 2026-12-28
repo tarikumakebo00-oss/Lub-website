@@ -984,19 +984,22 @@ async function showCompetitionDetails(id) {
       </button>
     </form>
   `
-  : `<p class="demo-notice">
-       Bidding is currently unavailable for this competition.
-     </p>`
+  : 
+<p class="demo-notice">
+  ${isTest ? "TEST MODE:" : "NOTICE:"}
+  No real payment is collected.
+  Submitted bids remain pending until secure payment
+  verification is implemented. A pending or simulated
+  bid is not a valid paid competition entry.
+</p>
+
 <div id="lubBidCost" style="margin:15px 0;font-weight:bold;">
   Total entry fee: 0 ETB
 </div>
 
 <p id="lubBidMessage" role="status"></p>
 
-<button
-  type="submit"
-  id="lubSubmitBid"
-  class="gold-btn">
+<button type="submit" id="lubSubmitBid" class="gold-btn">
   Submit Bid Request
 </button>
 
@@ -1009,7 +1012,22 @@ async function showCompetitionDetails(id) {
 </button>
 
 <p id="lubSimulationMessage" role="status"></p>
+
+<button
+  type="button"
+  class="gold-btn enter-competition-btn"
+  data-id="${escapeHTML(data.id)}">
+  Continue to Account
+</button>
+</form>
+`
+: `
+<p class="demo-notice">
+  Bidding is currently unavailable for this competition.
+</p>
+`
 }
+
 `;
 
     const bidForm = $("#lubBidForm", content);
