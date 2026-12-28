@@ -987,6 +987,28 @@ async function showCompetitionDetails(id) {
   : `<p class="demo-notice">
        Bidding is currently unavailable for this competition.
      </p>`
+<div id="lubBidCost" style="margin:15px 0;font-weight:bold;">
+  Total entry fee: 0 ETB
+</div>
+
+<p id="lubBidMessage" role="status"></p>
+
+<button
+  type="submit"
+  id="lubSubmitBid"
+  class="gold-btn">
+  Submit Bid Request
+</button>
+
+<button
+  type="button"
+  id="lubSimulateTestBatchPayment"
+  class="outline-btn"
+  style="display:none;">
+  Simulate Test Batch Payment
+</button>
+
+<p id="lubSimulationMessage" role="status"></p>
 }
 `;
 
