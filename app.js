@@ -1002,7 +1002,7 @@ async function showCompetitionDetails(id) {
 
 <button
   type="button"
-  id="lubSimulateTestBatchPayment"
+  id="lubSimulateBatchPayment"
   class="outline-btn"
   style="display:none;">
   Simulate Test Batch Payment
