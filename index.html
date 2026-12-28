@@ -677,33 +677,94 @@
   </div>
 </div>
 
-<!-- COMPETITION DETAILS MODAL -->
-<div id="competitionDetailsModal"
-     class="modal" aria-hidden="true">
+<!-- AUTHENTICATION MODAL -->
+<div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
 
-  <div class="modal-content">
+  <div class="modal" role="dialog"
+       aria-modal="true" aria-labelledby="modalTitle">
 
-    <button id="closeCompetitionDetails"
+    <button class="close-modal" id="closeModal"
       type="button" aria-label="Close">×</button>
 
-    <div id="competitionDetailsContent"></div>
+    <div class="eyebrow dark">LUB ETHIOPIA</div>
+
+    <h2 id="modalTitle">Welcome Back</h2>
+
+    <p id="modalDescription">
+      Sign in to your LUB account.
+    </p>
+
+    <!-- LOGIN AND REGISTRATION FORM -->
+    <form id="authForm">
+
+      <label id="nameLabel" style="display:none">
+        Full name
+        <input id="nameInput" type="text"
+          placeholder="Enter your full name"
+          autocomplete="name">
+      </label>
+
+      <label id="phoneLabel">
+        Mobile number or email address
+        <input id="phoneInput" type="text"
+          placeholder="+251 9XX XXX XXX or email@example.com"
+          autocomplete="username" required>
+      </label>
+
+      <button type="button" id="forgotPasswordBtn"
+        style="display:block;margin:10px 0 18px auto;background:none;border:none;color:#183553;font-weight:700;cursor:pointer;">
+        Forgot Password?
+      </button>
+
+      <label id="passwordLabel">
+        Password
+        <input id="passwordInput" type="password"
+          placeholder="Enter your password"
+          minlength="6" autocomplete="current-password"
+          required>
+      </label>
+
+      <button class="gold-btn modal-submit"
+        id="modalSubmit" type="submit">
+        Login
+      </button>
+
+    </form>
+
+    <!-- PASSWORD RESET FORM -->
+    <form id="passwordResetForm" style="display:none">
+
+      <label>
+        New Password
+        <input id="newPasswordInput"
+          type="password" minlength="6"
+          autocomplete="new-password"
+          placeholder="Enter new password" required>
+      </label>
+
+      <label>
+        Confirm New Password
+        <input id="confirmPasswordInput"
+          type="password" minlength="6"
+          autocomplete="new-password"
+          placeholder="Confirm new password" required>
+      </label>
+
+      <button class="gold-btn modal-submit" type="submit">
+        Save New Password
+      </button>
+
+    </form>
+
+    <div id="passwordResetMessage" style="display:none"></div>
+
+    <small class="modal-note">
+      Secure account authentication.
+      Real-money payments are not enabled.
+    </small>
 
   </div>
 </div>
-
-<!-- FOOTER -->
-<footer class="lub-footer" id="publicFooter">
-  <div class="brand-mark" style="margin:auto">LUB</div>
-
-  <h3>LUB ETHIOPIA</h3>
-
-  <strong>Bid Smart. Win Fair.</strong>
-
-  <p>Lowest Unique Bid Platform</p>
-
-  <small>© 2026 LUB Ethiopia. All rights reserved.</small>
-</footer>
-
 <!-- MOBILE BOTTOM NAVIGATION -->
 
 <nav class="lub-bottom-nav" aria-label="Main navigation">
