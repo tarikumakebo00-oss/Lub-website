@@ -261,6 +261,59 @@ async function handleModalSubmit() {
     }
   }
 }
+// =========================================
+// LUB PASSWORD RESET
+// =========================================
+
+async function handlePasswordReset(event) {
+  event.preventDefault();
+
+  try {
+    const client = db();
+
+    if (!client) {
+      throw new Error("Supabase connection is unavailable.");
+    }
+
+    const newPassword =
+      $("#newPasswordInput")?.value || "";
+
+    const confirmPassword =
+      $("#confirmPasswordInput")?.value || "";
+
+    if (newPassword.length < 6) {
+      throw new Error(
+        "Password must contain at least 6 characters."
+      );
+    }
+
+    if (newPassword !== confirmPassword) {
+      throw new Error("Passwords do not match.");
+    }
+
+    const { error } = await client.auth.updateUser({
+      password: newPassword
+    });
+
+    if (error) throw error;
+
+    $("#passwordResetForm")?.reset();
+
+    $("#passwordResetForm").style.display = "none";
+    $("#authForm").style.display = "block";
+
+    showToast("Your password has been updated successfully.");
+
+    closeModal();
+
+  } catch (error) {
+    console.error("LUB password update error:", error);
+
+    showToast(
+      error.message || "Could not update your password."
+    );
+  }
+}
 
   // =========================================
   // MY ACCOUNT ACTIVITIES
