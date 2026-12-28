@@ -2800,6 +2800,43 @@ console.log("LUB EVENT LISTENERS INITIALIZED");
   
   await handleModalSubmit();
 });
+// FORGOT PASSWORD EVENT
+$("#forgotPasswordBtn")?.addEventListener("click", async () => {
+  try {
+    const client = db();
+
+    if (!client) {
+      throw new Error("Supabase connection is unavailable.");
+    }
+
+    const identifier =
+      $("#phoneInput")?.value.trim() || "";
+
+    const isEmail =
+      /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(identifier);
+
+    if (!isEmail) {
+      showToast("Enter your registered email address to reset your password.");
+      return;
+    }
+
+    const { error } =
+      await client.auth.resetPasswordForEmail(
+        identifier.toLowerCase(),
+        {
+          redirectTo: window.location.origin
+        }
+      );
+
+    if (error) throw error;
+
+    showToast("Password reset email sent. Check your inbox.");
+
+  } catch (error) {
+    console.error("Password reset error:", error);
+    showToast(error.message || "Could not send password reset email.");
+  }
+});
   // PRODUCT FORM EVENTS
   $("#adminProductForm")?.addEventListener("submit", async (event) => {
     event.preventDefault();
