@@ -2853,6 +2853,7 @@ console.log("LUB EVENT LISTENERS INITIALIZED");
   
   await handleModalSubmit();
 });
+$("#passwordResetForm")?.addEventListener("submit", handlePasswordReset);
 // FORGOT PASSWORD EVENT
 $("#forgotPasswordBtn")?.addEventListener("click", async () => {
   try {
