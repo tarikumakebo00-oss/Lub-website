@@ -3285,6 +3285,7 @@ $("#adminCompetitionsBtn")?.addEventListener("click", () => {
 // =========================================
 // SUPABASE AUTHENTICATION
   
+
 async function initializeAuthentication() {
   const client = db();
 
@@ -3294,17 +3295,47 @@ async function initializeAuthentication() {
     return;
   }
 
+  function showPasswordRecovery() {
+    const backdrop = $("#modalBackdrop");
+    const authForm = $("#authForm");
+    const resetForm = $("#passwordResetForm");
+    const resetMessage = $("#passwordResetMessage");
+
+    if (backdrop) {
+      backdrop.classList.add("open");
+      backdrop.setAttribute("aria-hidden", "false");
+    }
+
+    if (authForm) {
+      authForm.style.display = "none";
+    }
+
+    if (resetForm) {
+      resetForm.style.display = "block";
+    }
+
+    if (resetMessage) {
+      resetMessage.style.display = "block";
+      resetMessage.textContent =
+        "Enter and confirm your new password.";
+    }
+  }
+
   async function updateUserAccess(user) {
     const adminDashboard = $("#adminDashboard");
 
     if (!user) {
-      if (adminDashboard) adminDashboard.style.display = "none";
+      if (adminDashboard) {
+        adminDashboard.style.display = "none";
+      }
+
       await updateAccountDashboard(null);
       return;
     }
 
     try {
-      const { data: isAdmin, error } = await client.rpc("is_active_admin");
+      const { data: isAdmin, error } =
+        await client.rpc("is_active_admin");
 
       if (error) throw error;
 
@@ -3314,6 +3345,7 @@ async function initializeAuthentication() {
         }
 
         const accountDashboard = $("#myAccount");
+
         if (accountDashboard) {
           accountDashboard.style.display = "none";
         }
@@ -3327,31 +3359,50 @@ async function initializeAuthentication() {
         if (publicFooter) publicFooter.style.display = "none";
 
         const status = $("#adminAccessStatus");
-if (status) status.textContent = "Authorized administrator";
 
-console.log("LUB ADMIN: Loading bid monitoring...");
-await loadAdminBids();
+        if (status) {
+          status.textContent = "Authorized administrator";
+        }
 
-console.log("LUB ADMIN: Loading payment monitoring...");
-await loadAdminPayments();
+        console.log("LUB ADMIN: Loading bid monitoring...");
+        await loadAdminBids();
 
-return;
-return;
+        console.log("LUB ADMIN: Loading payment monitoring...");
+        await loadAdminPayments();
+
         return;
       }
 
-      if (adminDashboard) adminDashboard.style.display = "none";
+      if (adminDashboard) {
+        adminDashboard.style.display = "none";
+      }
+
       await updateAccountDashboard(user);
 
     } catch (error) {
       console.error("Admin authorization check failed:", error);
 
-      if (adminDashboard) adminDashboard.style.display = "none";
+      if (adminDashboard) {
+        adminDashboard.style.display = "none";
+      }
+
       await updateAccountDashboard(user);
     }
   }
 
   try {
+    client.auth.onAuthStateChange((event, session) => {
+      if (event === "PASSWORD_RECOVERY") {
+        showPasswordRecovery();
+        return;
+      }
+
+      // Defer database work until after the auth callback.
+      setTimeout(() => {
+        void updateUserAccess(session?.user || null);
+      }, 0);
+    });
+
     const { data, error } = await client.auth.getUser();
 
     if (error && error.name !== "AuthSessionMissingError") {
@@ -3360,70 +3411,11 @@ return;
 
     await updateUserAccess(data?.user || null);
 
-    client.auth.onAuthStateChange((_event, session) => {
-      void updateUserAccess(session?.user || null);
-    });
-
   } catch (error) {
     console.error("Authentication initialization error:", error);
     await updateUserAccess(null);
   }
 }
-
-
-async function logout() {
-  const client = db();
-
-  if (!client) {
-    console.error("Supabase client is missing.");
-    showToast("Database connection is not available.");
-    return;
-  }
-
-  try {
-    showToast("Logging out...");
-
-    const { error } = await client.auth.signOut({
-      scope: "global"
-    });
-
-    if (error) {
-      throw error;
-    }
-
-    const { data } = await client.auth.getSession();
-
-    if (data?.session) {
-      throw new Error("A login session is still active.");
-    }
-
-    const adminDashboard = $("#adminDashboard");
-    const accountDashboard = $("#myAccount");
-
-    if (adminDashboard) {
-      adminDashboard.style.display = "none";
-    }
-
-    if (accountDashboard) {
-      accountDashboard.style.display = "none";
-    }
-
-    const publicHome = $("#publicHome");
-    const publicHeader = $("#publicHeader");
-    const publicFooter = $("#publicFooter");
-
-    if (publicHome) publicHome.style.display = "";
-    if (publicHeader) publicHeader.style.display = "";
-    if (publicFooter) publicFooter.style.display = "";
-
-    showToast("Successfully logged out.");
-
-  } catch (error) {
-    console.error("Logout failed:", error);
-    showToast(error.message || "Logout failed. Please try again.");
-  }
-}
-
 
 
 
