@@ -1985,3 +1985,29 @@ body {
     font-size: 15px;
   }
 }
+
+/* LUB HERO CIRCLE — FINAL FIX */
+
+.hero-art .orbit {
+  border: 4px solid #E7C779 !important;
+  box-shadow: 0 0 18px rgba(231,199,121,.65);
+}
+
+.hero-art .orbit-two {
+  border: 3px solid #D5AC58 !important;
+  box-shadow: 0 0 25px rgba(213,172,88,.4);
+}
+
+/* LOWEST UNIQUE BID */
+
+.hero-art > p {
+  color: #E7C779 !important;
+  font-family: "Manrope", sans-serif !important;
+  font-size: 17px !important;
+  font-weight: 900 !important;
+  font-style: italic !important;
+  letter-spacing: 1px !important;
+  text-align: center !important;
+  text-shadow: 0 2px 8px #000 !important;
+}
+
