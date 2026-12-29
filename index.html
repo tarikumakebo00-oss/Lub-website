@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="styles.css?v=67">
+  <link rel="stylesheet" href="styles.css?v=68">
   <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
@@ -349,6 +349,14 @@ if ("serviceWorker" in navigator) {
             <p id="signupBidBonusStatus" aria-live="polite">Checking your free bid...</p>
           </div>
         </div>
+      </div>
+    </details>
+
+    <details class="account-folder notifications-folder" id="notificationsFolder">
+      <summary><span class="folder-icon" aria-hidden="true">🔔</span><span>Notifications / ማሳወቂያዎች</span><span class="notification-unread-count" id="notificationUnreadCount" aria-live="polite">0</span><span class="folder-toggle" aria-hidden="true">＋</span></summary>
+      <div class="folder-content">
+        <div class="notification-folder-heading"><strong>Your updates / የእርስዎ ዝማኔዎች</strong><button type="button" class="notification-refresh-btn" id="refreshNotificationsBtn">Refresh / አድስ</button></div>
+        <div id="myNotificationsList" aria-live="polite"><p>Loading notifications... / ማሳወቂያዎች በመጫን ላይ...</p></div>
       </div>
     </details>
 
@@ -798,7 +806,7 @@ window.addEventListener("error", function(event) {
 });
 </script>
 
-<script src="app.js?v=64" defer></script>
+<script src="app.js?v=65" defer></script>
 
 <script>
 document.getElementById("mobileAccountBtn")?.addEventListener("click", () => {
