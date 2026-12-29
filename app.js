@@ -1904,6 +1904,15 @@ const lubTranslations = {
     productDeleted: "Product deleted successfully.",
     deleteProductError: "Unable to delete product: ",
 
+    loadingPublishedProducts: "Loading published products...",
+    choosePublishedProduct: "Choose a published product",
+    publishedProductsLoadError: "Could not load published products.",
+    noCompetitionsFound: "No competitions found.",
+    closes: "Closes",
+    notScheduled: "Not scheduled",
+    publish: "Publish",
+    finalizeCompetition: "Finalize Competition",
+    competitionFinalized: "Competition finalized.",
     // Bid management
     loadingBids: "Loading all submitted bids...",
     noBidsFound: "No submitted bids found.",
@@ -2191,6 +2200,15 @@ const lubTranslations = {
     productDeleted: "ምርቱ በተሳካ ሁኔታ ተሰርዟል።",
     deleteProductError: "ምርቱን መሰረዝ አልተቻለም፦ ",
 
+    loadingPublishedProducts: "የታተሙ ምርቶች በመጫን ላይ...",
+    choosePublishedProduct: "የታተመ ምርት ይምረጡ",
+    publishedProductsLoadError: "የታተሙ ምርቶችን መጫን አልተቻለም።",
+    noCompetitionsFound: "ምንም ውድድር አልተገኘም።",
+    closes: "የሚዘጋበት ጊዜ",
+    notScheduled: "ገና አልተወሰነም",
+    publish: "አትም",
+    finalizeCompetition: "ውድድሩን አጠናቅቅ",
+    competitionFinalized: "ውድድሩ ተጠናቋል።",
     // Bid management
     loadingBids: "የቀረቡ ጨረታዎች በመጫን ላይ...",
     noBidsFound: "ምንም የቀረበ ጨረታ አልተገኘም።",
