@@ -156,7 +156,7 @@ if ("serviceWorker" in navigator) {
     <span class="notice-icon">i</span>
     <div>
       <b data-i18n="noticeTitle">LUB Participation Notice</b>
-      <p>
+      <p data-i18n="noticeMessage">
         Real-money participation and payment processing
         are not enabled yet. They will only be activated
         after the required approvals and secure integrations.
@@ -273,54 +273,54 @@ if ("serviceWorker" in navigator) {
 <section id="rulesPage" class="account-section" style="display:none">
 
   <div class="eyebrow dark">LUB ETHIOPIA</div>
-  <h2>Rules & Regulations</h2>
-  <p>Please read these rules before participating in any LUB competition.</p>
+  <h2 data-i18n="rulesTitle">Rules & Regulations</h2>
+  <p data-i18n="rulesIntro">Please read these rules before participating in any LUB competition.</p>
 
   <div class="account-card">
-    <h3>1. How LUB Works</h3>
-    <p>LUB means Lowest Unique Bid. The winner is the participant with the lowest valid bid amount submitted exactly once among eligible bids.</p>
+    <h3 data-i18n="rule1">1. How LUB Works</h3>
+    <p data-i18n="rule1Text">LUB means Lowest Unique Bid. The winner is the participant with the lowest valid bid amount submitted exactly once among eligible bids.</p>
   </div>
 
   <div class="account-card">
-    <h3>2. Bid Requirements</h3>
-    <p>Bid amounts must be at least 1 ETB and may include up to two decimal places.</p>
-    <p>Each submitted bid must follow the competition's stated conditions.</p>
+    <h3 data-i18n="rule2">2. Bid Requirements</h3>
+    <p data-i18n="rule2Text">Bid amounts must be at least 1 ETB and may include up to two decimal places.</p>
+    <p data-i18n="rule2Extra">Each submitted bid must follow the competition's stated conditions.</p>
   </div>
 
   <div class="account-card">
-    <h3>3. Unique and Duplicate Bids</h3>
-    <p>A unique bid is an amount submitted exactly once among eligible bids.</p>
-    <p>A duplicate bid is an amount submitted more than once. Duplicate amounts do not qualify to win.</p>
+    <h3 data-i18n="rule3">3. Unique and Duplicate Bids</h3>
+    <p data-i18n="rule3Text">A unique bid is an amount submitted exactly once among eligible bids.</p>
+    <p data-i18n="rule3Extra">A duplicate bid is an amount submitted more than once. Duplicate amounts do not qualify to win.</p>
   </div>
 
   <div class="account-card">
-    <h3>4. Participation Fees</h3>
-    <p>Any participation fee will be displayed before submission. Fees are separate from bid amounts.</p>
-    <p>Real-money participation and payment processing are not enabled until the required approvals and secure payment integrations are completed.</p>
+    <h3 data-i18n="rule4">4. Participation Fees</h3>
+    <p data-i18n="rule4Text">Any participation fee will be displayed before submission. Fees are separate from bid amounts.</p>
+    <p data-i18n="rule4Extra">Real-money participation and payment processing are not enabled until the required approvals and secure payment integrations are completed.</p>
   </div>
 
   <div class="account-card">
-    <h3>5. Payment Verification</h3>
-    <p>Only payments successfully verified through an authorized payment process can qualify a bid for acceptance.</p>
+    <h3 data-i18n="rule5">5. Payment Verification</h3>
+    <p data-i18n="rule5Text">Only payments successfully verified through an authorized payment process can qualify a bid for acceptance.</p>
   </div>
 
   <div class="account-card">
-    <h3>6. Winner Selection</h3>
-    <p>Eligible bids are evaluated after the competition closes. The lowest amount submitted exactly once wins, subject to the competition rules and verification.</p>
+    <h3 data-i18n="rule6">6. Winner Selection</h3>
+    <p data-i18n="rule6Text">Eligible bids are evaluated after the competition closes. The lowest amount submitted exactly once wins, subject to the competition rules and verification.</p>
   </div>
 
   <div class="account-card">
-    <h3>7. Fair Participation</h3>
-    <p>Participants must provide accurate account information and must not manipulate, interfere with, or abuse the competition system.</p>
+    <h3 data-i18n="rule7">7. Fair Participation</h3>
+    <p data-i18n="rule7Text">Participants must provide accurate account information and must not manipulate, interfere with, or abuse the competition system.</p>
   </div>
 
   <div class="account-card">
-    <h3>8. Competition Updates</h3>
-    <p>Competition-specific conditions, dates, participation fees, and updates will be displayed on the relevant competition page.</p>
+    <h3 data-i18n="rule8">8. Competition Updates</h3>
+    <p data-i18n="rule8Text">Competition-specific conditions, dates, participation fees, and updates will be displayed on the relevant competition page.</p>
   </div>
 
   <p style="font-size:12px;color:#64748B">
-    LUB Ethiopia reserves the right to publish additional approved competition conditions before participation is enabled.
+    <span data-i18n="rulesFooter">LUB Ethiopia reserves the right to publish additional approved competition conditions before participation is enabled.</span>
   </p>
 
 </section>
@@ -329,52 +329,52 @@ if ("serviceWorker" in navigator) {
 <!-- ACCOUNT DASHBOARD -->
 <section class="account-section" id="myAccount" style="display:none">
 
-  <div class="eyebrow dark">MY LUB DASHBOARD</div>
+  <div class="eyebrow dark" data-i18n="dashboard">MY LUB DASHBOARD</div>
 
-  <h2>Welcome to LUB</h2>
-  <p>Manage your personal account and activities.</p>
+  <h2 data-i18n="welcomeLUB">Welcome to LUB</h2>
+  <p data-i18n="manageAccount">Manage your personal account and activities.</p>
 
   <div class="account-card">
-    <h3>Personal Profile</h3>
+    <h3 data-i18n="profile">Personal Profile</h3>
 
-    <p><strong>Full name:</strong>
+    <p><strong data-i18n="fullName">Full name:</strong>
       <span id="accountName">—</span>
     </p>
 
-    <p><strong>Phone number:</strong>
+    <p><strong data-i18n="phoneNumber">Phone number:</strong>
       <span id="accountPhone">—</span>
     </p>
 
-    <p><strong>Account status:</strong>
-      <span id="accountStatus">Registered</span>
+    <p><strong data-i18n="accountStatus">Account status:</strong>
+      <span id="accountStatus" data-i18n="registered">Registered</span>
     </p>
 
-    <p><strong>My wins:</strong>
+    <p><strong data-i18n="myWins">My wins:</strong>
       <span id="myWins">0</span>
     </p>
   </div>
 
   <div class="account-card">
-    <h3>My Activities</h3>
+    <h3 data-i18n="activities">My Activities</h3>
 
     <div class="my-activities-dashboard">
 
       <div class="activity-item">
-        <h4>My Bids</h4>
+        <h4 data-i18n="myBids">My Bids</h4>
         <div id="myBidsList">
           <p>Loading your bids...</p>
         </div>
       </div>
 
       <div class="activity-item">
-        <h4>Payment History</h4>
+        <h4 data-i18n="paymentHistory">Payment History</h4>
         <div id="myPaymentHistory">
           <p>Loading payment history...</p>
         </div>
       </div>
 
       <div class="activity-item">
-        <h4>Competition Results</h4>
+        <h4 data-i18n="competitionResults">Competition Results</h4>
         <div id="myCompetitionResults">
           <p>Loading competition results...</p>
         </div>
@@ -384,15 +384,15 @@ if ("serviceWorker" in navigator) {
   </div>
 
   <div class="account-card" id="activeCompetitions">
-    <h3>Active Competitions</h3>
-    <p>Explore available competitions.</p>
+    <h3 data-i18n="activeCompetitions">Active Competitions</h3>
+    <p data-i18n="exploreAvailable">Explore available competitions.</p>
 
     <div id="activeCompetitionList">
       <p>Loading competitions...</p>
     </div>
   </div>
 
-  <button class="outline-btn" id="logoutBtn" type="button">
+  <button class="outline-btn" id="logoutBtn" type="button" data-i18n="logout">
     Log Out
   </button>
 
@@ -403,21 +403,21 @@ if ("serviceWorker" in navigator) {
 ========================================= -->
 <section class="account-section" id="adminDashboard" style="display:none">
 
-  <div class="eyebrow dark">LUB MANAGEMENT</div>
-  <h2>Admin Dashboard</h2>
-  <p>Manage LUB products, competitions and operations.</p>
+  <div class="eyebrow dark" data-i18n="management">LUB MANAGEMENT</div>
+  <h2 data-i18n="adminDashboard">Admin Dashboard</h2>
+  <p data-i18n="manageOperations">Manage LUB products, competitions and operations.</p>
 
   <div class="account-card">
-    <h3>Administration Overview</h3>
-    <p>Welcome to the LUB management area.</p>
-    <p><strong>Access:</strong> <span id="adminAccessStatus">Verifying...</span></p>
+    <h3 data-i18n="overview">Administration Overview</h3>
+    <p data-i18n="welcomeManagement">Welcome to the LUB management area.</p>
+    <p><strong data-i18n="access">Access:</strong> <span id="adminAccessStatus" data-i18n="verifying">Verifying...</span></p>
   </div>
 
   <div class="account-card">
-    <h3>Product Management</h3>
-    <p>Create and manage products for future competitions.</p>
+    <h3 data-i18n="productManagement">Product Management</h3>
+    <p data-i18n="createProducts">Create and manage products for future competitions.</p>
     <button class="gold-btn" id="adminProductsBtn" type="button">
-      Manage Products
+      <span data-i18n="manageProducts">Manage Products</span>
     </button>
   </div>
 
@@ -426,52 +426,52 @@ if ("serviceWorker" in navigator) {
 <div class="account-card" id="adminProductManager"
      style="display:none">
 
-  <h3>Manage LUB Products</h3>
-  <p>Create and update products for competitions.</p>
+  <h3 data-i18n="manageLUBProducts">Manage LUB Products</h3>
+  <p data-i18n="updateProducts">Create and update products for competitions.</p>
 
   <form id="adminProductForm">
 
     <input type="hidden" id="adminProductId">
 
     <label>
-      Product Name
+      <span data-i18n="productName">Product Name</span>
       <input id="adminProductName" type="text"
-        placeholder="Enter product name" required>
+        placeholder="Enter product name" data-i18n-placeholder="enterProductName" required>
     </label>
 
     <label>
-      Description
+      <span data-i18n="description">Description</span>
       <textarea id="adminProductDescription"
-        placeholder="Describe the product" required></textarea>
+        placeholder="Describe the product" data-i18n-placeholder="describeProduct" required></textarea>
     </label>
 
     <label>
-      Product Image URL
+      <span data-i18n="productImage">Product Image URL</span>
       <input id="adminProductImage" type="url"
         placeholder="https://example.com/image.jpg">
     </label>
 
     <label>
-      Estimated Value (ETB)
+      <span data-i18n="estimatedValue">Estimated Value (ETB)</span>
       <input id="adminProductValue" type="number"
         min="1" step="0.01" required>
     </label>
 
     <label>
-      Product Status
+      <span data-i18n="productStatus">Product Status</span>
       <select id="adminProductStatus">
-        <option value="draft">Draft</option>
-        <option value="published">Published</option>
+        <option value="draft" data-i18n="draft">Draft</option>
+        <option value="published" data-i18n="published">Published</option>
       </select>
     </label>
 
     <button class="gold-btn" type="submit">
-      Save Product
+      <span data-i18n="saveProduct">Save Product</span>
     </button>
 
     <button class="outline-btn" id="cancelProductEdit"
       type="button">
-      Cancel
+      <span data-i18n="cancel">Cancel</span>
     </button>
 
   </form>
@@ -484,70 +484,70 @@ if ("serviceWorker" in navigator) {
 <!-- END PRODUCT MANAGEMENT WORKSPACE -->
 
 <div class="account-card">
-  <h3>Competition Management</h3>
-    <p>Create, review and manage competitions.</p>
+  <h3 data-i18n="competitionManagement">Competition Management</h3>
+    <p data-i18n="createManageCompetitions">Create, review and manage competitions.</p>
     <button class="gold-btn" id="adminCompetitionsBtn" type="button">
-      Manage Competitions
+      <span data-i18n="manageCompetitions">Manage Competitions</span>
     </button>
   </div>
 <!-- COMPETITION MANAGEMENT WORKSPACE -->
 <div class="account-card" id="adminCompetitionManager"
      style="display:none">
 
-  <h3>Manage LUB Competitions</h3>
+  <h3 data-i18n="manageLUBCompetitions">Manage LUB Competitions</h3>
 <form id="adminCompetitionForm">
 
   <input type="hidden" id="adminCompetitionId">
 
   <label>
-    Select Product
+    <span data-i18n="selectProduct">Select Product</span>
     <select id="adminCompetitionProduct" required>
-      <option value="">Choose a published product</option>
+      <option value="" data-i18n="chooseProduct">Choose a published product</option>
     </select>
   </label>
 
   <label>
-    Competition Title
+    <span data-i18n="competitionTitle">Competition Title</span>
     <input id="adminCompetitionTitle"
       type="text"
-      placeholder="Enter competition title"
+      placeholder="Enter competition title" data-i18n-placeholder="enterCompetitionTitle"
       required>
   </label>
 
   <label>
-    Description
+    <span data-i18n="description">Description</span>
     <textarea id="adminCompetitionDescription"
-      placeholder="Competition description"
+      placeholder="Competition description" data-i18n-placeholder="competitionDescription"
       required></textarea>
   </label>
 
   <label>
-    Start Date and Time
+    <span data-i18n="startDate">Start Date and Time</span>
     <input id="adminCompetitionStart"
       type="datetime-local" required>
   </label>
 
   <label>
-    End Date and Time
+    <span data-i18n="endDate">End Date and Time</span>
     <input id="adminCompetitionEnd"
       type="datetime-local" required>
   </label>
 
   <label>
-    Entry Fee (ETB)
+    <span data-i18n="entryFee">Entry Fee (ETB)</span>
     <input id="adminCompetitionBidPrice"
       type="number" min="1" step="1" required>
   </label>
 
   <label>
-    Competition Status
+    <span data-i18n="competitionStatus">Competition Status</span>
     <select id="adminCompetitionStatus">
       <option value="draft">Draft</option>
     </select>
   </label>
 
   <button class="gold-btn" type="submit">
-    Save Competition Draft
+    <span data-i18n="saveDraft">Save Competition Draft</span>
   </button>
 
   <button class="outline-btn" id="cancelCompetitionEdit"
@@ -558,26 +558,26 @@ if ("serviceWorker" in navigator) {
 </form>
 
 <div id="adminCompetitionsList">
-  <p>Competition records will appear here.</p>
+  <p data-i18n="competitionRecords">Competition records will appear here.</p>
 </div>
-  <p>Competition creation and management workspace.</p>
+  <p data-i18n="competitionWorkspace">Competition creation and management workspace.</p>
 
 </div>
 <!-- END COMPETITION MANAGEMENT WORKSPACE -->
 
   <div class="account-card">
-  <h3>Bid Management</h3>
-  <p>Review submitted bids and their statuses.</p>
+  <h3 data-i18n="bidManagement">Bid Management</h3>
+  <p data-i18n="reviewBids">Review submitted bids and their statuses.</p>
 
   <button class="gold-btn" id="adminBidsBtn" type="button">
-    Manage Bids
+    <span data-i18n="manageBids">Manage Bids</span>
   </button>
 </div>
 
 <div class="account-card" id="adminBidsManager"
      style="display:none">
 
-  <h3>Manage Submitted Bids</h3>
+  <h3 data-i18n="manageSubmittedBids">Manage Submitted Bids</h3>
 
   <div id="adminBidsList">
     <p>Loading bids...</p>
@@ -587,48 +587,48 @@ if ("serviceWorker" in navigator) {
  
 
 <div class="account-card">
-  <h3>Payment Management</h3>
-  <p>Review payment records and verification status.</p>
+  <h3 data-i18n="paymentManagement">Payment Management</h3>
+  <p data-i18n="reviewPayments">Review payment records and verification status.</p>
 
   <button class="gold-btn" id="adminPaymentsBtn" type="button">
-    Manage Payments
+    <span data-i18n="managePayments">Manage Payments</span>
   </button>
 </div>
 
 <div class="account-card" id="adminPaymentsManager"
      style="display:none">
 
-  <h3>Payment Monitoring</h3>
+  <h3 data-i18n="paymentMonitoring">Payment Monitoring</h3>
   <p>Review payment records and verification status.</p>
 
   <div class="admin-payment-summary">
     <div class="activity-record">
-      <p>Total Payments</p>
+      <p data-i18n="totalPayments">Total Payments</p>
       <h3 id="paymentTotalCount">0</h3>
     </div>
 
     <div class="activity-record">
-      <p>Pending</p>
+      <p data-i18n="pending">Pending</p>
       <h3 id="paymentPendingCount">0</h3>
     </div>
 
     <div class="activity-record">
-      <p>Paid</p>
+      <p data-i18n="paid">Paid</p>
       <h3 id="paymentPaidCount">0</h3>
     </div>
 
     <div class="activity-record">
-      <p>Failed</p>
+      <p data-i18n="failed">Failed</p>
       <h3 id="paymentFailedCount">0</h3>
     </div>
 <div class="activity-record">
-  <p>Simulated (Test)</p>
+  <p data-i18n="simulated">Simulated (Test)</p>
   <h3 id="paymentSimulatedCount">0</h3>
 </div>
   </div>
 
   <div id="adminPaymentsList">
-    <p>Payment records will appear here.</p>
+    <p data-i18n="paymentRecords">Payment records will appear here.</p>
   </div>
 
 </div>
@@ -654,12 +654,12 @@ if ("serviceWorker" in navigator) {
 
     <div class="eyebrow dark">LUB ETHIOPIA</div>
 
-    <h2 id="competitionDetailsTitle">
+    <h2 id="competitionDetailsTitle" data-i18n="competitionDetails">
       Competition Details
     </h2>
 
     <div id="competitionDetailsContent">
-      <p>Loading competition details...</p>
+      <p data-i18n="loadingDetails">Loading competition details...</p>
     </div>
 
   </div>
@@ -676,10 +676,10 @@ if ("serviceWorker" in navigator) {
 
     <div class="eyebrow dark">LUB ETHIOPIA</div>
 
-    <h2 id="modalTitle">Welcome Back</h2>
+    <h2 id="modalTitle" data-i18n="welcomeBack">Welcome Back</h2>
 
     <p id="modalDescription">
-      Sign in to your LUB account.
+      <span data-i18n="signIn">Sign in to your LUB account.</span>
     </p>
 
     <!-- LOGIN AND REGISTRATION FORM -->
@@ -688,26 +688,26 @@ if ("serviceWorker" in navigator) {
       <label id="nameLabel" style="display:none">
         Full name
         <input id="nameInput" type="text"
-          placeholder="Enter your full name"
+          placeholder="Enter your full name" data-i18n-placeholder="enterFullName"
           autocomplete="name">
       </label>
 
       <label id="phoneLabel">
-        Mobile number or email address
+        <span data-i18n="mobileEmail">Mobile number or email address</span>
         <input id="phoneInput" type="text"
-          placeholder="+251 9XX XXX XXX or email@example.com"
+          placeholder="+251 9XX XXX XXX or email@example.com" data-i18n-placeholder="enterMobileEmail"
           autocomplete="username" required>
       </label>
 
       <button type="button" id="forgotPasswordBtn"
         style="display:block;margin:10px 0 18px auto;background:none;border:none;color:#183553;font-weight:700;cursor:pointer;">
-        Forgot Password?
+        <span data-i18n="forgotPassword">Forgot Password?</span>
       </button>
 
       <label id="passwordLabel">
-        Password
+        <span data-i18n="password">Password</span>
         <input id="passwordInput" type="password"
-          placeholder="Enter your password"
+          placeholder="Enter your password" data-i18n-placeholder="enterPassword"
           minlength="6" autocomplete="current-password"
           required>
       </label>
@@ -723,23 +723,23 @@ if ("serviceWorker" in navigator) {
     <form id="passwordResetForm" style="display:none">
 
       <label>
-        New Password
+        <span data-i18n="newPassword">New Password</span>
         <input id="newPasswordInput"
           type="password" minlength="6"
           autocomplete="new-password"
-          placeholder="Enter new password" required>
+          placeholder="Enter new password" data-i18n-placeholder="enterNewPassword" required>
       </label>
 
       <label>
-        Confirm New Password
+        <span data-i18n="confirmPassword">Confirm New Password</span>
         <input id="confirmPasswordInput"
           type="password" minlength="6"
           autocomplete="new-password"
-          placeholder="Confirm new password" required>
+          placeholder="Confirm new password" data-i18n-placeholder="confirmNewPassword" required>
       </label>
 
       <button class="gold-btn modal-submit" type="submit">
-        Save New Password
+        <span data-i18n="savePassword">Save New Password</span>
       </button>
 
     </form>
@@ -747,8 +747,8 @@ if ("serviceWorker" in navigator) {
     <div id="passwordResetMessage" style="display:none"></div>
 
     <small class="modal-note">
-      Secure account authentication.
-      Real-money payments are not enabled.
+      <span data-i18n="secureAuth">Secure account authentication.</span>
+      <span data-i18n="noRealMoney">Real-money payments are not enabled.</span>
     </small>
 
   </div>
