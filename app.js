@@ -3409,592 +3409,684 @@ async function loadAdminPayments() {
   }
 }
 
-  // =========================================
+    // =========================================
   // EVENT LISTENERS
   // =========================================
 
   function initializeEventListeners() {
-console.log("LUB EVENT LISTENERS INITIALIZED");
-  
-  // =========================================
-  // AUTHENTICATION FORM
-  // =========================================
+    console.log("LUB EVENT LISTENERS INITIALIZED");
 
-  $("#authForm")?.addEventListener("submit", async event => {
-  event.preventDefault();
-  
-  await handleModalSubmit();
-});
-$("#passwordResetForm")?.addEventListener("submit", handlePasswordReset);
-// FORGOT PASSWORD EVENT
-$("#forgotPasswordBtn")?.addEventListener("click", async () => {
-  try {
-    const client = db();
+    // =========================================
+    // AUTHENTICATION FORM
+    // =========================================
 
-    if (!client) {
-      throw new Error("Supabase connection is unavailable.");
-    }
+    $("#authForm")?.addEventListener("submit", async event => {
+      event.preventDefault();
+      await handleModalSubmit();
+    });
 
-    const identifier =
-      $("#phoneInput")?.value.trim() || "";
+    $("#passwordResetForm")?.addEventListener(
+      "submit",
+      handlePasswordReset
+    );
 
-    const isEmail =
-      /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(identifier);
-
-    if (!isEmail) {
-      showToast("Enter your registered email address to reset your password.");
-      return;
-    }
-
-    const { error } =
-      await client.auth.resetPasswordForEmail(
-        identifier.toLowerCase(),
-        {
-          redirectTo: "https://tarikumakebo00-oss.github.io/Lub-website/"
-        }
-      );
-
-    if (error) throw error;
-
-    showToast("Password reset email sent. Check your inbox.");
-
-  } catch (error) {
-    console.error("Password reset error:", error);
-    showToast(error.message || "Could not send password reset email.");
-  }
-});
-  // PRODUCT FORM EVENTS
-  $("#adminProductForm")?.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    await saveAdminProduct();
-  });
-  // COMPETITION FORM EVENTS
-  $("#adminCompetitionForm")?.addEventListener("submit", async (event) => {
-  event.preventDefault();
-
-  console.log("COMPETITION FORM SUBMITTED");
-  showToast("Competition form submitted.");
-
-  await saveAdminCompetition();
-});
-  $("#cancelProductEdit")?.addEventListener("click", () => {
-    $("#adminProductForm")?.reset();
-
-    if ($("#adminProductId")) {
-      $("#adminProductId").value = "";
-    }
-  });
-  // =========================================
-  // MAIN CLICK EVENTS
-  // =========================================
-
-  document.addEventListener("click", async event => {
-    if (!(event.target instanceof Element)) return;
-
-    const target = event.target;
-    // REGISTER
-    if (target.closest("#registerBtn")) {
-      openModal("register");
-      return;
-    }
-
-    // LOGIN
-if (target.closest("#loginBtn")) {
-  openModal("login");
-  return;
-}
-
-    // ACCOUNT
-    if (target.closest("#accountBtn")) {
+    // FORGOT PASSWORD EVENT
+    $("#forgotPasswordBtn")?.addEventListener("click", async () => {
       try {
-        const { data, error } = await db().auth.getUser();
+        const client = db();
+
+        if (!client) {
+          throw new Error(lubT("databaseUnavailable"));
+        }
+
+        const identifier =
+          $("#phoneInput")?.value.trim() || "";
+
+        const isEmail =
+          /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(identifier);
+
+        if (!isEmail) {
+          showToast(lubT("enterRegisteredEmail"));
+          return;
+        }
+
+        const { error } =
+          await client.auth.resetPasswordForEmail(
+            identifier.toLowerCase(),
+            {
+              redirectTo:
+                "https://tarikumakebo00-oss.github.io/Lub-website/"
+            }
+          );
 
         if (error) throw error;
 
-        if (data?.user) {
-          updateAccountDashboard(data.user);
-        } else {
-          openModal("login");
-        }
+        showToast(lubT("passwordResetSent"));
+
       } catch (error) {
-        console.error("Account error:", error);
-        openModal("login");
+        console.error("Password reset error:", error);
+        showToast(
+          error.message || lubT("passwordResetFailed")
+        );
       }
-      return;
-    }
+    });
 
-    // CLOSE LOGIN / REGISTER MODAL
-    if (target.closest("#closeModal")) {
-      closeModal();
-      return;
-    }
+    // =========================================
+    // PRODUCT FORM EVENTS
+    // =========================================
 
-    if (target.id === "modalBackdrop") {
-      closeModal();
-      return;
-    }
-
-    // LOGOUT — MEMBER AND ADMIN
-if (
-  target.closest("#logoutBtn") ||
-  target.closest("#adminLogoutBtn")
-) {
-  event.preventDefault();
-  await logout();
-  return;
-}
-
-    // VIEW COMPETITION DETAILS
-    const viewButton = target.closest(".view-competition-btn");
-
-    if (viewButton) {
-      showCompetitionDetails(viewButton.dataset.id);
-      return;
-    }
-
-    // CLOSE COMPETITION DETAILS
-    if (target.closest("#closeCompetitionDetails")) {
-      closeCompetitionDetails();
-      return;
-    }
-
-    if (target.id === "competitionDetailsModal") {
-      closeCompetitionDetails();
-      return;
-    }
-
-    // ENTER COMPETITION
-    const enterButton = target.closest(".enter-competition-btn");
-
-    if (enterButton) {
-      closeCompetitionDetails();
-
-      try {
-        const { data, error } = await db().auth.getUser();
-
-        if (error) throw error;
-
-        if (data?.user) {
-          updateAccountDashboard(data.user);
-        } else {
-          openModal("login");
-        }
-      } catch (error) {
-        console.error("Competition entry error:", error);
-        openModal("login");
+    $("#adminProductForm")?.addEventListener(
+      "submit",
+      async event => {
+        event.preventDefault();
+        await saveAdminProduct();
       }
-      return;
-    }
+    );
 
-    // PRODUCT BUTTON
-    const productButton = target.closest(".view-btn");
+    // =========================================
+    // COMPETITION FORM EVENTS
+    // =========================================
 
-    if (productButton) {
-      handleProductButton(productButton);
-      return;
-    }
+    $("#adminCompetitionForm")?.addEventListener(
+      "submit",
+      async event => {
+        event.preventDefault();
 
-    // PAYMENT PROVIDER
-    const providerButton = target.closest("[data-provider]");
+        console.log("COMPETITION FORM SUBMITTED");
+        showToast(lubT("competitionFormSubmitted"));
 
-    if (providerButton) {
-      handlePaymentProvider(providerButton);
-      return;
-    }
-// EDIT ADMIN PRODUCT
-const editButton = target.closest(".edit-admin-product");
-const deleteButton = target.closest(".delete-admin-product");
+        await saveAdminCompetition();
+      }
+    );
 
-if (editButton) {
-  await editAdminProduct(editButton.dataset.id);
-  return;
-}
+    $("#cancelProductEdit")?.addEventListener("click", () => {
+      $("#adminProductForm")?.reset();
 
-if (deleteButton) {
-  await deleteAdminProduct(deleteButton.dataset.id);
-  return;
-}
-// FINALIZE ADMIN COMPETITION
+      if ($("#adminProductId")) {
+        $("#adminProductId").value = "";
+      }
+    });
 
-    // PRODUCT FILTER
-    const filterButton = target.closest(".filter");
+    // =========================================
+    // MAIN CLICK EVENTS
+    // =========================================
 
-    if (filterButton) {
-      filterProducts(filterButton);
-      return;
-    }
-    // ADMIN BID MANAGEMENT
-    
-    if (target.closest("#adminPaymentsBtn")) {
-      const manager = $("#adminPaymentsManager");
+    document.addEventListener("click", async event => {
+      if (!(event.target instanceof Element)) return;
 
-      if (!manager) {
-        showToast("Payment management workspace is not available.");
+      const target = event.target;
+
+      // REGISTER
+      if (target.closest("#registerBtn")) {
+        openModal("register");
         return;
       }
 
+      // LOGIN
+      if (target.closest("#loginBtn")) {
+        openModal("login");
+        return;
+      }
+
+      // ACCOUNT
+      if (target.closest("#accountBtn")) {
+        try {
+          const { data, error } = await db().auth.getUser();
+
+          if (error) throw error;
+
+          if (data?.user) {
+            updateAccountDashboard(data.user);
+          } else {
+            openModal("login");
+          }
+
+        } catch (error) {
+          console.error("Account error:", error);
+          openModal("login");
+        }
+
+        return;
+      }
+
+      // CLOSE LOGIN / REGISTER MODAL
+      if (target.closest("#closeModal")) {
+        closeModal();
+        return;
+      }
+
+      if (target.id === "modalBackdrop") {
+        closeModal();
+        return;
+      }
+
+      // LOGOUT — MEMBER AND ADMIN
+      if (
+        target.closest("#logoutBtn") ||
+        target.closest("#adminLogoutBtn")
+      ) {
+        event.preventDefault();
+        await logout();
+        return;
+      }
+
+      // VIEW COMPETITION DETAILS
+      const viewButton =
+        target.closest(".view-competition-btn");
+
+      if (viewButton) {
+        showCompetitionDetails(viewButton.dataset.id);
+        return;
+      }
+
+      // CLOSE COMPETITION DETAILS
+      if (target.closest("#closeCompetitionDetails")) {
+        closeCompetitionDetails();
+        return;
+      }
+
+      if (target.id === "competitionDetailsModal") {
+        closeCompetitionDetails();
+        return;
+      }
+
+      // ENTER COMPETITION
+      const enterButton =
+        target.closest(".enter-competition-btn");
+
+      if (enterButton) {
+        closeCompetitionDetails();
+
+        try {
+          const { data, error } = await db().auth.getUser();
+
+          if (error) throw error;
+
+          if (data?.user) {
+            updateAccountDashboard(data.user);
+          } else {
+            openModal("login");
+          }
+
+        } catch (error) {
+          console.error("Competition entry error:", error);
+          openModal("login");
+        }
+
+        return;
+      }
+
+      // PRODUCT BUTTON
+      const productButton = target.closest(".view-btn");
+
+      if (productButton) {
+        handleProductButton(productButton);
+        return;
+      }
+
+      // PAYMENT PROVIDER
+      const providerButton =
+        target.closest("[data-provider]");
+
+      if (providerButton) {
+        handlePaymentProvider(providerButton);
+        return;
+      }
+
+      // EDIT AND DELETE ADMIN PRODUCT
+      const editButton =
+        target.closest(".edit-admin-product");
+
+      const deleteButton =
+        target.closest(".delete-admin-product");
+
+      if (editButton) {
+        await editAdminProduct(editButton.dataset.id);
+        return;
+      }
+
+      if (deleteButton) {
+        await deleteAdminProduct(deleteButton.dataset.id);
+        return;
+      }
+
+      // PRODUCT FILTER
+      const filterButton = target.closest(".filter");
+
+      if (filterButton) {
+        filterProducts(filterButton);
+        return;
+      }
+
+      // ADMIN PAYMENT MANAGEMENT
+      if (target.closest("#adminPaymentsBtn")) {
+        const manager = $("#adminPaymentsManager");
+
+        if (!manager) {
+          showToast(lubT("paymentWorkspaceUnavailable"));
+          return;
+        }
+
+        manager.style.display =
+          getComputedStyle(manager).display === "none"
+            ? "block"
+            : "none";
+
+        if (manager.style.display === "block") {
+          await loadAdminPayments();
+        }
+
+        return;
+      }
+
+      // ADMIN BID MANAGEMENT
+      if (target.closest("#adminBidsBtn")) {
+        const manager = $("#adminBidsManager");
+
+        if (!manager) {
+          showToast(lubT("bidWorkspaceUnavailable"));
+          return;
+        }
+
+        manager.style.display =
+          getComputedStyle(manager).display === "none"
+            ? "block"
+            : "none";
+
+        if (manager.style.display === "block") {
+          await loadAdminBids();
+        }
+
+        return;
+      }
+
+      // OPEN RULES & REGULATIONS PAGE
+      if (
+        target.closest("#rulesNavLink") ||
+        target.closest("#mobileRulesBtn")
+      ) {
+        event.preventDefault();
+
+        $("#publicHome")?.style.setProperty("display", "none");
+        $("#myAccount")?.style.setProperty("display", "none");
+        $("#adminDashboard")?.style.setProperty("display", "none");
+
+        const rulesPage = $("#rulesPage");
+
+        if (rulesPage) {
+          rulesPage.style.display = "block";
+          rulesPage.scrollIntoView({ behavior: "smooth" });
+        }
+
+        $("#mainNavigation")?.classList.remove("open");
+        $("#menuBtn")?.setAttribute("aria-expanded", "false");
+
+        return;
+      }
+
+      // MOBILE BOTTOM NAVIGATION
+      const bottomNavLink = target.closest(
+        ".lub-bottom-nav a:not(#mobileRulesBtn)"
+      );
+
+      if (bottomNavLink) {
+        event.preventDefault();
+
+        const destinationId =
+          bottomNavLink.getAttribute("href");
+
+        const destination =
+          document.querySelector(destinationId);
+
+        if (!destination) return;
+
+        $("#myAccount")?.style.setProperty("display", "none");
+        $("#adminDashboard")?.style.setProperty("display", "none");
+        $("#rulesPage")?.style.setProperty("display", "none");
+
+        $("#publicHome")?.style.setProperty("display", "");
+        $("#publicHeader")?.style.setProperty("display", "");
+        $("#publicFooter")?.style.setProperty("display", "");
+
+        bottomNavLink.parentElement
+          .querySelectorAll("a")
+          .forEach(link => link.classList.remove("active"));
+
+        bottomNavLink.classList.add("active");
+
+        destination.scrollIntoView({
+          behavior: "smooth",
+          block: "start"
+        });
+
+        return;
+      }
+
+      // MOBILE MENU
+      if (target.closest("#menuBtn")) {
+        toggleMobileMenu();
+        return;
+      }
+
+      // CLOSE MOBILE MENU AND RETURN FROM RULES PAGE
+      if (target.closest("#mainNavigation a")) {
+        const rulesPage = $("#rulesPage");
+
+        if (rulesPage) {
+          rulesPage.style.display = "none";
+        }
+
+        const publicHome = $("#publicHome");
+
+        if (publicHome) {
+          publicHome.style.display = "";
+        }
+
+        $("#mainNavigation")?.classList.remove("open");
+        $("#menuBtn")?.setAttribute("aria-expanded", "false");
+
+        if ($("#menuBtn")) {
+          $("#menuBtn").textContent = "☰";
+        }
+
+        return;
+      }
+    });
+
+    // =========================================
+    // LANGUAGE SELECTION
+    // =========================================
+
+    const languageSelector = $("#language");
+
+    if (languageSelector) {
+      let savedLanguage = "en";
+
+      try {
+        savedLanguage =
+          localStorage.getItem("lubLanguage") || "en";
+
+      } catch (error) {
+        console.warn("Could not load saved language.");
+      }
+
+      if (!["en", "am"].includes(savedLanguage)) {
+        savedLanguage = "en";
+      }
+
+      languageSelector.value = savedLanguage;
+
+      languageSelector.addEventListener(
+        "change",
+        handleLanguageChange
+      );
+
+      applyTranslations(savedLanguage);
+    }
+
+    // =========================================
+    // ADMIN COMPETITION LIST EVENTS
+    // =========================================
+
+    $("#adminCompetitionsList")?.addEventListener(
+      "click",
+      async event => {
+        if (!(event.target instanceof Element)) return;
+
+        const editButton =
+          event.target.closest(".edit-admin-competition");
+
+        const publishButton =
+          event.target.closest(".publish-admin-competition");
+
+        const finalizeButton =
+          event.target.closest(".finalize-admin-competition");
+
+        if (editButton) {
+          await editAdminCompetition(editButton.dataset.id);
+          return;
+        }
+
+        if (publishButton) {
+          await publishAdminCompetition(publishButton.dataset.id);
+          return;
+        }
+
+        if (finalizeButton) {
+          await finalizeAdminCompetition(finalizeButton.dataset.id);
+        }
+      }
+    );
+
+    // CANCEL COMPETITION EDIT
+    $("#cancelCompetitionEdit")?.addEventListener(
+      "click",
+      () => {
+        $("#adminCompetitionForm")?.reset();
+
+        const competitionId = $("#adminCompetitionId");
+
+        if (competitionId) {
+          competitionId.value = "";
+        }
+      }
+    );
+
+    // =========================================
+    // ADMIN PRODUCT MANAGEMENT
+    // =========================================
+
+    $("#adminProductsBtn")?.addEventListener("click", () => {
+      const manager = $("#adminProductManager");
+
+      if (!manager) return;
+
       manager.style.display =
+        manager.style.display === "none" ||
         getComputedStyle(manager).display === "none"
           ? "block"
           : "none";
 
       if (manager.style.display === "block") {
-        await loadAdminPayments();
+        loadAdminProducts();
       }
+    });
 
-      return;
-    }
-// ADMIN BID MANAGEMENT
-if (target.closest("#adminBidsBtn")) {
-  const manager = $("#adminBidsManager");
+    // =========================================
+    // ADMIN COMPETITION MANAGEMENT
+    // =========================================
 
-  if (!manager) {
-    showToast("Bid management workspace is not available.");
-    return;
+    $("#adminCompetitionsBtn")?.addEventListener(
+      "click",
+      () => {
+        const manager = $("#adminCompetitionManager");
+
+        if (!manager) {
+          showToast(lubT("loadCompetitionError"));
+          return;
+        }
+
+        manager.style.display =
+          getComputedStyle(manager).display === "none"
+            ? "block"
+            : "none";
+
+        if (manager.style.display === "block") {
+          loadCompetitionProducts();
+          loadAdminCompetitions();
+        }
+      }
+    );
   }
-
-  manager.style.display =
-    getComputedStyle(manager).display === "none"
-      ? "block"
-      : "none";
-
-  if (manager.style.display === "block") {
-    await loadAdminBids();
-  }
-
-  return;
-}
-
-    // OPEN RULES & REGULATIONS PAGE
-    if (
-  target.closest("#rulesNavLink") ||
-  target.closest("#mobileRulesBtn")
-) {
-      event.preventDefault();
-
-      $("#publicHome")?.style.setProperty("display", "none");
-      $("#myAccount")?.style.setProperty("display", "none");
-      $("#adminDashboard")?.style.setProperty("display", "none");
-
-      const rulesPage = $("#rulesPage");
-
-      if (rulesPage) {
-        rulesPage.style.display = "block";
-        rulesPage.scrollIntoView({ behavior: "smooth" });
-      }
-
-      $("#mainNavigation")?.classList.remove("open");
-      $("#menuBtn")?.setAttribute("aria-expanded", "false");
-
-      return;
-    }
-// MOBILE BOTTOM NAVIGATION
-const bottomNavLink = target.closest(
-  ".lub-bottom-nav a:not(#mobileRulesBtn)"
-);
-
-if (bottomNavLink) {
-  event.preventDefault();
-
-  const destinationId = bottomNavLink.getAttribute("href");
-  const destination = document.querySelector(destinationId);
-
-  if (!destination) return;
-
-  $("#myAccount")?.style.setProperty("display", "none");
-  $("#adminDashboard")?.style.setProperty("display", "none");
-  $("#rulesPage")?.style.setProperty("display", "none");
-
-  $("#publicHome")?.style.setProperty("display", "");
-  $("#publicHeader")?.style.setProperty("display", "");
-  $("#publicFooter")?.style.setProperty("display", "");
-
-  bottomNavLink.parentElement
-    .querySelectorAll("a")
-    .forEach(link => link.classList.remove("active"));
-
-  bottomNavLink.classList.add("active");
-
-  destination.scrollIntoView({
-    behavior: "smooth",
-    block: "start"
-  });
-
-  return;
-}
-    // MOBILE MENU
-    if (target.closest("#menuBtn")) {
-      toggleMobileMenu();
-      return;
-    }
-
-    // CLOSE MOBILE MENU AFTER NAVIGATION
-    
-    // CLOSE MOBILE MENU AND RETURN FROM RULES PAGE
-    if (target.closest("#mainNavigation a")) {
-
-      const rulesPage = $("#rulesPage");
-      if (rulesPage) rulesPage.style.display = "none";
-
-      const publicHome = $("#publicHome");
-      if (publicHome) publicHome.style.display = "";
-
-      $("#mainNavigation")?.classList.remove("open");
-      $("#menuBtn")?.setAttribute("aria-expanded", "false");
-
-      if ($("#menuBtn")) {
-        $("#menuBtn").textContent = "☰";
-      }
-
-      return;
-    }
-});
 
 
   // =========================================
-// LANGUAGE SELECTION
-// =========================================
-
-const languageSelector = $("#language");
-
-if (languageSelector) {
-  let savedLanguage = "en";
-
-  try {
-    savedLanguage = localStorage.getItem("lubLanguage") || "en";
-  } catch (error) {
-    console.warn("Could not load saved language.");
-  }
-
-  if (!["en", "am"].includes(savedLanguage)) {
-    savedLanguage = "en";
-  }
-
-  languageSelector.value = savedLanguage;
-
-  languageSelector.addEventListener(
-    "change",
-    handleLanguageChange
-  );
-
-  applyTranslations(savedLanguage);
-}
-
+  // SUPABASE AUTHENTICATION
   // =========================================
-  // ADMIN PRODUCT MANAGEMENT EVENTS
-  // =========================================
-  // COMPETITION FORM EVENTS
-$("#adminCompetitionsList")?.addEventListener("click", async event => {
-  if (!(event.target instanceof Element)) return;
 
-  const editButton = event.target.closest(".edit-admin-competition");
-  const publishButton = event.target.closest(".publish-admin-competition");
-  const finalizeButton = event.target.closest(".finalize-admin-competition");
+  async function initializeAuthentication() {
+    const client = db();
 
-  if (editButton) {
-    await editAdminCompetition(editButton.dataset.id);
-    return;
-  }
-
-  if (publishButton) {
-    await publishAdminCompetition(publishButton.dataset.id);
-    return;
-  }
-
-  if (finalizeButton) {
-    await finalizeAdminCompetition(finalizeButton.dataset.id);
-  }
-});$("#cancelCompetitionEdit")?.addEventListener("click", () => {
-    $("#adminCompetitionForm")?.reset();
-
-    const competitionId = $("#adminCompetitionId");
-
-    if (competitionId) {
-      competitionId.value = "";
-    }
-  });
-
-  $("#adminProductsBtn")?.addEventListener("click", () => {
-    const manager = $("#adminProductManager");
-
-    if (!manager) return;
-
-    manager.style.display =
-      manager.style.display === "none" ||
-      getComputedStyle(manager).display === "none"
-        ? "block"
-        : "none";
-
-    if (manager.style.display === "block") {
-      loadAdminProducts();
-    }
-  });
-  // ADMIN COMPETITION MANAGEMENT
-$("#adminCompetitionsBtn")?.addEventListener("click", () => {
-  const manager = $("#adminCompetitionManager");
-
-  if (!manager) {
-    showToast("Competition management workspace is not available.");
-    return;
-  }
-
-  manager.style.display =
-    getComputedStyle(manager).display === "none"
-      ? "block"
-      : "none";
-
-  if (manager.style.display === "block") {
-    loadCompetitionProducts();
-    loadAdminCompetitions();
-  }
-});
-// ADMIN BID MANAGEMENT
-//
-
-// CLOSE INITIALIZE EVENT LISTENERS
-}
-
-// =========================================
-// SUPABASE AUTHENTICATION
-  
-
-async function initializeAuthentication() {
-  const client = db();
-
-  if (!client) {
-    console.error("Supabase client is missing.");
-    showToast("Database connection is not configured.");
-    return;
-  }
-
-  function showPasswordRecovery() {
-    const backdrop = $("#modalBackdrop");
-    const authForm = $("#authForm");
-    const resetForm = $("#passwordResetForm");
-    const resetMessage = $("#passwordResetMessage");
-
-    if (backdrop) {
-      backdrop.classList.add("open");
-      backdrop.setAttribute("aria-hidden", "false");
-    }
-
-    if (authForm) {
-      authForm.style.display = "none";
-    }
-
-    if (resetForm) {
-      resetForm.style.display = "block";
-    }
-
-    if (resetMessage) {
-      resetMessage.style.display = "block";
-      resetMessage.textContent =
-        "Enter and confirm your new password.";
-    }
-  }
-
-  async function updateUserAccess(user) {
-    const adminDashboard = $("#adminDashboard");
-
-    if (!user) {
-      if (adminDashboard) {
-        adminDashboard.style.display = "none";
-      }
-
-      await updateAccountDashboard(null);
+    if (!client) {
+      console.error("Supabase client is missing.");
+      showToast(lubT("databaseUnavailable"));
       return;
     }
 
-    try {
-      const { data: isAdmin, error } =
-        await client.rpc("is_active_admin");
+    // SHOW PASSWORD RECOVERY
+    function showPasswordRecovery() {
+      const backdrop = $("#modalBackdrop");
+      const authForm = $("#authForm");
+      const resetForm = $("#passwordResetForm");
+      const resetMessage = $("#passwordResetMessage");
 
-      if (error) throw error;
+      if (backdrop) {
+        backdrop.classList.add("open");
+        backdrop.setAttribute("aria-hidden", "false");
+      }
 
-      if (isAdmin === true) {
+      if (authForm) {
+        authForm.style.display = "none";
+      }
+
+      if (resetForm) {
+        resetForm.style.display = "block";
+      }
+
+      if (resetMessage) {
+        resetMessage.style.display = "block";
+        resetMessage.textContent =
+          lubT("enterConfirmPassword");
+      }
+    }
+
+    // UPDATE USER ACCESS
+    async function updateUserAccess(user) {
+      const adminDashboard = $("#adminDashboard");
+
+      if (!user) {
         if (adminDashboard) {
-          adminDashboard.style.display = "block";
+          adminDashboard.style.display = "none";
         }
 
-        const accountDashboard = $("#myAccount");
-
-        if (accountDashboard) {
-          accountDashboard.style.display = "none";
-        }
-
-        const publicHome = $("#publicHome");
-        const publicHeader = $("#publicHeader");
-        const publicFooter = $("#publicFooter");
-
-        if (publicHome) publicHome.style.display = "none";
-        if (publicHeader) publicHeader.style.display = "none";
-        if (publicFooter) publicFooter.style.display = "none";
-
-        const status = $("#adminAccessStatus");
-
-        if (status) {
-          status.textContent = "Authorized administrator";
-        }
-
-        console.log("LUB ADMIN: Loading bid monitoring...");
-        await loadAdminBids();
-
-        console.log("LUB ADMIN: Loading payment monitoring...");
-        await loadAdminPayments();
-
+        await updateAccountDashboard(null);
         return;
       }
 
-      if (adminDashboard) {
-        adminDashboard.style.display = "none";
+      try {
+        const { data: isAdmin, error } =
+          await client.rpc("is_active_admin");
+
+        if (error) throw error;
+
+        if (isAdmin === true) {
+          if (adminDashboard) {
+            adminDashboard.style.display = "block";
+          }
+
+          const accountDashboard = $("#myAccount");
+
+          if (accountDashboard) {
+            accountDashboard.style.display = "none";
+          }
+
+          const publicHome = $("#publicHome");
+          const publicHeader = $("#publicHeader");
+          const publicFooter = $("#publicFooter");
+
+          if (publicHome) {
+            publicHome.style.display = "none";
+          }
+
+          if (publicHeader) {
+            publicHeader.style.display = "none";
+          }
+
+          if (publicFooter) {
+            publicFooter.style.display = "none";
+          }
+
+          const status = $("#adminAccessStatus");
+
+          if (status) {
+            status.textContent =
+              lubT("authorizedAdministrator");
+          }
+
+          console.log("LUB ADMIN: Loading bid monitoring...");
+          await loadAdminBids();
+
+          console.log("LUB ADMIN: Loading payment monitoring...");
+          await loadAdminPayments();
+
+          return;
+        }
+
+        if (adminDashboard) {
+          adminDashboard.style.display = "none";
+        }
+
+        await updateAccountDashboard(user);
+
+      } catch (error) {
+        console.error(
+          "Admin authorization check failed:",
+          error
+        );
+
+        if (adminDashboard) {
+          adminDashboard.style.display = "none";
+        }
+
+        await updateAccountDashboard(user);
+      }
+    }
+
+    // AUTHENTICATION STATE
+    try {
+      client.auth.onAuthStateChange((event, session) => {
+        if (event === "PASSWORD_RECOVERY") {
+          showPasswordRecovery();
+          return;
+        }
+
+        if (event === "SIGNED_IN" && session?.user) {
+          setTimeout(() => {
+            void updateUserAccess(session.user);
+          }, 0);
+
+          return;
+        }
+
+        setTimeout(() => {
+          void updateUserAccess(session?.user || null);
+        }, 0);
+      });
+
+      const { data, error } =
+        await client.auth.getUser();
+
+      if (
+        error &&
+        error.name !== "AuthSessionMissingError"
+      ) {
+        console.warn(
+          "Authentication check:",
+          error.message
+        );
       }
 
-      await updateAccountDashboard(user);
+      await updateUserAccess(data?.user || null);
 
     } catch (error) {
-      console.error("Admin authorization check failed:", error);
+      console.error(
+        "Authentication initialization error:",
+        error
+      );
 
-      if (adminDashboard) {
-        adminDashboard.style.display = "none";
-      }
-
-      await updateAccountDashboard(user);
+      await updateUserAccess(null);
     }
   }
-
-  try {
-    client.auth.onAuthStateChange((event, session) => {
-  if (event === "PASSWORD_RECOVERY") {
-    showPasswordRecovery();
-    return;
-  }
-
-  if (event === "SIGNED_IN" && session?.user) {
-    setTimeout(() => {
-      void updateUserAccess(session.user);
-    }, 0);
-    return;
-  }
-
-  setTimeout(() => {
-    void updateUserAccess(session?.user || null);
-  }, 0);
-});
-
-    const { data, error } = await client.auth.getUser();
-
-    if (error && error.name !== "AuthSessionMissingError") {
-      console.warn("Authentication check:", error.message);
-    }
-
-    await updateUserAccess(data?.user || null);
-
-  } catch (error) {
-    console.error("Authentication initialization error:", error);
-    await updateUserAccess(null);
-  }
-}
-
 
 
   // =========================================
@@ -4002,18 +4094,29 @@ async function initializeAuthentication() {
   // =========================================
 
   async function initializeLUB() {
-
     initializeEventListeners();
 
-    await initializeAuthentication(); loadActiveCompetitions("#publicActiveCompetitionList");
+    await initializeAuthentication();
+
+    await loadActiveCompetitions(
+      "#publicActiveCompetitionList"
+    );
 
     await loadPublicCompetitionResults();
 
     startCountdowns();
   }
 
+  // =========================================
+  // DOCUMENT READY
+  // =========================================
+
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initializeLUB);
+    document.addEventListener(
+      "DOMContentLoaded",
+      initializeLUB
+    );
+
   } else {
     initializeLUB();
   }
