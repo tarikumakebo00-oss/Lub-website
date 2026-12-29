@@ -502,6 +502,29 @@ async function loadMyCompetitionResults() {
   }
 }
 
+  async function loadMySignupBidBonus() {
+    const status = $("#signupBidBonusStatus");
+    const client = db();
+    if (!status || !client) return;
+
+    status.textContent = "Checking your free bid...";
+    try {
+      const { data, error } = await client.rpc("lub_my_signup_bid_bonus");
+      if (error) throw error;
+      const bonus = Array.isArray(data) ? data[0] : data;
+      const available = bonus?.available === true || bonus?.status === "available";
+      status.textContent = available
+        ? "1 free bid available — use it in any active competition."
+        : "Your registration free bid has already been used.";
+      status.classList.toggle("is-available", available);
+      status.classList.toggle("is-used", !available);
+    } catch (error) {
+      console.error("Signup bid bonus error:", error);
+      status.textContent = "Free bid status is temporarily unavailable.";
+      status.classList.remove("is-available", "is-used");
+    }
+  }
+
   // =========================================
   // ACCOUNT DASHBOARD
   // =========================================
@@ -534,6 +557,7 @@ async function loadMyCompetitionResults() {
 loadMyBids(user.id);
 loadMyPaymentHistory(user.id);
 loadMyCompetitionResults();
+loadMySignupBidBonus();
     if ($("#accountPhone")) {
       $("#accountPhone").textContent = phone;
     }
@@ -1387,13 +1411,20 @@ const buildRangeAmounts = () => {
               throw new Error("The bid request could not be confirmed.");
             }
 
-            message.textContent =
-              `Pending single-bid request recorded. Bid ID: ${bid.new_bid_id}. ` +
-              `Payment required: ${formatETB(bid.required_payment)}. ` +
-              "No money has been collected.";
+            const usedBonus = Number(bid.required_payment ?? 0) === 0 &&
+              String(bid.bid_status || bid.status || "").toLowerCase() === "accepted";
 
-            submitButton.textContent = "Request Recorded";
-            showToast("Pending single-bid request recorded.");
+            message.textContent = usedBonus
+              ? `Your free registration bid has been used. Bid ID: ${bid.new_bid_id}. Your bid is accepted. Payment due: 0 ETB.`
+              : `Pending single-bid request recorded. Bid ID: ${bid.new_bid_id}. ` +
+                `Payment required: ${formatETB(bid.required_payment)}. No money has been collected.`;
+
+            submitButton.textContent = usedBonus ? "Free Bid Submitted" : "Request Recorded";
+            showToast(usedBonus ? "Your free registration bid was accepted." : "Pending single-bid request recorded.");
+            if (usedBonus) {
+              loadMyBids(authData.user.id);
+              loadMySignupBidBonus();
+            }
             return;
           }
 
@@ -1412,29 +1443,38 @@ const buildRangeAmounts = () => {
             batch?.new_batch_id ||
             batch?.id;
 
-          if (!batchId) {
+          const bonusOnly = batch?.batch_status === "bonus_only" ||
+            (!batchId && Number(batch?.total_payment ?? 0) === 0 && Number(batch?.bid_count ?? 0) === 0);
+          const bonusUsed = batch?.bonus_used === true || bonusOnly;
+          const payableCount = Number(batch?.bid_count ?? (bonusUsed ? Math.max(0, amounts.length - 1) : amounts.length));
+          const totalFee =
+            batch?.total_payment ??
+            batch?.total_amount ??
+            batch?.total_fee ??
+            (feePerBid * payableCount);
+
+          if (!batchId && !bonusOnly) {
             throw new Error("The batch request was not confirmed. Check your account before retrying.");
           }
 
-          lastBatchId = batchId;
+          lastBatchId = batchId || null;
 
-          const bidCount = batch.bid_count || amounts.length;
-          const totalFee =
-            batch.total_amount ??
-            batch.total_fee ??
-            (feePerBid * amounts.length);
+          message.textContent = bonusOnly
+            ? "Your free registration bid has been accepted. One bid submitted. Payment due: 0 ETB."
+            : `${mode === "range" ? "Range" : "Multiple"}-bid batch recorded. ` +
+              `Bids submitted: ${amounts.length}. ` +
+              (bonusUsed ? "1 free registration bid applied. " : "") +
+              `Bids requiring payment: ${payableCount}. ` +
+              `Combined entry fee: ${formatETB(totalFee)}. No money has been collected.`;
 
-          message.textContent =
-            `Pending ${mode === "range" ? "range" : "multiple"}-bid batch recorded. ` +
-            `Batch ID: ${batchId}. ` +
-            `Number of bids: ${bidCount}. ` +
-            `Combined entry fee: ${formatETB(totalFee)}. ` +
-            "No money has been collected.";
+          submitButton.textContent = bonusOnly ? "Free Bid Submitted" : "Batch Recorded";
+          showToast(bonusUsed ? "Registration free bid applied to your submission." : "Pending bid batch recorded successfully.");
+          if (bonusUsed) {
+            loadMyBids(authData.user.id);
+            loadMySignupBidBonus();
+          }
 
-          submitButton.textContent = "Batch Recorded";
-          showToast("Pending bid batch recorded successfully.");
-
-          if (isTest) {
+          if (isTest && batchId) {
             simulationButton.style.display = "block";
           }
 
