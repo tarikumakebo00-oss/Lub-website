@@ -1486,47 +1486,86 @@ async function loadPublicCompetitionResults() {
     if (error) throw error;
 
     if (!data || data.length === 0) {
-      container.innerHTML = "<p>No completed results yet.</p>";
+      container.innerHTML = `
+        <div class="result-empty">
+          <div class="result-empty-icon">🏆</div>
+          <h3>No completed competitions yet</h3>
+          <p>Official LUB winners will appear here.</p>
+        </div>
+      `;
       return;
     }
 
     container.innerHTML = data.map(result => {
-      const status = result.result_status;
-      let outcome = "";
+      const winner = result.winner_display_name ||
+        "Winner verification pending";
 
-      if (status === "WINNER_FOUND") {
-        outcome = `
-          <p>Result: <strong>WINNER FOUND</strong></p>
-          <p>Winning Bid:
-            <strong>${formatETB(result.winning_bid_amount)}</strong>
-          </p>
-          <p>Verified Winner:
-            <strong>${escapeHTML(result.winner_display_name || "Winner verification pending")}</strong>
-          </p>
-        `;
-      } else if (status === "NO_WINNER") {
-        outcome = `
-          <p>Result: <strong>NO WINNER</strong></p>
-          <p>No qualifying unique paid bid was found.</p>
-        `;
-      } else {
-        outcome = `
-          <p>Result: <strong>UNDER REVIEW</strong></p>
-          <p>Result details are awaiting confirmation.</p>
-        `;
-      }
+      const initials = winner
+        .split(" ")
+        .filter(Boolean)
+        .slice(0, 2)
+        .map(name => name.charAt(0).toUpperCase())
+        .join("");
+
+      const isWinner = result.result_status === "WINNER_FOUND";
+      const isNoWinner = result.result_status === "NO_WINNER";
+
+      const status = isWinner
+        ? "WINNER FOUND"
+        : isNoWinner
+          ? "NO WINNER"
+          : "UNDER REVIEW";
+
+      const announced = result.announced_at
+        ? new Date(result.announced_at).toLocaleDateString()
+        : "Not available";
 
       return `
-        <div class="result-item">
-          <h3>${escapeHTML(result.competition_title || "LUB Competition")}</h3>
-          <p>Product: ${escapeHTML(result.product_name || "LUB Product")}</p>
-          ${outcome}
-          <p>Announced: ${
-            result.announced_at
-              ? escapeHTML(new Date(result.announced_at).toLocaleDateString())
-              : "Not available"
-          }</p>
-        </div>
+        <article class="lub-result-card">
+
+          <div class="lub-result-top">
+            <span class="lub-result-brand">LUB ETHIOPIA</span>
+            <span class="lub-result-status ${isWinner ? "winner" : "other"}">
+              ${status}
+            </span>
+          </div>
+
+          <div class="lub-result-product">
+            <div class="lub-result-trophy">🏆</div>
+            <div>
+              <h3>${escapeHTML(result.competition_title || "LUB Competition")}</h3>
+              <p>${escapeHTML(result.product_name || "LUB Product")}</p>
+            </div>
+          </div>
+
+          ${isWinner ? `
+            <div class="lub-winner-box">
+              <div class="lub-winner-avatar">${escapeHTML(initials || "W")}</div>
+              <div class="lub-winner-details">
+                <span>OFFICIAL WINNER</span>
+                <strong>${escapeHTML(winner)}</strong>
+              </div>
+              <div class="lub-winner-medal">🥇</div>
+            </div>
+
+            <div class="lub-winning-bid">
+              <span>WINNING BID</span>
+              <strong>${formatETB(result.winning_bid_amount)}</strong>
+            </div>
+          ` : `
+            <div class="lub-result-message">
+              ${isNoWinner
+                ? "No qualifying unique paid bid was found."
+                : "Result details are awaiting confirmation."}
+            </div>
+          `}
+
+          <div class="lub-result-date">
+            <span>Competition announcement</span>
+            <strong>${escapeHTML(announced)}</strong>
+          </div>
+
+        </article>
       `;
     }).join("");
 
@@ -1535,7 +1574,6 @@ async function loadPublicCompetitionResults() {
     container.innerHTML = "<p>Results are not available yet.</p>";
   }
 }
-
   // =========================================
   // PRODUCT BUTTONS
   // =========================================
