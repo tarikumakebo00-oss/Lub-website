@@ -347,12 +347,18 @@ if ("serviceWorker" in navigator) {
 
     <details class="account-folder bids-folder">
       <summary><span class="folder-icon" aria-hidden="true">🎯</span><span data-i18n="myBids">My Bids</span><span class="folder-toggle" aria-hidden="true">＋</span></summary>
-      <div class="folder-content" id="myBidsList"><p>Loading your bids...</p></div>
+      <div class="folder-content">
+        <h3 data-i18n="allBids">All bids</h3>
+        <div id="myBidsList"><p>Loading your bids...</p></div>
+      </div>
     </details>
 
     <details class="account-folder payments-folder">
       <summary><span class="folder-icon" aria-hidden="true">💳</span><span data-i18n="paymentHistory">Payment History</span><span class="folder-toggle" aria-hidden="true">＋</span></summary>
-      <div class="folder-content" id="myPaymentHistory"><p>Loading payment history...</p></div>
+      <div class="folder-content">
+        <h3 data-i18n="transactions">Transactions</h3>
+        <div id="myPaymentHistory"><p>Loading payment history...</p></div>
+      </div>
     </details>
 
     <details class="account-folder results-folder">
