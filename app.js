@@ -1972,7 +1972,18 @@ const lubTranslations = {
     paymentWorkspaceUnavailable: "Payment management workspace is not available.",
     bidWorkspaceUnavailable: "Bid management workspace is not available.",
     enterConfirmPassword: "Enter and confirm your new password.",
-    authorizedAdministrator: "Authorized administrator"
+    authorizedAdministrator: "Authorized administrator",
+    thinkSmart: "Think Smart.",
+    bidSmart: "Bid Smart.",
+    winFair: "Win Fair.",
+    exploreCompetitions: "Explore Competitions →",
+    learnHowItWorks: "Learn How It Works",
+    transparentRules: "Transparent rules",
+    ethiopianBirr: "Ethiopian Birr",
+    lubEthiopia: "LUB ETHIOPIA",
+    lowestUniqueBid: "LOWEST UNIQUE BID",
+    fairCompetitions: "FAIR COMPETITIONS",
+    madeForEthiopia: "MADE FOR ETHIOPIA"
 
   },
 
@@ -2248,7 +2259,18 @@ const lubTranslations = {
     paymentWorkspaceUnavailable: "የክፍያ አስተዳደር ቦታው አይገኝም።",
     bidWorkspaceUnavailable: "የጨረታ አስተዳደር ቦታው አይገኝም።",
     enterConfirmPassword: "አዲሱን የይለፍ ቃል ያስገቡና ያረጋግጡ።",
-    authorizedAdministrator: "ፈቃድ ያለው አስተዳዳሪ"
+    authorizedAdministrator: "ፈቃድ ያለው አስተዳዳሪ",
+    thinkSmart: "በጥበብ ያስቡ።",
+    bidSmart: "በጥበብ ይጫረቱ።",
+    winFair: "በፍትሃዊነት ያሸንፉ።",
+    exploreCompetitions: "ውድድሮችን ይመልከቱ →",
+    learnHowItWorks: "አሰራሩን ይረዱ",
+    transparentRules: "ግልጽ ደንቦች",
+    ethiopianBirr: "የኢትዮጵያ ብር",
+    lubEthiopia: "LUB ኢትዮጵያ",
+    lowestUniqueBid: "ዝቅተኛ ልዩ ጨረታ",
+    fairCompetitions: "ፍትሃዊ ውድድሮች",
+    madeForEthiopia: "ለኢትዮጵያ የተዘጋጀ"
 
   }
 };
@@ -2288,22 +2310,7 @@ function applyTranslations(language) {
   });
 }
 
-function handleLanguageChange() {
-  const language = $("#language")?.value === "am" ? "am" : "en";
 
-  try {
-    localStorage.setItem("lubLanguage", language);
-  } catch (error) {
-    console.warn("Language preference could not be saved.");
-  }
-
-  applyTranslations(language);
-
-  showToast(lubT(
-    language === "am" ? "languageAmharic" : "languageEnglish",
-    language
-  ));
-}
 
   
 function handleLanguageChange() {
@@ -2321,11 +2328,10 @@ function handleLanguageChange() {
     applyTranslations(language);
   }
 
-  showToast(
-    language === "am"
-      ? "የአማርኛ ቋንቋ ተመርጧል።"
-      : "English language selected."
-  );
+  showToast(lubT(
+    language === "am" ? "languageAmharic" : "languageEnglish",
+    language
+  ));
 }
 // =========================================
 // ADMIN PRODUCT MANAGEMENT FUNCTIONS
