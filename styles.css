@@ -2884,3 +2884,94 @@ body {
     font-size: 13px;
   }
 }
+
+/* PERSONAL DASHBOARD — clearly framed sections and visual identifiers */
+#myAccount .account-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #D8E0EA;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #FFFFFF, #F7F9FC);
+  box-shadow: 0 8px 24px rgba(16,36,64,.07);
+}
+#myAccount .account-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 5px;
+  height: 100%;
+  background: linear-gradient(180deg, #D5AC58, #183553);
+}
+#myAccount .account-card > h3 {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding-bottom: 13px;
+  border-bottom: 1px solid #E7ECF2;
+  color: #102440;
+}
+#myAccount .dashboard-icon,
+#myAccount .activity-icon {
+  flex: 0 0 39px;
+  width: 39px;
+  height: 39px;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid rgba(213,172,88,.55);
+  border-radius: 12px;
+  background: linear-gradient(145deg, #FFF8E8, #F1E2BD);
+  box-shadow: 0 4px 10px rgba(16,36,64,.08);
+  font-size: 19px;
+}
+#myAccount .my-activities-dashboard {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
+}
+#myAccount .activity-item {
+  min-width: 0;
+  padding: 15px;
+  border: 1px solid #E0E6EF;
+  border-radius: 15px;
+  background: #FFFFFF;
+  box-shadow: 0 4px 13px rgba(16,36,64,.045);
+}
+#myAccount .activity-item h4 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 42px;
+  margin: 0 0 12px;
+  color: #183553;
+  font-size: 13px;
+}
+#myAccount .activity-icon {
+  flex-basis: 34px;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  font-size: 16px;
+}
+#myAccount .activity-record {
+  border-color: #E3E9F1;
+  background: #F7F9FC;
+  overflow-wrap: anywhere;
+}
+#myAccount #activeCompetitions {
+  border-color: #D5AC58;
+  background: linear-gradient(145deg, #FFFFFF, #FFF9EC);
+}
+@media (max-width: 760px) {
+  #myAccount .my-activities-dashboard {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  #myAccount .account-card {
+    padding: 17px;
+    margin: 15px 0;
+  }
+  #myAccount .activity-item {
+    padding: 13px;
+  }
+}
