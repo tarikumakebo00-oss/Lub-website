@@ -1938,3 +1938,50 @@ body {
     display: none !important;
   }
 }
+
+/* =========================================
+   LUB — BOLD GOLD HERO CIRCLE
+========================================= */
+
+.hero-art .orbit {
+  border: 3px solid rgba(231, 199, 121, 0.9);
+  box-shadow:
+    0 0 10px rgba(231, 199, 121, 0.35),
+    0 0 25px rgba(213, 172, 88, 0.2);
+}
+
+.hero-art .orbit-two {
+  border: 3px solid rgba(213, 172, 88, 0.65);
+  box-shadow:
+    0 0 12px rgba(231, 199, 121, 0.25),
+    inset 0 0 12px rgba(231, 199, 121, 0.08);
+}
+
+/* LOWEST UNIQUE BID TEXT */
+
+.hero-card p {
+  color: #FFFFFF !important;
+  font-family: "Manrope", sans-serif;
+  font-size: 17px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.8px;
+  text-transform: none;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+
+/* MOBILE CIRCLE VISIBILITY */
+
+@media (max-width: 650px) {
+  .hero-art .orbit {
+    border-width: 3px;
+  }
+
+  .hero-art .orbit-two {
+    border-width: 3px;
+  }
+
+  .hero-card p {
+    font-size: 15px;
+  }
+}
