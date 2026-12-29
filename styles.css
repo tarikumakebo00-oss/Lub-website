@@ -3089,3 +3089,24 @@ body {
 #myAccount #signupBidBonusStatus.is-used {
   color: #64748B;
 }
+
+
+/* LUB NOTIFICATION INBOX */
+#myAccount .notifications-folder { --folder-color: #287C83; --folder-soft: #E8F8F7; }
+#myAccount .notification-unread-count { min-width:25px;height:25px;padding:0 7px;margin-left:auto;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;background:#DCE5EC;color:#183553;font-size:11px;font-weight:900;font-variant-numeric:tabular-nums; }
+#myAccount .notification-unread-count.has-unread { background:#D93025;color:#FFFFFF;box-shadow:0 0 0 3px rgba(217,48,37,.12); }
+#myAccount .notifications-folder .folder-toggle { margin-left:0; }
+#myAccount .notification-folder-heading { display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0;color:#183553; }
+#myAccount .notification-refresh-btn,#myAccount .mark-notification-read { border:1px solid #287C83;border-radius:9px;padding:7px 10px;background:#F1FBFA;color:#17656B;font-size:11px;font-weight:800;cursor:pointer; }
+#myAccount .lub-notification { position:relative;display:flex;align-items:flex-start;gap:11px;margin:10px 0;padding:13px;border:1px solid #DDE7EA;border-radius:13px;background:#FFFFFF; }
+#myAccount .lub-notification.is-unread { border-color:#7AB9B7;background:linear-gradient(120deg,#F0FBFA,#FFFFFF); }
+#myAccount .notification-type-icon { flex:0 0 34px;width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:#E5F4F3;color:#17656B;font-weight:900; }
+#myAccount .notification-copy { min-width:0;flex:1; }
+#myAccount .notification-copy strong { display:block;color:#102440;font-size:13px; }
+#myAccount .notification-copy p { margin:4px 0 7px;color:#475569;font-size:12px;line-height:1.5;overflow-wrap:anywhere; }
+#myAccount .notification-copy time { display:block;color:#8492A3;font-size:10px; }
+#myAccount .mark-notification-read { margin-top:9px; }
+#myAccount .notification-unread-dot { flex:0 0 8px;width:8px;height:8px;margin-top:5px;border-radius:50%;background:#D93025; }
+#myAccount .lub-notification.is-read { opacity:.78; }
+#myAccount .notification-empty { padding:15px;border:1px dashed #B7D5D4;border-radius:12px;color:#64748B;text-align:center;font-size:12px; }
+@media(max-width:600px) { #myAccount .notification-folder-heading { align-items:flex-start;flex-direction:column; } }
