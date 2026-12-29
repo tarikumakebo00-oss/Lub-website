@@ -2878,7 +2878,7 @@ $("#forgotPasswordBtn")?.addEventListener("click", async () => {
       await client.auth.resetPasswordForEmail(
         identifier.toLowerCase(),
         {
-          redirectTo: window.location.origin
+          redirectTo: "https://tarikumakebo00-oss.github.io/Lub-website/"
         }
       );
 
