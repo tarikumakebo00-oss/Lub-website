@@ -18,6 +18,32 @@
   let countdownInterval = null;
   let currentAuthMode = "login";
   let adminPaymentRecords = [];
+  let resultSlideIndex = 0;
+  let resultSlideTimer = null;
+
+  function showResultSlide(index) {
+    const slides = $("#winners .lub-result-card");
+    if (!slides.length) return;
+
+    resultSlideIndex = (index + slides.length) % slides.length;
+    slides.forEach((slide, i) => {
+      slide.classList.toggle("is-active", i === resultSlideIndex);
+      slide.setAttribute("aria-hidden", String(i !== resultSlideIndex));
+    });
+
+    const counter = $("#winners .results-slide-counter");
+    if (counter) counter.textContent = `${resultSlideIndex + 1} / ${slides.length}`;
+  }
+
+  function resetResultSlideTimer() {
+    if (resultSlideTimer) clearInterval(resultSlideTimer);
+    const slides = $("#winners .lub-result-card");
+    if (slides.length > 1) {
+      resultSlideTimer = setInterval(() => {
+        showResultSlide(resultSlideIndex + 1);
+      }, 5000);
+    }
+  }
 
   // =========================================
   // GENERAL HELPERS
@@ -800,12 +826,21 @@ async function loadActiveCompetitions(targetSelector) {
               </div>
             </section>
 
-            <button
-              type="button"
-              class="gold-btn view-competition-btn"
-              data-id="${escapeHTML(competition.id)}">
-              View Competition Details
-            </button>
+            <div class="competition-actions">
+              <button
+                type="button"
+                class="gold-btn bid-now-btn"
+                data-id="${escapeHTML(competition.id)}"
+                data-open-bid="true">
+                BID NOW · አሁን ይጫረቱ
+              </button>
+              <button
+                type="button"
+                class="outline-btn view-competition-btn"
+                data-id="${escapeHTML(competition.id)}">
+                Details
+              </button>
+            </div>
           </div>
         </article>
       `;
@@ -829,7 +864,7 @@ async function loadActiveCompetitions(targetSelector) {
   
 
 
-async function showCompetitionDetails(id) {
+async function showCompetitionDetails(id, focusBid = false) {
   const client = db();
   const modal = $("#competitionDetailsModal");
   const content = $("#competitionDetailsContent");
@@ -943,7 +978,7 @@ async function showCompetitionDetails(id) {
         </p>
       </div>
 
-      <section class="lub-bid-section"
+      <section id="lubBidSection" class="lub-bid-section"
         style="margin:20px 0;padding:18px;border:1px solid #d5ac58;border-radius:14px;">
 
         <h3>Enter Your Bid</h3>
@@ -1101,6 +1136,15 @@ async function showCompetitionDetails(id) {
 }
 
 `;
+
+    if (focusBid) {
+      setTimeout(() => {
+        $("#lubBidSection", content)?.scrollIntoView({
+          behavior: "smooth",
+          block: "start"
+        });
+      }, 120);
+    }
 
     const bidForm = $("#lubBidForm", content);
 
@@ -1496,7 +1540,7 @@ async function loadPublicCompetitionResults() {
       return;
     }
 
-    container.innerHTML = data.map(result => {
+    const cards = data.map(result => {
       const winner = result.winner_display_name ||
         "Winner verification pending";
 
@@ -1521,7 +1565,7 @@ async function loadPublicCompetitionResults() {
         : "Not available";
 
       return `
-        <article class="lub-result-card">
+        <article class="lub-result-card" aria-hidden="true">
 
           <div class="lub-result-top">
             <span class="lub-result-brand">LUB ETHIOPIA</span>
@@ -1568,6 +1612,17 @@ async function loadPublicCompetitionResults() {
         </article>
       `;
     }).join("");
+
+    container.innerHTML = `
+      <div class="lub-results-stage">${cards}</div>
+      <div class="lub-results-controls" aria-label="Competition result slides">
+        <button type="button" class="outline-btn" data-results-step="-1" aria-label="Previous result">‹ Previous</button>
+        <span class="results-slide-counter">1 / ${data.length}</span>
+        <button type="button" class="gold-btn" data-results-step="1" aria-label="Next result">Next ›</button>
+      </div>
+    `;
+    showResultSlide(0);
+    resetResultSlideTimer();
 
   } catch (error) {
     console.error("Results loading error:", error);
@@ -3637,6 +3692,19 @@ async function loadAdminPayments() {
 
       if (viewButton) {
         showCompetitionDetails(viewButton.dataset.id);
+        return;
+      }
+
+      const bidNowButton = target.closest(".bid-now-btn");
+      if (bidNowButton) {
+        showCompetitionDetails(bidNowButton.dataset.id, true);
+        return;
+      }
+
+      const resultsStep = target.closest("[data-results-step]");
+      if (resultsStep) {
+        showResultSlide(Number(resultsStep.dataset.resultsStep));
+        resetResultSlideTimer();
         return;
       }
 
