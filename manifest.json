@@ -1,0 +1,20 @@
+{
+  "id": "/Lub-website/",
+  "name": "LUB Ethiopia",
+  "short_name": "LUB",
+  "description": "Lowest Unique Bid — Bid Smart. Win Fair.",
+  "start_url": "/Lub-website/",
+  "scope": "/Lub-website/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#102440",
+  "theme_color": "#102440",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
