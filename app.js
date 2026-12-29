@@ -3392,16 +3392,22 @@ async function initializeAuthentication() {
 
   try {
     client.auth.onAuthStateChange((event, session) => {
-      if (event === "PASSWORD_RECOVERY") {
-        showPasswordRecovery();
-        return;
-      }
+  if (event === "PASSWORD_RECOVERY") {
+    showPasswordRecovery();
+    return;
+  }
 
-      // Defer database work until after the auth callback.
-      setTimeout(() => {
-        void updateUserAccess(session?.user || null);
-      }, 0);
-    });
+  if (event === "SIGNED_IN" && session?.user) {
+    setTimeout(() => {
+      void updateUserAccess(session.user);
+    }, 0);
+    return;
+  }
+
+  setTimeout(() => {
+    void updateUserAccess(session?.user || null);
+  }, 0);
+});
 
     const { data, error } = await client.auth.getUser();
 
