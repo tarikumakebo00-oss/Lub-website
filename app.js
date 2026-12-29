@@ -1445,8 +1445,12 @@ const buildRangeAmounts = () => {
 
           const bonusOnly = batch?.batch_status === "bonus_only" ||
             (!batchId && Number(batch?.total_payment ?? 0) === 0 && Number(batch?.bid_count ?? 0) === 0);
-          const bonusUsed = batch?.bonus_used === true || bonusOnly;
-          const payableCount = Number(batch?.bid_count ?? (bonusUsed ? Math.max(0, amounts.length - 1) : amounts.length));
+          const returnedBidCount = Number(batch?.bid_count ?? amounts.length);
+          const bonusUsed = batch?.bonus_used === true ||
+            batch?.free_bid_used === true ||
+            bonusOnly ||
+            (amounts.length > 1 && returnedBidCount === amounts.length - 1);
+          const payableCount = bonusOnly ? 0 : returnedBidCount;
           const totalFee =
             batch?.total_payment ??
             batch?.total_amount ??
