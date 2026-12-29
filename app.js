@@ -2391,7 +2391,7 @@ async function saveAdminCompetition() {
   const client = db();
 
   if (!client) {
-    showToast("Database connection unavailable.");
+    showToast(lubT("databaseUnavailable"));
     return;
   }
 
