@@ -21,7 +21,14 @@
 </head>
 
 <body>
-
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .catch(error => console.error("LUB app setup:", error));
+  });
+}
+</script>
 <!-- HEADER -->
 <header class="topbar" id="publicHeader">
 
