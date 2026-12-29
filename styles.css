@@ -2812,3 +2812,75 @@ body {
   #how.how-section .steps .step h3 { font-size: 12px !important; }
   #how.how-section .steps .step p { font-size: 10px !important; }
 }
+
+/* FEATURED PRODUCTS — premium visible product frames */
+#products .product-grid {
+  gap: 16px;
+}
+#products .product-card {
+  position: relative;
+  border: 1px solid #D5AC58;
+  border-radius: 18px;
+  background: linear-gradient(160deg, #FFFFFF 0%, #F5F7FA 100%);
+  box-shadow: 0 8px 22px rgba(16,36,64,.09);
+}
+#products .product-card:hover {
+  border-color: #B98C37;
+  box-shadow: 0 14px 30px rgba(16,36,64,.16);
+}
+#products .product-image {
+  height: 205px;
+  margin: 9px 9px 0;
+  border: 1px solid #DCE3EC;
+  border-radius: 13px;
+  background: radial-gradient(circle at 50% 42%, #FFFFFF 0%, #EDF1F6 68%, #DDE5EF 100%);
+}
+#products .product-image img {
+  width: 100%;
+  height: 100%;
+  padding: 10px;
+  object-fit: contain;
+  filter: drop-shadow(0 9px 10px rgba(16,36,64,.13));
+  transition: transform .25s ease;
+}
+#products .product-card:hover .product-image img {
+  transform: scale(1.045);
+}
+#products .product-tag {
+  top: 10px;
+  left: 10px;
+  border: 1px solid rgba(16,36,64,.12);
+  box-shadow: 0 3px 8px rgba(16,36,64,.12);
+}
+#products .product-info {
+  padding: 14px 15px 16px;
+}
+#products .product-info h3 {
+  color: #102440;
+  font-size: 15px;
+  line-height: 1.35;
+}
+#products .product-info p {
+  color: #64748B;
+  line-height: 1.5;
+}
+#products .product-bottom {
+  padding-top: 10px;
+  border-top: 1px solid #E6EBF1;
+}
+@media (max-width: 600px) {
+  #products .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+  }
+  #products .product-image {
+    height: 150px;
+    margin: 7px 7px 0;
+  }
+  #products .product-info {
+    padding: 11px;
+  }
+  #products .product-info h3 {
+    font-size: 13px;
+  }
+}
