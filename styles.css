@@ -2750,3 +2750,31 @@ body {
   0%, 100% { opacity: 1; transform: scale(1); }
   50% { opacity: .55; transform: scale(.82); }
 }
+
+/* FINAL OVERRIDE: make the bilingual LIVE indicator unmistakably green */
+#publicCompetitions .section-heading .live-status-pill {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  color: #16a34a !important;
+  background: rgba(22, 163, 74, 0.10) !important;
+  border: 1px solid rgba(22, 163, 74, 0.45) !important;
+}
+#publicCompetitions .section-heading .live-status-pill > span:not(.live-status-dot) {
+  color: #16a34a !important;
+  font-weight: 800 !important;
+}
+#publicCompetitions .section-heading .live-status-dot {
+  display: inline-block !important;
+  width: 10px !important;
+  height: 10px !important;
+  min-width: 10px !important;
+  border-radius: 50% !important;
+  background: #16a34a !important;
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.18) !important;
+  animation: lub-live-dot-blink 1s ease-in-out infinite !important;
+}
+@keyframes lub-live-dot-blink {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.25; transform: scale(0.72); }
+}
