@@ -2083,3 +2083,10 @@ body {
     min-height: 270px !important;
   }
 }
+.hero-card .mini-label {
+  transform: translateY(10px);
+}
+
+.hero-card p {
+  transform: translateY(-12px);
+}
