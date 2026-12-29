@@ -2113,3 +2113,98 @@ body {
   border: 3px solid rgba(231,199,121,.85) !important;
   box-shadow: 0 0 18px rgba(231,199,121,.3);
 }
+/* LUB PREMIUM SLOGAN FRAME */
+
+.hero-slogan-frame {
+  position: relative;
+  width: min(100%, 570px);
+  margin: 18px 0 22px;
+  padding: 27px 28px 23px;
+  border: 2px solid #D5AC58;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #183553, #0A1D34);
+  box-shadow:
+    0 14px 35px rgba(0,0,0,.22),
+    inset 0 0 0 1px rgba(231,199,121,.24),
+    0 0 22px rgba(213,172,88,.12);
+  text-align: center;
+}
+
+.hero-slogan-frame::before,
+.hero-slogan-frame::after {
+  content: "";
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  border-color: #E7C779;
+  border-style: solid;
+  pointer-events: none;
+}
+
+.hero-slogan-frame::before {
+  top: 7px;
+  left: 7px;
+  border-width: 2px 0 0 2px;
+  border-radius: 8px 0 0;
+}
+
+.hero-slogan-frame::after {
+  right: 7px;
+  bottom: 7px;
+  border-width: 0 2px 2px 0;
+  border-radius: 0 0 8px;
+}
+
+.slogan-frame-label {
+  display: inline-block;
+  margin-bottom: 10px;
+  color: #E7C779;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 3px;
+}
+
+.hero-slogan-frame h1 {
+  margin: 0 !important;
+  font-size: clamp(30px, 4.3vw, 49px) !important;
+  line-height: 1.24;
+  letter-spacing: -1.3px;
+}
+
+.hero-slogan-frame .slogan-light {
+  color: #F4F6FA !important;
+}
+
+.hero-slogan-frame .slogan-gold {
+  color: #E7C779 !important;
+  font-style: italic;
+}
+
+.slogan-frame-rule {
+  display: block;
+  width: 76px;
+  height: 3px;
+  margin: 15px auto 0;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #D5AC58, #F4D98B, #D5AC58);
+  box-shadow: 0 0 10px rgba(231,199,121,.35);
+}
+
+@media (max-width: 650px) {
+  .hero-slogan-frame {
+    width: 100%;
+    margin: 15px 0 19px;
+    padding: 22px 16px 19px;
+    border-radius: 15px;
+  }
+
+  .hero-slogan-frame h1 {
+    font-size: clamp(30px, 8.5vw, 39px) !important;
+    letter-spacing: -1px;
+  }
+
+  .slogan-frame-label {
+    font-size: 9px;
+    letter-spacing: 2.5px;
+  }
+}
