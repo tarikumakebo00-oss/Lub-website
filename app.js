@@ -2429,7 +2429,7 @@ async function saveAdminCompetition() {
     !Number.isFinite(endTime.getTime()) ||
     endTime <= startTime
   ) {
-    showToast("Please check all competition details.");
+    showToast(lubT("invalidCompetitionDetails"));
     return;
   }
 
@@ -2460,7 +2460,7 @@ async function saveAdminCompetition() {
 
 if (!result.data) {
   throw new Error(
-    "No matching draft competition was updated. Check its ID and status."
+    lubT("draftNotUpdated")."
   );
 }
         } else {
@@ -2475,10 +2475,10 @@ if (!result.data) {
 
     console.log("Saved competition row:", result.data);
     showToast(
-      competitionId
-        ? "Competition draft updated successfully."
-        : "Competition draft saved successfully."
-    );
+  competitionId
+    ? lubT("draftUpdated")
+    : lubT("draftSaved")
+);
 
     $("#adminCompetitionForm")?.reset();
     $("#adminCompetitionId").value = "";
@@ -2488,7 +2488,7 @@ if (!result.data) {
 
   } catch (error) {
     console.error("Competition save error:", error);
-    showToast("Could not save competition: " + error.message);
+    showToast(lubT("saveCompetitionError") + error.message);
   }
 }
 
@@ -2496,7 +2496,7 @@ async function saveAdminProduct() {
   const client = db();
 
   if (!client) {
-    alert("Database connection is unavailable.");
+    alert(lubT("databaseUnavailable"));
     return;
   }
 
