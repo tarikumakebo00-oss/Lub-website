@@ -45,7 +45,7 @@ if ("serviceWorker" in navigator) {
   <a href="#how" data-i18n="how">How it works</a>
   <a href="#publicCompetitions" data-i18n="competitions">Competitions</a>
   <a href="#winners" data-i18n="results">Results</a>
-  <a href="#rulesPage" id="rulesNavLink">Rules &amp; Regulations</a>
+  <a href="#rulesPage" id="rulesNavLink" data-i18n="rules">Rules &amp; Regulations</a>
 </nav>
 
   <div class="top-actions">
@@ -66,7 +66,7 @@ if ("serviceWorker" in navigator) {
     </button>
 
     <button class="outline-btn" id="loginBtn" type="button">
-  <span>Login</span>
+  <span data-i18n="login">Login</span>
 </button>
   </div>
 </header>
@@ -155,7 +155,7 @@ if ("serviceWorker" in navigator) {
   <section class="notice">
     <span class="notice-icon">i</span>
     <div>
-      <b>LUB Participation Notice</b>
+      <b data-i18n="noticeTitle">LUB Participation Notice</b>
       <p>
         Real-money participation and payment processing
         are not enabled yet. They will only be activated
@@ -169,12 +169,12 @@ if ("serviceWorker" in navigator) {
 
     <div class="section-heading">
       <div>
-        <div class="eyebrow dark">LUB OPPORTUNITIES</div>
-        <h2>Live Competitions</h2>
-        <p>Explore current competition information.</p>
+        <div class="eyebrow dark" data-i18n="opportunities">LUB OPPORTUNITIES</div>
+        <h2 data-i18n="competitions">Live Competitions</h2>
+        <p data-i18n="understand">Explore current competition information.</p>
       </div>
 
-      <span class="section-pill live-status-pill"><span class="live-status-dot" aria-hidden="true"></span><span>LIVE</span><span class="live-status-am">አሁን በቀጥታ</span></span>
+      <span class="section-pill live-status-pill"><span class="live-status-dot" aria-hidden="true"></span><span data-i18n="live">LIVE</span><span class="live-status-am">አሁን በቀጥታ</span></span>
     </div>
 
     <div id="publicActiveCompetitionList">
@@ -188,24 +188,24 @@ if ("serviceWorker" in navigator) {
 
     <div class="section-heading">
       <div>
-        <div class="eyebrow dark">DISCOVER LUB</div>
-        <h2>Featured Products</h2>
-        <p>Discover products available in our catalogue.</p>
+        <div class="eyebrow dark" data-i18n="discover">DISCOVER LUB</div>
+        <h2 data-i18n="featured">Featured Products</h2>
+        <p data-i18n="catalogueDescription">Discover products available in our catalogue.</p>
       </div>
 
-      <span class="section-pill">LUB COLLECTION</span>
+      <span class="section-pill" data-i18n="collection">LUB COLLECTION</span>
     </div>
 
     <div class="filters">
-      <button class="filter active" data-filter="all">All</button>
-      <button class="filter" data-filter="phones">Phones</button>
-      <button class="filter" data-filter="electronics">Electronics</button>
-      <button class="filter" data-filter="home">Home</button>
+      <button class="filter active" data-filter="all" data-i18n="all">All</button>
+      <button class="filter" data-filter="phones" data-i18n="phones">Phones</button>
+      <button class="filter" data-filter="electronics" data-i18n="electronics">Electronics</button>
+      <button class="filter" data-filter="home" data-i18n="homeCategory">Home</button>
     </div>
 
     <div class="product-grid" id="productGrid">
 <div class="catalogue-message">
-  Loading available LUB products...
+  <span data-i18n="loadingProducts">Loading available LUB products...</span>
 </div>
       
     </div>
@@ -216,10 +216,10 @@ if ("serviceWorker" in navigator) {
 
     <div class="section-heading">
       <div>
-        <div class="eyebrow">SIMPLE & TRANSPARENT</div>
-        <h2>How LUB Works</h2>
+        <div class="eyebrow" data-i18n="simple">SIMPLE &amp; TRANSPARENT</div>
+        <h2 data-i18n="howWorks">How LUB Works</h2>
         <p style="color:#D8E1EC">
-          Understand the Lowest Unique Bid process.
+          <span data-i18n="understand">Understand the Lowest Unique Bid process.</span>
         </p>
       </div>
     </div>
@@ -229,14 +229,14 @@ if ("serviceWorker" in navigator) {
       <div class="step">
         <span>01</span>
         <div class="step-icon">♙</div>
-        <h3>Create Account</h3>
-        <p>Register and verify your LUB account.</p>
+        <h3 data-i18n="createAccount">Create Account</h3>
+        <p data-i18n="registerVerify">Register and verify your LUB account.</p>
       </div>
 
       <div class="step">
         <span>02</span>
         <div class="step-icon">＃</div>
-        <h3>Submit Your Bid</h3>
+        <h3 data-i18n="submitBid">Submit Your Bid</h3>
         <p data-i18n="step2desc">
   Choose a bid of at least 1 ETB, with up to 2 decimal places.
 </p>
@@ -245,8 +245,8 @@ if ("serviceWorker" in navigator) {
       <div class="step">
         <span>03</span>
         <div class="step-icon">🏆</div>
-        <h3>Check Results</h3>
-        <p>The lowest amount submitted exactly once wins.</p>
+        <h3 data-i18n="checkResults">Check Results</h3>
+        <p data-i18n="lowestWins">The lowest amount submitted exactly once wins.</p>
       </div>
 
     </div>
@@ -255,14 +255,14 @@ if ("serviceWorker" in navigator) {
   <!-- RESULTS -->
   <section class="results-section" id="winners">
 
-    <div class="eyebrow dark">TRANSPARENCY FIRST</div>
-    <h2>Competition Results</h2>
-    <p>Completed competition results will appear here.</p>
+    <div class="eyebrow dark" data-i18n="transparency">TRANSPARENCY FIRST</div>
+    <h2 data-i18n="competitionResults">Competition Results</h2>
+    <p data-i18n="completedResults">Completed competition results will appear here.</p>
 
     <div class="result-panel">
       <div class="result-lock">🏆</div>
-      <b>No completed results yet</b>
-      <span>Results will appear after completed competitions.</span>
+      <b data-i18n="noResults">No completed results yet</b>
+      <span data-i18n="resultsAfterCompletion">Results will appear after completed competitions.</span>
     </div>
 
   </section>
