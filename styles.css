@@ -3052,3 +3052,40 @@ body {
   #myAccount .folder-icon { width: 39px; height: 39px; flex-basis: 39px; }
   #myAccount .folder-content { padding: 3px 12px 15px; }
 }
+
+
+/* REGISTRATION FREE-BID BONUS */
+#myAccount .signup-bid-bonus {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 15px;
+  padding: 13px;
+  border: 1px solid #D5AC58;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #FFF8E8, #FFFFFF);
+  color: #102440;
+}
+#myAccount .bonus-icon {
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #F1E2BD;
+  font-size: 22px;
+}
+#myAccount .signup-bid-bonus p {
+  margin: 4px 0 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #475569;
+}
+#myAccount #signupBidBonusStatus.is-available {
+  color: #15803D;
+  font-weight: 800;
+}
+#myAccount #signupBidBonusStatus.is-used {
+  color: #64748B;
+}
