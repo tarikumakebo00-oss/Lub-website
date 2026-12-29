@@ -2975,3 +2975,80 @@ body {
     padding: 13px;
   }
 }
+
+
+/* MY ACCOUNT — FIVE COLOUR-CODED CLICK-TO-OPEN FOLDERS */
+#myAccount .dashboard-folders {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 13px;
+  margin: 24px 0;
+}
+#myAccount .account-folder {
+  --folder-color: #D5AC58;
+  --folder-soft: #FFF8E8;
+  overflow: hidden;
+  border: 1px solid var(--folder-color);
+  border-left: 6px solid var(--folder-color);
+  border-radius: 16px;
+  background: linear-gradient(135deg, #FFFFFF, var(--folder-soft));
+  box-shadow: 0 7px 19px rgba(16,36,64,.07);
+  transition: box-shadow .2s ease, transform .2s ease;
+}
+#myAccount .account-folder[open] {
+  box-shadow: 0 11px 25px rgba(16,36,64,.12);
+}
+#myAccount .account-folder summary {
+  min-height: 70px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  list-style: none;
+  cursor: pointer;
+  color: #102440;
+  font-size: 15px;
+  font-weight: 800;
+}
+#myAccount .account-folder summary::-webkit-details-marker { display: none; }
+#myAccount .folder-icon {
+  width: 43px;
+  height: 43px;
+  flex: 0 0 43px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: var(--folder-soft);
+  border: 1px solid var(--folder-color);
+  font-size: 21px;
+}
+#myAccount .folder-toggle {
+  margin-left: auto;
+  width: 29px;
+  height: 29px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #FFFFFF;
+  background: var(--folder-color);
+  font-size: 20px;
+  line-height: 1;
+}
+#myAccount .account-folder[open] .folder-toggle { font-size: 0; }
+#myAccount .account-folder[open] .folder-toggle::before { content: "−"; font-size: 21px; }
+#myAccount .folder-content {
+  padding: 4px 17px 18px;
+  border-top: 1px solid color-mix(in srgb, var(--folder-color) 35%, white);
+  color: #334155;
+}
+#myAccount .folder-content > p { margin: 12px 0; }
+#myAccount .profile-folder { --folder-color: #C18B2E; --folder-soft: #FFF7E5; }
+#myAccount .bids-folder { --folder-color: #2878C7; --folder-soft: #EAF4FF; }
+#myAccount .payments-folder { --folder-color: #15966B; --folder-soft: #E9FBF3; }
+#myAccount .results-folder { --folder-color: #8656C5; --folder-soft: #F4EDFF; }
+#myAccount .competitions-folder { --folder-color: #D46A35; --folder-soft: #FFF0E8; }
+@media (max-width: 600px) {
+  #myAccount .account-folder summary { min-height: 64px; padding: 10px 12px; font-size: 14px; }
+  #myAccount .folder-icon { width: 39px; height: 39px; flex-basis: 39px; }
+  #myAccount .folder-content { padding: 3px 12px 15px; }
+}
