@@ -2609,3 +2609,34 @@ body {
     padding: 18px;
   }
 }
+/* COMPACT HOW LUB WORKS TITLES */
+
+.how-section .section-heading h2 {
+  font-size: 23px !important;
+  line-height: 1.25;
+}
+
+.how-section .step > span {
+  font-size: 10px !important;
+  letter-spacing: 1px;
+}
+
+.how-section .step h3 {
+  font-size: 15px !important;
+  line-height: 1.3;
+}
+
+.how-section .step p {
+  font-size: 11px !important;
+  line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+  .how-section .section-heading h2 {
+    font-size: 20px !important;
+  }
+
+  .how-section .step h3 {
+    font-size: 14px !important;
+  }
+}
