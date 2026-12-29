@@ -2103,3 +2103,13 @@ body {
   left: 50% !important;
   transform: translate(-50%, -50%) !important;
 }
+/* CLEAN LUB CIRCULAR DESIGN */
+
+.hero-art .orbit-one {
+  display: none !important;
+}
+
+.hero-art .orbit-two {
+  border: 3px solid rgba(231,199,121,.85) !important;
+  box-shadow: 0 0 18px rgba(231,199,121,.3);
+}
