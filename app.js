@@ -533,7 +533,7 @@ async function loadMyCompetitionResults() {
     if (!container || !client || !userId) return;
     try {
       const { data, error } = await client.from("lub_notifications")
-        .select("id, notification_type, title, message, is_read, created_at")
+        .select("id, notification_type, title_en, title_am, message_en, message_am, is_read, created_at")
         .eq("user_id", userId).order("created_at", { ascending: false }).limit(60);
       if (error) throw error;
       const notifications = data || [];
@@ -555,8 +555,8 @@ async function loadMyCompetitionResults() {
           item.notification_type === "competition_ended" ? "⏱" : "🔔";
         return '<article class="lub-notification ' + (item.is_read ? "is-read" : "is-unread") + '">' +
           '<span class="notification-type-icon" aria-hidden="true">' + symbol + '</span>' +
-          '<div class="notification-copy"><strong>' + escapeHTML(item.title) + '</strong>' +
-          '<p>' + escapeHTML(item.message) + '</p>' +
+          '<div class="notification-copy"><strong>' + escapeHTML(am ? item.title_am : item.title_en) + '</strong>' +
+          '<p>' + escapeHTML(am ? item.message_am : item.message_en) + '</p>' +
           '<time datetime="' + escapeHTML(item.created_at) + '">' + escapeHTML(new Date(item.created_at).toLocaleString(am ? "am-ET" : "en-ET")) + '</time>' +
           (item.is_read ? "" : '<button type="button" class="mark-notification-read" data-notification-id="' + escapeHTML(item.id) + '">' + (am ? "እንደተነበበ ምልክት አድርግ" : "Mark as read") + '</button>') +
           '</div>' + (item.is_read ? "" : '<span class="notification-unread-dot" aria-label="Unread"></span>') + '</article>';
