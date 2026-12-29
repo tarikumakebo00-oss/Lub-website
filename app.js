@@ -1766,8 +1766,7 @@ const lubTranslations = {
     noRealMoney: "Real-money payments are not enabled.",
     close: "Close",
     languageEnglish: "English language selected.",
-    languageAmharic: "Amharic language selected."
-
+    languageAmharic: "Amharic language selected.",
     // Admin messages
     databaseUnavailable: "Database connection unavailable.",
     invalidCompetitionDetails: "Please check all competition details.",
