@@ -20,6 +20,7 @@
   let adminPaymentRecords = [];
   let resultSlideIndex = 0;
   let resultSlideTimer = null;
+  let notificationsChannel = null;
 
   function showResultSlide(index) {
     const slides = $("#winners .lub-result-card");
@@ -525,6 +526,69 @@ async function loadMyCompetitionResults() {
     }
   }
 
+  async function loadMyNotifications(userId) {
+    const container = $("#myNotificationsList");
+    const count = $("#notificationUnreadCount");
+    const client = db();
+    if (!container || !client || !userId) return;
+    try {
+      const { data, error } = await client.from("lub_notifications")
+        .select("id, notification_type, title, message, is_read, created_at")
+        .eq("user_id", userId).order("created_at", { ascending: false }).limit(60);
+      if (error) throw error;
+      const notifications = data || [];
+      const unread = notifications.filter(item => !item.is_read).length;
+      if (count) {
+        count.textContent = unread > 99 ? "99+" : String(unread);
+        count.classList.toggle("has-unread", unread > 0);
+      }
+      if (!notifications.length) {
+        container.innerHTML = '<p class="notification-empty">' + (document.documentElement.lang === "am" ? "እስካሁን ማሳወቂያ የለም።" : "You have no notifications yet.") + '</p>';
+        return;
+      }
+      const am = document.documentElement.lang === "am";
+      container.innerHTML = notifications.map(item => {
+        const symbol = item.notification_type === "bid_unique" ? "✓" :
+          item.notification_type === "bid_not_unique" ? "↔" :
+          item.notification_type === "payment_confirmed" ? "💳" :
+          item.notification_type === "winner" ? "🏆" :
+          item.notification_type === "competition_ended" ? "⏱" : "🔔";
+        return '<article class="lub-notification ' + (item.is_read ? "is-read" : "is-unread") + '">' +
+          '<span class="notification-type-icon" aria-hidden="true">' + symbol + '</span>' +
+          '<div class="notification-copy"><strong>' + escapeHTML(item.title) + '</strong>' +
+          '<p>' + escapeHTML(item.message) + '</p>' +
+          '<time datetime="' + escapeHTML(item.created_at) + '">' + escapeHTML(new Date(item.created_at).toLocaleString(am ? "am-ET" : "en-ET")) + '</time>' +
+          (item.is_read ? "" : '<button type="button" class="mark-notification-read" data-notification-id="' + escapeHTML(item.id) + '">' + (am ? "እንደተነበበ ምልክት አድርግ" : "Mark as read") + '</button>') +
+          '</div>' + (item.is_read ? "" : '<span class="notification-unread-dot" aria-label="Unread"></span>') + '</article>';
+      }).join("");
+    } catch (error) {
+      console.error("LUB notifications error:", error);
+      container.innerHTML = '<p class="notification-empty">' + (document.documentElement.lang === "am" ? "ማሳወቂያዎችን መጫን አልተቻለም።" : "Notifications are not available yet. Please refresh.") + '</p>';
+    }
+  }
+
+  async function markLubNotificationRead(notificationId) {
+    const client = db();
+    if (!client || !notificationId) return;
+    const { error } = await client.from("lub_notifications").update({ is_read: true }).eq("id", notificationId);
+    if (error) {
+      console.error("Mark notification read error:", error);
+      showToast(document.documentElement.lang === "am" ? "ማሳወቂያውን ማዘመን አልተቻለም።" : "Could not update notification.");
+      return;
+    }
+    const { data } = await client.auth.getUser();
+    if (data && data.user) await loadMyNotifications(data.user.id);
+  }
+
+  function subscribeLubNotifications(userId) {
+    const client = db();
+    if (!client || !userId) return;
+    if (notificationsChannel) client.removeChannel(notificationsChannel);
+    notificationsChannel = client.channel("lub-notifications-" + userId)
+      .on("postgres_changes", { event: "*", schema: "public", table: "lub_notifications", filter: "user_id=eq." + userId }, () => loadMyNotifications(userId))
+      .subscribe();
+  }
+
   // =========================================
   // ACCOUNT DASHBOARD
   // =========================================
@@ -558,6 +622,8 @@ loadMyBids(user.id);
 loadMyPaymentHistory(user.id);
 loadMyCompetitionResults();
 loadMySignupBidBonus();
+loadMyNotifications(user.id);
+subscribeLubNotifications(user.id);
     if ($("#accountPhone")) {
       $("#accountPhone").textContent = phone;
     }
@@ -581,6 +647,7 @@ loadMySignupBidBonus();
       return;
     }
 
+    if (notificationsChannel) { client.removeChannel(notificationsChannel); notificationsChannel = null; }
     await updateAccountDashboard(null);
     showToast("You have been logged out.");
   }
@@ -3601,6 +3668,21 @@ async function loadAdminPayments() {
 
   function initializeEventListeners() {
     console.log("LUB EVENT LISTENERS INITIALIZED");
+
+    $("#notificationsFolder")?.addEventListener("toggle", async event => {
+      if (!event.target.open) return;
+      const result = await db()?.auth.getUser();
+      if (result?.data?.user) await loadMyNotifications(result.data.user.id);
+    });
+    $("#refreshNotificationsBtn")?.addEventListener("click", async event => {
+      event.preventDefault();
+      const result = await db()?.auth.getUser();
+      if (result?.data?.user) await loadMyNotifications(result.data.user.id);
+    });
+    $("#myNotificationsList")?.addEventListener("click", event => {
+      const button = event.target.closest(".mark-notification-read");
+      if (button) markLubNotificationRead(button.dataset.notificationId);
+    });
 
     // =========================================
     // AUTHENTICATION FORM
