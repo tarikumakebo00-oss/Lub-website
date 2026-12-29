@@ -2778,3 +2778,37 @@ body {
   0%, 100% { opacity: 1; transform: scale(1); }
   50% { opacity: 0.25; transform: scale(0.72); }
 }
+
+
+/* FINAL COMPACT TYPOGRAPHY — HOW LUB WORKS */
+#how.how-section .section-heading h2 {
+  font-size: 19px !important;
+  line-height: 1.2 !important;
+  margin-bottom: 5px !important;
+}
+#how.how-section .section-heading .eyebrow {
+  font-size: 9px !important;
+  letter-spacing: 1.4px !important;
+}
+#how.how-section .section-heading p {
+  font-size: 11px !important;
+  line-height: 1.4 !important;
+  margin-top: 4px !important;
+}
+#how.how-section .steps .step > span {
+  font-size: 9px !important;
+}
+#how.how-section .steps .step h3 {
+  font-size: 13px !important;
+  line-height: 1.25 !important;
+  margin: 7px 0 4px !important;
+}
+#how.how-section .steps .step p {
+  font-size: 10px !important;
+  line-height: 1.4 !important;
+}
+@media (max-width: 600px) {
+  #how.how-section .section-heading h2 { font-size: 17px !important; }
+  #how.how-section .steps .step h3 { font-size: 12px !important; }
+  #how.how-section .steps .step p { font-size: 10px !important; }
+}
