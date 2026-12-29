@@ -1862,3 +1862,14 @@ body {
   color: #A77B25;
   font-weight: 800;
 }
+/* FIX: LUB TROPHY SLOGAN COLORS */
+
+.hero-art h2,
+.hero-art h2 span {
+  color: #F4F6FA !important;
+}
+
+.hero-art h2 em {
+  color: #E7C779 !important;
+  font-style: normal;
+}
