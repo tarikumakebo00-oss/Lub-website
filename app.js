@@ -1898,6 +1898,7 @@ const lubTranslations = {
     activeCompetitions: "Active Competitions",
     exploreAvailable: "Explore available competitions.",
     logout: "Log Out",
+    promotionsTitle:"LUB Promotions", promotionsSubtitle:"Gifts, giveaways and special rewards.", promotionManagement:"Promotion Management", promotionManagementDesc:"Manage homepage promotions, gifts and rewards.", managePromotions:"Manage Promotions", promotionBoard:"Promotion Board", promotionBoardDesc:"Create, schedule and publish homepage offers.",
     management: "LUB MANAGEMENT",
     adminDashboard: "Admin Dashboard",
     manageOperations: "Manage LUB products, competitions and operations.",
@@ -2313,7 +2314,8 @@ const lubTranslations = {
     productDeleted: "ምርቱ በተሳካ ሁኔታ ተሰርዟል።",
     deleteProductError: "ምርቱን መሰረዝ አልተቻለም፦ ",
 
-    loadingPublishedProducts: "የታተሙ ምርቶች በመጫን ላይ...",
+        promotionsTitle:"የLUB ማስተዋወቂያዎች", promotionsSubtitle:"ስጦታዎች፣ ማበረታቻዎች እና ልዩ ሽልማቶች።", promotionManagement:"የማስተዋወቂያ አስተዳደር", promotionManagementDesc:"የመነሻ ገጽ ማስተዋወቂያዎችን ያስተዳድሩ።", managePromotions:"ማስተዋወቂያዎችን ያስተዳድሩ", promotionBoard:"የማስተዋወቂያ ሰሌዳ", promotionBoardDesc:"ማስተዋወቂያዎችን ይፍጠሩ፣ ጊዜ ይመድቡ እና ያትሙ።",
+loadingPublishedProducts: "የታተሙ ምርቶች በመጫን ላይ...",
     choosePublishedProduct: "የታተመ ምርት ይምረጡ",
     publishedProductsLoadError: "የታተሙ ምርቶችን መጫን አልተቻለም።",
     noCompetitionsFound: "ምንም ውድድር አልተገኘም።",
@@ -2465,6 +2467,11 @@ function handleLanguageChange() {
   ));
 }
 // =========================================
+    $("#adminPromotionForm")?.addEventListener("submit",saveAdminPromotion);
+    $("#adminPromotionsBtn")?.addEventListener("click",async()=>{const m=$("#adminPromotionManager");const open=m.style.display==="none"||getComputedStyle(m).display==="none";m.style.display=open?"block":"none";if(open)await loadAdminPromotions();});
+    $("#refreshPromotionsBtn")?.addEventListener("click",loadAdminPromotions);
+    $("#cancelPromotionEdit")?.addEventListener("click",()=>{$("#adminPromotionForm").reset();$("#adminPromotionId").value="";});
+    $("#adminPromotionsList")?.addEventListener("click",e=>{const x=e.target.closest(".edit-admin-promotion"),p=e.target.closest(".pause-admin-promotion"),b=e.target.closest(".publish-admin-promotion"),d=e.target.closest(".delete-admin-promotion");if(x)editAdminPromotion(x.dataset.id);else if(p)setAdminPromotionStatus(p.dataset.id,"paused");else if(b)setAdminPromotionStatus(b.dataset.id,"published");else if(d)deleteAdminPromotion(d.dataset.id);});
 // ADMIN PRODUCT MANAGEMENT FUNCTIONS
 // =========================================
 // =========================================
@@ -3156,6 +3163,17 @@ async function deleteAdminProduct(id) {
 }
 
 // =========================================
+
+// LUB PROMOTION BOARD
+function promoDate(v){if(!v)return null;const d=new Date(v);return isNaN(d)?null:d.toISOString();}
+function promoDateText(v){return v?new Date(v).toLocaleString():"";}
+async function loadAdminPromotions(){const l=$("#adminPromotionsList"),c=db();if(!l||!c)return;l.textContent="Loading promotions...";try{const {data,error}=await c.from("lub_promotions").select("*").order("created_at",{ascending:false});if(error)throw error;if(!data?.length){l.textContent="No promotions yet.";return;}l.innerHTML=data.map(p=>'<article class="admin-promotion-item">'+(p.image_url?'<img src="'+escapeHTML(p.image_url)+'" alt="">':'<div class="admin-promotion-placeholder">LUB</div>')+'<div><b>'+escapeHTML(p.title_en)+'</b><p>'+escapeHTML(p.description_en||"")+'</p><small>'+escapeHTML(p.status)+' · '+Number(p.free_bid_quantity||0)+' free bids · '+escapeHTML(promoDateText(p.starts_at))+'</small><div class="admin-promotion-item-actions"><button class="edit-admin-promotion" data-id="'+p.id+'">Edit</button>'+(p.status==="published"?'<button class="pause-admin-promotion" data-id="'+p.id+'">Pause</button>':'<button class="publish-admin-promotion" data-id="'+p.id+'">Publish</button>')+'<button class="delete-admin-promotion" data-id="'+p.id+'">Delete</button></div></div></article>').join("");}catch(e){l.textContent="Promotions unavailable: "+e.message;}}
+async function saveAdminPromotion(e){e.preventDefault();const c=db(),id=$("#adminPromotionId").value,s=promoDate($("#adminPromotionStart").value),z=promoDate($("#adminPromotionEnd").value);const row={title_en:$("#adminPromotionTitleEn").value.trim(),title_am:$("#adminPromotionTitleAm").value.trim()||null,description_en:$("#adminPromotionDescriptionEn").value.trim(),description_am:$("#adminPromotionDescriptionAm").value.trim()||null,image_url:$("#adminPromotionImage").value.trim()||null,promotion_type:$("#adminPromotionType").value,free_bid_quantity:Number($("#adminPromotionFreeBids").value||0),free_bid_expiry_days:Number($("#adminPromotionExpiry").value||0),eligible_audience:$("#adminPromotionAudience").value.trim()||null,starts_at:s,ends_at:z,status:$("#adminPromotionStatus").value};if(!row.title_en||!row.description_en||(s&&z&&new Date(z)<=new Date(s)))return showToast("Check title, description and dates.");try{const q=id?await c.from("lub_promotions").update(row).eq("id",id):await c.from("lub_promotions").insert(row);if(q.error)throw q.error;$("#adminPromotionForm").reset();$("#adminPromotionId").value="";await loadAdminPromotions();await loadPublicPromotions();showToast("Promotion saved.");}catch(x){showToast("Promotion save failed: "+x.message);}}
+async function editAdminPromotion(id){const {data,error}=await db().from("lub_promotions").select("*").eq("id",id).single();if(error||!data)return;const v={adminPromotionId:data.id,adminPromotionTitleEn:data.title_en,adminPromotionTitleAm:data.title_am,adminPromotionDescriptionEn:data.description_en,adminPromotionDescriptionAm:data.description_am,adminPromotionImage:data.image_url,adminPromotionType:data.promotion_type,adminPromotionFreeBids:data.free_bid_quantity,adminPromotionExpiry:data.free_bid_expiry_days,adminPromotionAudience:data.eligible_audience,adminPromotionStart:data.starts_at?new Date(data.starts_at).toISOString().slice(0,16):"",adminPromotionEnd:data.ends_at?new Date(data.ends_at).toISOString().slice(0,16):"",adminPromotionStatus:data.status};Object.entries(v).forEach(([k,x])=>{if($("#"+k))$("#"+k).value=x??"";});}
+async function setAdminPromotionStatus(id,status){const {error}=await db().from("lub_promotions").update({status}).eq("id",id);if(error)return showToast(error.message);await loadAdminPromotions();await loadPublicPromotions();}
+async function deleteAdminPromotion(id){if(!confirm("Delete this promotion?"))return;const {error}=await db().from("lub_promotions").delete().eq("id",id);if(error)return showToast(error.message);await loadAdminPromotions();await loadPublicPromotions();}
+async function loadPublicPromotions(){const s=$("#publicPromotions"),l=$("#publicPromotionList"),c=db();if(!s||!l||!c)return;try{const n=new Date().toISOString(),{data,error}=await c.from("lub_promotions").select("id,title_en,title_am,description_en,description_am,image_url,promotion_type,free_bid_quantity,ends_at").eq("status","published").or("starts_at.is.null,starts_at.lte."+n).or("ends_at.is.null,ends_at.gt."+n).order("created_at",{ascending:false});if(error)throw error;if(!data?.length){s.style.display="none";return;}const am=document.documentElement.lang==="am";l.innerHTML=data.map(p=>'<article class="lub-promotion-card">'+(p.image_url?'<img src="'+escapeHTML(p.image_url)+'" alt="">':'<div class="lub-promotion-art">🎁</div>')+'<div class="lub-promotion-content"><span>'+escapeHTML(p.promotion_type.replaceAll("_"," "))+'</span><h3>'+escapeHTML(am?(p.title_am||p.title_en):p.title_en)+'</h3><p>'+escapeHTML(am?(p.description_am||p.description_en):p.description_en)+'</p>'+(p.free_bid_quantity?'<strong>'+Number(p.free_bid_quantity)+' free bids</strong>':'')+(p.ends_at?'<small>Ends: '+escapeHTML(promoDateText(p.ends_at))+'</small>':'')+'</div></article>').join("");s.style.display="block";}catch(e){console.error(e);s.style.display="none";}}
+
 // ADMIN BID MONITORING
 // =========================================
 
@@ -4384,6 +4402,7 @@ async function loadAdminPayments() {
     );
 
     await loadPublicCompetitionResults();
+    await loadPublicPromotions();
 
     startCountdowns();
   }
