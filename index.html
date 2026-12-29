@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="styles.css?v=64">
+  <link rel="stylesheet" href="styles.css?v=65">
   <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
@@ -330,71 +330,47 @@ if ("serviceWorker" in navigator) {
 <section class="account-section" id="myAccount" style="display:none">
 
   <div class="eyebrow dark" data-i18n="dashboard">MY LUB DASHBOARD</div>
-
   <h2 data-i18n="welcomeLUB">Welcome to LUB</h2>
   <p data-i18n="manageAccount">Manage your personal account and activities.</p>
 
-  <div class="account-card profile-card">
-    <h3><span class="dashboard-icon" aria-hidden="true">👤</span><span data-i18n="profile">Personal Profile</span></h3>
+  <div class="dashboard-folders">
 
-    <p><strong data-i18n="fullName">Full name:</strong>
-      <span id="accountName">—</span>
-    </p>
+    <details class="account-folder profile-folder">
+      <summary><span class="folder-icon" aria-hidden="true">👤</span><span data-i18n="profile">Personal Profile</span><span class="folder-toggle" aria-hidden="true">＋</span></summary>
+      <div class="folder-content">
+        <p><strong data-i18n="fullName">Full name:</strong> <span id="accountName">—</span></p>
+        <p><strong data-i18n="phoneNumber">Phone number:</strong> <span id="accountPhone">—</span></p>
+        <p><strong data-i18n="accountStatus">Account status:</strong> <span id="accountStatus" data-i18n="registered">Registered</span></p>
+        <p><strong data-i18n="myWins">My wins:</strong> <span id="myWins">0</span></p>
+      </div>
+    </details>
 
-    <p><strong data-i18n="phoneNumber">Phone number:</strong>
-      <span id="accountPhone">—</span>
-    </p>
+    <details class="account-folder bids-folder">
+      <summary><span class="folder-icon" aria-hidden="true">🎯</span><span data-i18n="myBids">My Bids</span><span class="folder-toggle" aria-hidden="true">＋</span></summary>
+      <div class="folder-content" id="myBidsList"><p>Loading your bids...</p></div>
+    </details>
 
-    <p><strong data-i18n="accountStatus">Account status:</strong>
-      <span id="accountStatus" data-i18n="registered">Registered</span>
-    </p>
+    <details class="account-folder payments-folder">
+      <summary><span class="folder-icon" aria-hidden="true">💳</span><span data-i18n="paymentHistory">Payment History</span><span class="folder-toggle" aria-hidden="true">＋</span></summary>
+      <div class="folder-content" id="myPaymentHistory"><p>Loading payment history...</p></div>
+    </details>
 
-    <p><strong data-i18n="myWins">My wins:</strong>
-      <span id="myWins">0</span>
-    </p>
+    <details class="account-folder results-folder">
+      <summary><span class="folder-icon" aria-hidden="true">🏆</span><span data-i18n="competitionResults">Competition Results</span><span class="folder-toggle" aria-hidden="true">＋</span></summary>
+      <div class="folder-content" id="myCompetitionResults"><p>Loading competition results...</p></div>
+    </details>
+
+    <details class="account-folder competitions-folder">
+      <summary><span class="folder-icon" aria-hidden="true">⚡</span><span data-i18n="activeCompetitions">Active Competitions</span><span class="folder-toggle" aria-hidden="true">＋</span></summary>
+      <div class="folder-content">
+        <p data-i18n="exploreAvailable">Explore available competitions.</p>
+        <div id="activeCompetitionList"><p>Loading competitions...</p></div>
+      </div>
+    </details>
+
   </div>
 
-  <div class="account-card activities-card">
-    <h3><span class="dashboard-icon" aria-hidden="true">📊</span><span data-i18n="activities">My Activities</span></h3>
-
-    <div class="my-activities-dashboard">
-
-      <div class="activity-item bids-activity">
-        <h4><span class="activity-icon" aria-hidden="true">🎯</span><span data-i18n="myBids">My Bids</span></h4>
-        <div id="myBidsList">
-          <p>Loading your bids...</p>
-        </div>
-      </div>
-
-      <div class="activity-item payments-activity">
-        <h4><span class="activity-icon" aria-hidden="true">💳</span><span data-i18n="paymentHistory">Payment History</span></h4>
-        <div id="myPaymentHistory">
-          <p>Loading payment history...</p>
-        </div>
-      </div>
-
-      <div class="activity-item results-activity">
-        <h4><span class="activity-icon" aria-hidden="true">🏆</span><span data-i18n="competitionResults">Competition Results</span></h4>
-        <div id="myCompetitionResults">
-          <p>Loading competition results...</p>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <div class="account-card active-competitions-card" id="activeCompetitions">
-    <h3><span class="dashboard-icon" aria-hidden="true">⚡</span><span data-i18n="activeCompetitions">Active Competitions</span></h3>
-    <p data-i18n="exploreAvailable">Explore available competitions.</p>
-
-    <div id="activeCompetitionList">
-      <p>Loading competitions...</p>
-    </div>
-  </div>
-
-  <button class="outline-btn" id="logoutBtn" type="button" data-i18n="logout">
-    Log Out
-  </button>
+  <button class="outline-btn" id="logoutBtn" type="button" data-i18n="logout">Log Out</button>
 
 </section>
 
