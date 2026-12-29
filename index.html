@@ -164,7 +164,8 @@ if ("serviceWorker" in navigator) {
     </div>
   </section>
 
-  <!-- ACTIVE COMPETITIONS -->
+  <section class="lub-promotions-section" id="publicPromotions" style="display:none"><div class="section-heading"><div><div class="eyebrow dark">SPECIAL OFFERS</div><h2 data-i18n="promotionsTitle">LUB Promotions</h2><p data-i18n="promotionsSubtitle">Gifts, giveaways and special rewards.</p></div><span class="section-pill">LIMITED OFFERS</span></div><div id="publicPromotionList" class="lub-promotion-grid"></div></section>
+<!-- ACTIVE COMPETITIONS -->
   <section class="section" id="publicCompetitions">
 
     <div class="section-heading">
@@ -410,7 +411,17 @@ if ("serviceWorker" in navigator) {
     <p><strong data-i18n="access">Access:</strong> <span id="adminAccessStatus" data-i18n="verifying">Verifying...</span></p>
   </div>
 
-  <div class="account-card">
+  <div class="account-card"><h3 data-i18n="promotionManagement">Promotion Management</h3><p data-i18n="promotionManagementDesc">Manage homepage promotions, gifts and rewards.</p><button class="gold-btn" id="adminPromotionsBtn" type="button" data-i18n="managePromotions">Manage Promotions</button></div>
+<div class="account-card" id="adminPromotionManager" style="display:none"><h3 data-i18n="promotionBoard">Promotion Board</h3><p data-i18n="promotionBoardDesc">Create, schedule and publish homepage offers.</p><button class="outline-btn" id="refreshPromotionsBtn" type="button">Refresh</button>
+<form id="adminPromotionForm" class="admin-promotion-form"><input type="hidden" id="adminPromotionId">
+<label>Title (English)<input id="adminPromotionTitleEn" maxlength="120" required></label><label>Title (Amharic)<input id="adminPromotionTitleAm" maxlength="120"></label>
+<label>Description (English)<textarea id="adminPromotionDescriptionEn" required></textarea></label><label>Description (Amharic)<textarea id="adminPromotionDescriptionAm"></textarea></label>
+<label>Banner Image URL<input id="adminPromotionImage" type="url"></label><label>Promotion Type<select id="adminPromotionType"><option value="announcement">Announcement</option><option value="giveaway">Gift / Giveaway</option><option value="free_bids">Free Bids</option><option value="reward">Reward</option></select></label>
+<label>Free Bid Quantity<input id="adminPromotionFreeBids" type="number" min="0" max="100000" value="0"></label><label>Free Bid Expiry (days)<input id="adminPromotionExpiry" type="number" min="0" max="3650" value="0"></label>
+<label>Eligible Users / Audience<input id="adminPromotionAudience" maxlength="250"></label><label>Start Date and Time<input id="adminPromotionStart" type="datetime-local"></label><label>End Date and Time<input id="adminPromotionEnd" type="datetime-local"></label>
+<label>Status<select id="adminPromotionStatus"><option value="draft">Draft</option><option value="published">Published</option><option value="paused">Paused</option></select></label>
+<div class="admin-promotion-actions"><button class="gold-btn" type="submit">Save Promotion</button><button class="outline-btn" id="cancelPromotionEdit" type="button">Cancel</button></div></form><div id="adminPromotionsList">Loading promotions...</div></div>
+<div class="account-card">
     <h3 data-i18n="productManagement">Product Management</h3>
     <p data-i18n="createProducts">Create and manage products for future competitions.</p>
     <button class="gold-btn" id="adminProductsBtn" type="button">
