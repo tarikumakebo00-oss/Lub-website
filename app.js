@@ -2042,8 +2042,7 @@ const lubTranslations = {
     noRealMoney: "በእውነተኛ ገንዘብ ክፍያ ገና አልተከፈተም።",
     close: "ዝጋ",
     languageEnglish: "የእንግሊዝኛ ቋንቋ ተመርጧል።",
-    languageAmharic: "የአማርኛ ቋንቋ ተመርጧል።"
-
+    languageAmharic: "የአማርኛ ቋንቋ ተመርጧል።",
     // Admin messages
     databaseUnavailable: "የዳታቤዝ ግንኙነት አይገኝም።",
     invalidCompetitionDetails: "እባክዎ ሁሉንም የውድድር መረጃዎች ያረጋግጡ።",
