@@ -2492,6 +2492,7 @@ if (!result.data) {
   }
 }
 
+
 async function saveAdminProduct() {
   const client = db();
 
@@ -2508,7 +2509,7 @@ async function saveAdminProduct() {
   const status = $("#adminProductStatus")?.value;
 
   if (!name || !description || !Number.isFinite(estimatedValue) || estimatedValue <= 0) {
-    alert("Please enter valid product information.");
+    alert(lubT("invalidProductInfo"));
     return;
   }
 
@@ -2536,7 +2537,7 @@ async function saveAdminProduct() {
 
     if (result.error) {
       console.error("Product save error:", result.error);
-      alert("Unable to save product: " + result.error.message);
+      alert(lubT("saveProductError") + result.error.message);
       return;
     }
 
@@ -2546,15 +2547,20 @@ async function saveAdminProduct() {
       $("#adminProductId").value = "";
     }
 
-    alert(productId ? "Product updated successfully." : "Product added successfully.");
+    alert(
+      productId
+        ? lubT("productUpdated")
+        : lubT("productAdded")
+    );
 
     await loadAdminProducts();
 
   } catch (error) {
     console.error("Product save error:", error);
-    alert("An unexpected error occurred while saving the product.");
+    alert(lubT("unexpectedProductError"));
   }
 }
+
 
 async function loadAdminProducts() {
   const client = db();
@@ -2562,7 +2568,7 @@ async function loadAdminProducts() {
 
   if (!client || !list) return;
 
-  list.innerHTML = "<p>Loading products...</p>";
+  list.innerHTML = `<p>${lubT("loadingProducts")}</p>`;
 
   try {
     const { data: products, error } = await client
@@ -2573,7 +2579,7 @@ async function loadAdminProducts() {
     if (error) throw error;
 
     if (!products || products.length === 0) {
-      list.innerHTML = "<p>No products found.</p>";
+      list.innerHTML = `<p>${lubT("noProductsFound")}</p>`;
       return;
     }
 
@@ -2596,55 +2602,56 @@ async function loadAdminProducts() {
 
       return `
         <div class="admin-product-item">
-${product.image_url ? `
-  <img
-    src="${escapeHTML(product.image_url)}"
-    alt="${escapeHTML(product.name || "Product")}"
-    class="admin-product-image"
-  >
-` : ""}
+          ${product.image_url ? `
+            <img
+              src="${escapeHTML(product.image_url)}"
+              alt="${escapeHTML(product.name || lubT("unknown"))}"
+              class="admin-product-image"
+            >
+          ` : ""}
+
           <h4>${escapeHTML(product.name || "")}</h4>
 
           <p>${escapeHTML(product.description || "")}</p>
 
-          <p>Estimated Value:
+          <p>${lubT("estimatedValue")}
             ${formatETB(product.estimated_value)}
           </p>
 
-          <p>Status:
+          <p>${lubT("status")}
             ${escapeHTML(product.status || "")}
           </p>
 
           <div class="linked-competitions">
-            <strong>Linked Competitions (${linked.length})</strong>
+            <strong>${lubT("linkedCompetitions")} (${linked.length})</strong>
 
             ${
               linked.length
                 ? linked.map(competition => `
                     <p>
-                      Competition #${escapeHTML(competition.id)}:
-                      ${escapeHTML(competition.title || "Untitled")}
+                      ${lubT("competitionNumber")}${escapeHTML(competition.id)}:
+                      ${escapeHTML(competition.title || lubT("untitled"))}
                       — <span class="competition-status status-${escapeHTML(
-  String(competition.status || "unknown").toLowerCase()
-)}">
-  ${escapeHTML(competition.status || "Unknown")}
-</span>
+                        String(competition.status || "unknown").toLowerCase()
+                      )}">
+                        ${escapeHTML(competition.status || lubT("unknown"))}
+                      </span>
                     </p>
                   `).join("")
-                : "<p>No linked competitions.</p>"
+                : `<p>${lubT("noLinkedCompetitions")}</p>`
             }
           </div>
 
           <button type="button"
             class="edit-admin-product"
             data-id="${escapeHTML(product.id)}">
-            Edit
+            ${lubT("edit")}
           </button>
 
           <button type="button"
             class="delete-admin-product"
             data-id="${escapeHTML(product.id)}">
-            Delete
+            ${lubT("delete")}
           </button>
         </div>
       `;
@@ -2653,30 +2660,29 @@ ${product.image_url ? `
   } catch (error) {
     console.error("Admin product loading error:", error);
     list.innerHTML =
-      "<p>Unable to load products. Check admin permissions.</p>";
+      `<p>${lubT("unableLoadProducts")}</p>`;
   }
 }
+
+
 
 async function finalizeAdminCompetition(id) {
   const client = db();
 
   if (!client || !id) {
-    showToast("Database connection unavailable.");
+    showToast(lubT("databaseUnavailable"));
     return;
   }
 
   const competitionId = Number(id);
 
   if (!Number.isSafeInteger(competitionId) || competitionId <= 0) {
-    showToast("Invalid competition ID.");
+    showToast(lubT("invalidCompetitionId"));
     return;
   }
 
   const confirmed = confirm(
-    "Finalize this competition?\n\n" +
-    "The database will check payment verification and " +
-    "calculate the winning bid.\n\n" +
-    "This action cannot be undone."
+    lubT("confirmFinalize")
   );
 
   if (!confirmed) return;
@@ -2694,20 +2700,18 @@ async function finalizeAdminCompetition(id) {
     const result = Array.isArray(data) ? data[0] : data;
 
     if (!result) {
-      throw new Error("No finalization result was returned.");
+      throw new Error(lubT("noFinalizationResult"));
     }
 
     if (result.result_status === "WINNER_FOUND") {
       showToast(
-        "Competition finalized. Winning bid: " +
+        lubT("winningBid") +
         formatETB(result.winning_amount)
       );
     } else if (result.result_status === "NO_WINNER") {
-      showToast(
-        "Competition finalized. No qualifying unique bid was found."
-      );
+      showToast(lubT("noQualifyingBid"));
     } else {
-      showToast("Competition finalized. Please review the result.");
+      showToast(lubT("reviewCompetitionResult"));
     }
 
     await loadAdminCompetitions();
@@ -2716,11 +2720,15 @@ async function finalizeAdminCompetition(id) {
     console.error("Competition finalization error:", error);
 
     showToast(
-      "Could not finalize competition: " +
-      (error.message || "Unknown error")
+      lubT("finalizeError") +
+      (error.message || lubT("unknown"))
     );
   }
 }
+
+// =========================================
+// EDIT ADMIN COMPETITION
+// =========================================
 
 // =========================================
 // EDIT ADMIN COMPETITION
@@ -2729,7 +2737,7 @@ async function editAdminCompetition(id) {
   const client = db();
 
   if (!client || !id) {
-    showToast("Database connection unavailable.");
+    showToast(lubT("databaseUnavailable"));
     return;
   }
 
@@ -2773,7 +2781,7 @@ async function editAdminCompetition(id) {
 
     $("#adminCompetitionManager").style.display = "block";
 
-    showToast("Competition loaded for editing.");
+    showToast(lubT("competitionLoaded"));
 
     $("#adminCompetitionForm")?.scrollIntoView({
       behavior: "smooth",
@@ -2783,20 +2791,20 @@ async function editAdminCompetition(id) {
   } catch (error) {
     console.error("Edit competition error:", error);
     showToast(
-      "Unable to load competition: " + error.message
+      lubT("loadCompetitionError") + error.message
     );
   }
 }
 
-
 // =========================================
 // PUBLISH ADMIN COMPETITION
 // =========================================
+
 async function publishAdminCompetition(id) {
   const client = db();
 
   if (!client || !id) {
-    showToast("Database connection unavailable.");
+    showToast(lubT("databaseUnavailable"));
     return;
   }
 
@@ -2806,13 +2814,12 @@ async function publishAdminCompetition(id) {
     !Number.isSafeInteger(competitionId) ||
     competitionId <= 0
   ) {
-    showToast("Invalid competition ID.");
+    showToast(lubT("invalidCompetitionId"));
     return;
   }
 
   const confirmed = confirm(
-    "Publish this competition?\n\n" +
-    "It will become visible as an active competition."
+    lubT("confirmPublish")
   );
 
   if (!confirmed) return;
@@ -2830,59 +2837,29 @@ async function publishAdminCompetition(id) {
 
     if (!data) {
       throw new Error(
-        "Competition was not published. Check its current status."
+        lubT("competitionNotPublished")
       );
     }
 
-    showToast("Competition published successfully.");
+    showToast(lubT("competitionPublished"));
 
     await loadAdminCompetitions();
 
   } catch (error) {
     console.error("Publish competition error:", error);
     showToast(
-      "Could not publish competition: " + error.message
+      lubT("publishCompetitionError") + error.message
     );
   }
 }
 
-async function editAdminProduct(id) {
-  const client = db();
-
-  if (!client || !id) return;
-
-  try {
-    const { data, error } = await client
-      .from("products")
-      .select("*")
-      .eq("id", id)
-      .single();
-
-    if (error) throw error;
-
-    $("#adminProductId").value = data.id;
-    $("#adminProductName").value = data.name || "";
-    $("#adminProductDescription").value = data.description || "";
-    $("#adminProductImage").value = data.image_url || "";
-    $("#adminProductValue").value = data.estimated_value || "";
-    $("#adminProductStatus").value = data.status || "draft";
-
-    $("#adminProductManager").style.display = "block";
-
-    showToast("Product loaded for editing.");
-
-  } catch (error) {
-    console.error("Edit product error:", error);
-    showToast("Unable to load product for editing.");
-  }
-}
 async function deleteAdminProduct(id) {
   const client = db();
 
   if (!client || !id) return;
 
   const confirmed = confirm(
-    "Are you sure you want to delete this product?"
+    lubT("confirmDeleteProduct")
   );
 
   if (!confirmed) return;
@@ -2898,34 +2875,37 @@ async function deleteAdminProduct(id) {
 
     if (competitions && competitions.length > 0) {
       const competitionIds = competitions
-  .map(item => item.id)
-  .join(", ");
+        .map(item => item.id)
+        .join(", ");
 
-showToast(
-  "Cannot delete this product. It is linked to competition(s): " +
-  competitionIds
-);
-return;
-}
+      showToast(
+        lubT("productLinkedError") + competitionIds
+      );
+      return;
+    }
 
-const { error } = await client
+    const { error } = await client
       .from("products")
       .delete()
       .eq("id", id);
 
     if (error) throw error;
 
-    showToast("Product deleted successfully.");
+    showToast(lubT("productDeleted"));
     await loadAdminProducts();
 
   } catch (error) {
     console.error("Product deletion error:", error);
-    showToast("Unable to delete product: " + error.message);
+    showToast(
+      lubT("deleteProductError") + error.message
+    );
   }
 }
+
 // =========================================
 // ADMIN BID MONITORING
 // =========================================
+
 
 
 async function loadAdminBids() {
@@ -2934,32 +2914,26 @@ async function loadAdminBids() {
 
   if (!client || !list) return;
 
-  list.innerHTML = "<p>Loading all submitted bids...</p>";
+  list.innerHTML = `<p>${lubT("loadingBids")}</p>`;
 
   try {
-    // 1. Load every submitted bid
     const { data: bids, error: bidsError } = await client
       .from("bids")
-      .select(
-        "id, competition_id, user_id, bid_amount, status, created_at"
-      )
+      .select("id, competition_id, user_id, bid_amount, status, created_at")
       .order("created_at", { ascending: false });
 
     if (bidsError) throw bidsError;
 
     if (!bids || bids.length === 0) {
-      list.innerHTML = "<p>No submitted bids found.</p>";
+      list.innerHTML = `<p>${lubT("noBidsFound")}</p>`;
       return;
     }
 
-    // 2. Load payment records for these bids
     const bidIds = bids.map(bid => bid.id);
 
     const { data: payments, error: paymentsError } = await client
       .from("payment_transactions")
-      .select(
-        "id, bid_id, status, provider, verified_at, provider_reference"
-      )
+      .select("id, bid_id, status, provider, verified_at, provider_reference")
       .in("bid_id", bidIds);
 
     if (paymentsError) throw paymentsError;
@@ -2971,7 +2945,6 @@ async function loadAdminBids() {
       ])
     );
 
-    // 3. Get UNIQUE / DUPLICATE reports for each competition
     const competitionIds = [
       ...new Set(bids.map(bid => String(bid.competition_id)))
     ];
@@ -3019,7 +2992,6 @@ async function loadAdminBids() {
       ])
     );
 
-    // 4. Build bid records with payment and eligibility details
     const records = bids.map(bid => {
       const payment = paymentByBid.get(String(bid.id));
 
@@ -3058,7 +3030,6 @@ async function loadAdminBids() {
       };
     });
 
-    // 5. Summary counts
     const totalBids = records.length;
     const eligibleBids = records.filter(item => item.eligible).length;
     const uniqueBids = records.filter(
@@ -3068,26 +3039,25 @@ async function loadAdminBids() {
       item => item.classification === "DUPLICATE"
     ).length;
 
-    // 6. Display summary and filters
     list.innerHTML = `
       <div class="admin-bid-summary">
         <div class="activity-record">
-          <p>Total submitted bids</p>
+          <p>${lubT("totalSubmittedBids")}</p>
           <h3>${totalBids}</h3>
         </div>
 
         <div class="activity-record">
-          <p>Eligible bids</p>
+          <p>${lubT("eligibleBids")}</p>
           <h3>${eligibleBids}</h3>
         </div>
 
         <div class="activity-record">
-          <p>UNIQUE amounts</p>
+          <p>${lubT("uniqueAmounts")}</p>
           <h3>${uniqueBids}</h3>
         </div>
 
         <div class="activity-record">
-          <p>DUPLICATE amounts</p>
+          <p>${lubT("duplicateAmounts")}</p>
           <h3>${duplicateBids}</h3>
         </div>
       </div>
@@ -3096,29 +3066,28 @@ async function loadAdminBids() {
         <input
           type="search"
           id="adminBidSearch"
-          placeholder="Search bid, user or competition..."
+          placeholder="${lubT("searchBids")}"
         >
 
         <select id="adminBidFilter">
-          <option value="all">All bids</option>
-          <option value="eligible">Eligible bids</option>
-          <option value="pending">Pending payments</option>
-          <option value="paid">Paid payments</option>
-          <option value="failed">Failed payments</option>
-          <option value="cancelled">Cancelled payments</option>
-          <option value="unique">UNIQUE bids</option>
-          <option value="duplicate">DUPLICATE bids</option>
+          <option value="all">${lubT("allBids")}</option>
+          <option value="eligible">${lubT("eligibleBids")}</option>
+          <option value="pending">${lubT("pendingPayments")}</option>
+          <option value="paid">${lubT("paidPayments")}</option>
+          <option value="failed">${lubT("failedPayments")}</option>
+          <option value="cancelled">${lubT("cancelledPayments")}</option>
+          <option value="unique">${lubT("uniqueBids")}</option>
+          <option value="duplicate">${lubT("duplicateBids")}</option>
         </select>
 
         <button type="button" id="adminBidRefresh">
-          Refresh bids
+          ${lubT("refreshBids")}
         </button>
       </div>
 
       <div id="adminBidRecords"></div>
     `;
 
-    // 7. Render individual bid records
     const recordsContainer = $("#adminBidRecords");
 
     recordsContainer.innerHTML = records.map(item => {
@@ -3127,19 +3096,32 @@ async function loadAdminBids() {
 
       const paymentLabel = payment
         ? item.paymentStatus.toUpperCase()
-        : "NO PAYMENT RECORD";
+        : lubT("noPaymentRecord");
 
-      const provider = payment?.provider || "Not selected";
+      const provider = payment?.provider || lubT("notSelected");
 
       const verified = payment?.verified_at
         ? new Date(payment.verified_at).toLocaleString()
-        : "Not verified";
+        : lubT("notVerified");
 
-      const reference = payment?.provider_reference || "Not available";
+      const reference =
+        payment?.provider_reference || lubT("notAvailable");
 
       const date = bid.created_at
         ? new Date(bid.created_at).toLocaleString()
-        : "Not available";
+        : lubT("notAvailable");
+
+      const classificationLabels = {
+        "NOT ELIGIBLE": lubT("notEligible"),
+        "REPORT UNAVAILABLE": lubT("reportUnavailable"),
+        "UNCLASSIFIED": lubT("unclassified"),
+        "UNIQUE": lubT("uniqueBids"),
+        "DUPLICATE": lubT("duplicateBids")
+      };
+
+      const classificationLabel =
+        classificationLabels[item.classification] ||
+        item.classification;
 
       const searchText = [
         bid.id,
@@ -3160,59 +3142,58 @@ async function loadAdminBids() {
           data-eligible="${item.eligible}"
           data-search="${escapeHTML(searchText)}"
         >
-          <p>Bid ID: <strong>${escapeHTML(bid.id)}</strong></p>
+          <p>${lubT("bidId")}: <strong>${escapeHTML(bid.id)}</strong></p>
 
           <p>
-            Competition:
+            ${lubT("competition")}:
             <strong>${escapeHTML(bid.competition_id)}</strong>
           </p>
 
           <p>
-            User ID:
-            <strong>${escapeHTML(bid.user_id || "Not available")}</strong>
+            ${lubT("userId")}:
+            <strong>${escapeHTML(bid.user_id || lubT("notAvailable"))}</strong>
           </p>
 
           <p>
-            Bid Amount:
+            ${lubT("bidAmount")}:
             <strong>${formatETB(bid.bid_amount)}</strong>
           </p>
 
           <p>
-            Bid Status:
+            ${lubT("bidStatus")}:
             <strong>${escapeHTML(bid.status)}</strong>
           </p>
 
           <p>
-            Payment Status:
+            ${lubT("paymentStatus")}:
             <strong>${escapeHTML(paymentLabel)}</strong>
           </p>
 
           <p>
-            Payment Provider:
+            ${lubT("paymentProvider")}:
             ${escapeHTML(provider)}
           </p>
 
           <p>
-            Payment Reference:
+            ${lubT("paymentReference")}:
             ${escapeHTML(reference)}
           </p>
 
           <p>
-            Verified At:
+            ${lubT("verifiedAt")}:
             ${escapeHTML(verified)}
           </p>
 
           <p>
-            Classification:
-            <strong>${escapeHTML(item.classification)}</strong>
+            ${lubT("classification")}:
+            <strong>${escapeHTML(classificationLabel)}</strong>
           </p>
 
-          <p>Date Submitted: ${escapeHTML(date)}</p>
+          <p>${lubT("dateSubmitted")}: ${escapeHTML(date)}</p>
         </div>
       `;
     }).join("");
 
-    // 8. Search and filter
     const searchInput = $("#adminBidSearch");
     const filterSelect = $("#adminBidFilter");
 
@@ -3258,15 +3239,17 @@ async function loadAdminBids() {
     console.error("Admin bid management error:", error);
 
     list.innerHTML = `
-      <p>Unable to load bid management records.</p>
-      <p>Please check administrator permissions and database access.</p>
+      <p>${lubT("unableLoadBids")}</p>
+      <p>${lubT("checkAdminDatabase")}</p>
     `;
   }
 }
 
+
 // =========================================
 // ADMIN PAYMENT MONITORING — READ ONLY
 // =========================================
+
 
 async function loadAdminPayments() {
   const client = db();
@@ -3274,7 +3257,7 @@ async function loadAdminPayments() {
 
   if (!client || !list) return;
 
-  list.innerHTML = "<p>Loading payment records...</p>";
+  list.innerHTML = `<p>${lubT("loadingPayments")}</p>`;
 
   try {
     const { data, error } = await client
@@ -3292,7 +3275,8 @@ async function loadAdminPayments() {
     const pendingCount = $("#paymentPendingCount");
     const paidCount = $("#paymentPaidCount");
     const failedCount = $("#paymentFailedCount");
-const simulatedCount = $("#paymentSimulatedCount");
+    const simulatedCount = $("#paymentSimulatedCount");
+
     if (totalCount) totalCount.textContent = payments.length;
 
     if (pendingCount) {
@@ -3309,29 +3293,31 @@ const simulatedCount = $("#paymentSimulatedCount");
       failedCount.textContent =
         payments.filter(p => p.status === "failed").length;
     }
-if (simulatedCount) {
-  simulatedCount.textContent =
-    payments.filter(p => p.status === "simulated").length;
-}
+
+    if (simulatedCount) {
+      simulatedCount.textContent =
+        payments.filter(p => p.status === "simulated").length;
+    }
+
     list.innerHTML = `
       <div class="payment-tools">
         <input
           type="search"
           id="adminPaymentSearch"
-          placeholder="Search Payment ID or Bid ID"
+          placeholder="${lubT("searchPayments")}"
         >
 
         <select id="adminPaymentStatusFilter">
-          <option value="all">All statuses</option>
-          <option value="pending">Pending</option>
-          <option value="paid">Paid</option>
-          <option value="failed">Failed</option>
-          <option value="cancelled">Cancelled</option>
-<option value="simulated">Simulated (Test)</option>
+          <option value="all">${lubT("allStatuses")}</option>
+          <option value="pending">${lubT("pending")}</option>
+          <option value="paid">${lubT("paid")}</option>
+          <option value="failed">${lubT("failed")}</option>
+          <option value="cancelled">${lubT("cancelled")}</option>
+          <option value="simulated">${lubT("simulatedTest")}</option>
         </select>
 
         <button type="button" id="refreshAdminPayments">
-          Refresh Payments
+          ${lubT("refreshPayments")}
         </button>
       </div>
 
@@ -3359,35 +3345,51 @@ if (simulatedCount) {
       });
 
       if (filtered.length === 0) {
-        records.innerHTML = "<p>No matching payment records found.</p>";
+        records.innerHTML =
+          `<p>${lubT("noPaymentRecords")}</p>`;
         return;
       }
 
       records.innerHTML = filtered.map(payment => `
         <div class="activity-record">
-          <p>Payment ID: ${escapeHTML(payment.id)}</p>
-          <p>Bid ID: ${escapeHTML(payment.bid_id)}</p>
-          <p>User ID: ${escapeHTML(payment.user_id)}</p>
-          <p>Amount:
+          <p>${lubT("paymentId")}: ${escapeHTML(payment.id)}</p>
+          <p>${lubT("bidId")}: ${escapeHTML(payment.bid_id)}</p>
+          <p>${lubT("userId")}: ${escapeHTML(payment.user_id)}</p>
+
+          <p>${lubT("amount")}:
             <strong>
               ${escapeHTML(payment.amount)}
               ${escapeHTML(payment.currency || "ETB")}
             </strong>
           </p>
-          <p>Provider: ${escapeHTML(payment.provider || "Unselected")}</p>
-<p>Batch ID: ${escapeHTML(payment.batch_id || "Single bid")}</p>
-<p>Simulation:
-  <strong>
-    ${payment.status === "simulated" ? "TEST PAYMENT" : "Not simulated"}
-  </strong>
-</p>
-          <p>Status: <strong>${escapeHTML(payment.status)}</strong></p>
-          <p>Verified:
+
+          <p>${lubT("provider")}:
+            ${escapeHTML(payment.provider || lubT("unselected"))}
+          </p>
+
+          <p>${lubT("batchId")}:
+            ${escapeHTML(payment.batch_id || lubT("singleBid"))}
+          </p>
+
+          <p>${lubT("simulation")}:
+            <strong>
+              ${payment.status === "simulated"
+                ? lubT("testPayment")
+                : lubT("notSimulated")}
+            </strong>
+          </p>
+
+          <p>${lubT("paymentStatus")}:
+            <strong>${escapeHTML(payment.status)}</strong>
+          </p>
+
+          <p>${lubT("verifiedAt")}:
             ${payment.verified_at
               ? escapeHTML(new Date(payment.verified_at).toLocaleString())
-              : "Not verified"}
+              : lubT("notVerified")}
           </p>
-          <p>Created:
+
+          <p>${lubT("created")}:
             ${escapeHTML(new Date(payment.created_at).toLocaleString())}
           </p>
         </div>
@@ -3403,11 +3405,9 @@ if (simulatedCount) {
   } catch (error) {
     console.error("Admin payment monitoring error:", error);
     list.innerHTML =
-      "<p>Unable to load payments. Check administrator permissions.</p>";
+      `<p>${lubT("unableLoadPayments")}</p>`;
   }
 }
-
-
 
   // =========================================
   // EVENT LISTENERS
