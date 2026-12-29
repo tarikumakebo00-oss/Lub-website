@@ -2241,13 +2241,18 @@ function handleLanguageChange() {
 // ADMIN COMPETITION MANAGEMENT FUNCTIONS
 // =========================================
 
+// =========================================
+// LOAD PUBLISHED PRODUCTS FOR COMPETITIONS
+// =========================================
+
 async function loadCompetitionProducts() {
   const client = db();
   const select = $("#adminCompetitionProduct");
 
   if (!client || !select) return;
 
-  select.innerHTML = '<option value="">Loading products...</option>';
+  select.innerHTML =
+    `<option value="">${lubT("loadingPublishedProducts")}</option>`;
 
   try {
     const { data, error } = await client
@@ -2259,7 +2264,7 @@ async function loadCompetitionProducts() {
     if (error) throw error;
 
     select.innerHTML =
-      '<option value="">Choose a published product</option>';
+      `<option value="">${lubT("choosePublishedProduct")}</option>`;
 
     (data || []).forEach(product => {
       const option = document.createElement("option");
@@ -2270,13 +2275,18 @@ async function loadCompetitionProducts() {
 
   } catch (error) {
     console.error("Competition products error:", error);
+
     select.innerHTML =
-      '<option value="">Unable to load products</option>';
-    showToast("Could not load published products.");
+      `<option value="">${lubT("unableLoadProducts")}</option>`;
+
+    showToast(lubT("publishedProductsLoadError"));
   }
 }
 
 
+// =========================================
+// LOAD ADMIN COMPETITIONS
+// =========================================
 
 async function loadAdminCompetitions() {
   const client = db();
@@ -2284,7 +2294,7 @@ async function loadAdminCompetitions() {
 
   if (!client || !list) return;
 
-  list.textContent = "Loading competitions...";
+  list.textContent = lubT("loadingCompetitions");
 
   try {
     const { data, error } = await client
@@ -2306,7 +2316,7 @@ async function loadAdminCompetitions() {
     list.replaceChildren();
 
     if (!data || data.length === 0) {
-      list.textContent = "No competitions found.";
+      list.textContent = lubT("noCompetitionsFound");
       return;
     }
 
@@ -2316,21 +2326,23 @@ async function loadAdminCompetitions() {
 
       const title = document.createElement("h4");
       title.textContent =
-        competition.title || "Untitled Competition";
+        competition.title || lubT("untitled");
 
       const status = document.createElement("p");
-      status.textContent = "Status: " + competition.status;
+      status.textContent =
+        lubT("status") + ": " + competition.status;
 
       const fee = document.createElement("p");
       fee.textContent =
-        "Entry fee: " + formatETB(competition.bid_price);
+        lubT("entryFee") + ": " +
+        formatETB(competition.bid_price);
 
       const endDate = document.createElement("p");
       endDate.textContent =
-        "Closes: " +
+        lubT("closes") + ": " +
         (competition.end_time
           ? new Date(competition.end_time).toLocaleString()
-          : "Not scheduled");
+          : lubT("notScheduled"));
 
       item.append(title, status, fee, endDate);
 
@@ -2338,13 +2350,13 @@ async function loadAdminCompetitions() {
         const editButton = document.createElement("button");
         editButton.type = "button";
         editButton.className = "edit-admin-competition";
-        editButton.textContent = "Edit";
+        editButton.textContent = lubT("edit");
         editButton.dataset.id = competition.id;
 
         const publishButton = document.createElement("button");
         publishButton.type = "button";
         publishButton.className = "publish-admin-competition";
-        publishButton.textContent = "Publish";
+        publishButton.textContent = lubT("publish");
         publishButton.dataset.id = competition.id;
 
         item.append(editButton, publishButton);
@@ -2362,7 +2374,8 @@ async function loadAdminCompetitions() {
         finalizeButton.type = "button";
         finalizeButton.className =
           "finalize-admin-competition";
-        finalizeButton.textContent = "Finalize Competition";
+        finalizeButton.textContent =
+          lubT("finalizeCompetition");
         finalizeButton.dataset.id = competition.id;
 
         item.appendChild(finalizeButton);
@@ -2370,7 +2383,9 @@ async function loadAdminCompetitions() {
 
       if (competition.status === "completed") {
         const completedLabel = document.createElement("p");
-        completedLabel.textContent = "Competition finalized.";
+        completedLabel.textContent =
+          lubT("competitionFinalized");
+
         item.appendChild(completedLabel);
       }
 
@@ -2379,8 +2394,12 @@ async function loadAdminCompetitions() {
 
   } catch (error) {
     console.error("Admin competition loading error:", error);
-    list.textContent = "Unable to load competitions.";
-    showToast("Could not load competitions: " + error.message);
+
+    list.textContent = lubT("loadCompetitionError");
+
+    showToast(
+      lubT("loadCompetitionError") + error.message
+    );
   }
 }
 
