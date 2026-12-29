@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="styles.css?v=63">
+  <link rel="stylesheet" href="styles.css?v=64">
   <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
@@ -334,8 +334,8 @@ if ("serviceWorker" in navigator) {
   <h2 data-i18n="welcomeLUB">Welcome to LUB</h2>
   <p data-i18n="manageAccount">Manage your personal account and activities.</p>
 
-  <div class="account-card">
-    <h3 data-i18n="profile">Personal Profile</h3>
+  <div class="account-card profile-card">
+    <h3><span class="dashboard-icon" aria-hidden="true">👤</span><span data-i18n="profile">Personal Profile</span></h3>
 
     <p><strong data-i18n="fullName">Full name:</strong>
       <span id="accountName">—</span>
@@ -354,27 +354,27 @@ if ("serviceWorker" in navigator) {
     </p>
   </div>
 
-  <div class="account-card">
-    <h3 data-i18n="activities">My Activities</h3>
+  <div class="account-card activities-card">
+    <h3><span class="dashboard-icon" aria-hidden="true">📊</span><span data-i18n="activities">My Activities</span></h3>
 
     <div class="my-activities-dashboard">
 
-      <div class="activity-item">
-        <h4 data-i18n="myBids">My Bids</h4>
+      <div class="activity-item bids-activity">
+        <h4><span class="activity-icon" aria-hidden="true">🎯</span><span data-i18n="myBids">My Bids</span></h4>
         <div id="myBidsList">
           <p>Loading your bids...</p>
         </div>
       </div>
 
-      <div class="activity-item">
-        <h4 data-i18n="paymentHistory">Payment History</h4>
+      <div class="activity-item payments-activity">
+        <h4><span class="activity-icon" aria-hidden="true">💳</span><span data-i18n="paymentHistory">Payment History</span></h4>
         <div id="myPaymentHistory">
           <p>Loading payment history...</p>
         </div>
       </div>
 
-      <div class="activity-item">
-        <h4 data-i18n="competitionResults">Competition Results</h4>
+      <div class="activity-item results-activity">
+        <h4><span class="activity-icon" aria-hidden="true">🏆</span><span data-i18n="competitionResults">Competition Results</span></h4>
         <div id="myCompetitionResults">
           <p>Loading competition results...</p>
         </div>
@@ -383,8 +383,8 @@ if ("serviceWorker" in navigator) {
     </div>
   </div>
 
-  <div class="account-card" id="activeCompetitions">
-    <h3 data-i18n="activeCompetitions">Active Competitions</h3>
+  <div class="account-card active-competitions-card" id="activeCompetitions">
+    <h3><span class="dashboard-icon" aria-hidden="true">⚡</span><span data-i18n="activeCompetitions">Active Competitions</span></h3>
     <p data-i18n="exploreAvailable">Explore available competitions.</p>
 
     <div id="activeCompetitionList">
