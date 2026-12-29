@@ -1933,3 +1933,8 @@ body {
     left: 5px;
   }
 }
+@media (max-width: 650px) {
+  .hero-art .tag-bottom {
+    display: none !important;
+  }
+}
