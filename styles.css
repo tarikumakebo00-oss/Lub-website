@@ -1873,3 +1873,63 @@ body {
   color: #E7C779 !important;
   font-style: normal;
 }
+/* MOBILE HERO TROPHY ALIGNMENT FIX */
+
+@media (max-width: 650px) {
+
+  .hero-art {
+    min-height: 370px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    overflow: hidden;
+  }
+
+  .hero-art > .orbit {
+    position: absolute;
+    pointer-events: none;
+  }
+
+  .hero-art > .mini-label,
+  .hero-art > .hero-trophy,
+  .hero-art > h2,
+  .hero-art > .gold-line,
+  .hero-art > p {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+  }
+
+  .hero-art > .mini-label {
+    margin-bottom: 12px;
+  }
+
+  .hero-art > .hero-trophy {
+    margin: 5px 0 10px;
+  }
+
+  .hero-art > h2 {
+    margin: 5px 0;
+    line-height: 1.3;
+  }
+
+  .hero-art > .gold-line {
+    margin: 15px auto;
+  }
+
+  .hero-art > p {
+    margin: 0;
+  }
+
+  .hero-art .tag-top {
+    top: 5px;
+    right: 5px;
+  }
+
+  .hero-art .tag-bottom {
+    bottom: 5px;
+    left: 5px;
+  }
+}
