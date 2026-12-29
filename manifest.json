@@ -10,6 +10,7 @@
   "background_color": "#102440",
   "theme_color": "#102440",
   "categories": ["shopping", "business"],
+  "prefer_related_applications": false,
   "icons": [
     {
       "src": "lub-icon-192.png",
