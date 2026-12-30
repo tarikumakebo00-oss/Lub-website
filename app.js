@@ -50,7 +50,7 @@
 
   function showLiveCompetitionSlide(index) {
     const container = $("#publicActiveCompetitionList");
-    const slides = $(".lub-live-competition-stage > .competition-card", container || document);
+    const slides = $$(".lub-live-competition-stage > .competition-card", container || document);
     if (!container || !slides.length) return;
 
     liveCompetitionSlideIndex = (index + slides.length) % slides.length;
@@ -66,7 +66,7 @@
   function resetLiveCompetitionSlideTimer() {
     if (liveCompetitionSlideTimer) clearInterval(liveCompetitionSlideTimer);
     const container = $("#publicActiveCompetitionList");
-    const slides = $(".lub-live-competition-stage > .competition-card", container || document);
+    const slides = $$(".lub-live-competition-stage > .competition-card", container || document);
     if (slides.length > 1) {
       liveCompetitionSlideTimer = setInterval(() => {
         showLiveCompetitionSlide(liveCompetitionSlideIndex + 1);
