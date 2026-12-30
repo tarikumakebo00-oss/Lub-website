@@ -2381,11 +2381,33 @@ body {
   letter-spacing: 3px;
 }
 
-.hero-slogan-frame h1 {
+.hero-slogan-frame h1.slogan-led-slideshow {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 1.55em;
   margin: 0 !important;
+  overflow: hidden;
   font-size: clamp(30px, 4.3vw, 49px) !important;
   line-height: 1.24;
   letter-spacing: -1.3px;
+}
+
+.hero-slogan-frame .slogan-slide {
+  grid-area: 1 / 1;
+  opacity: 0;
+  white-space: nowrap;
+  text-shadow: 0 0 5px currentColor, 0 0 13px currentColor, 0 0 25px currentColor;
+  animation: lubLedSlogan 6s linear infinite;
+}
+
+.hero-slogan-frame .slogan-slide-one { animation-delay: 0s; }
+.hero-slogan-frame .slogan-slide-two { animation-delay: -4s; }
+.hero-slogan-frame .slogan-slide-three { animation-delay: -2s; }
+
+@keyframes lubLedSlogan {
+  0%, 27% { opacity: 1; filter: brightness(1.35); }
+  33%, 100% { opacity: 0; filter: brightness(.7); }
 }
 
 .hero-slogan-frame .slogan-light {
@@ -3132,3 +3154,13 @@ body {
 @keyframes lub-announcement-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.lub-promotion-track{animation:none}}
 @media(max-width:600px){.lub-promotions-section{padding:9px 0}.lub-promotion-card{max-width:82vw;min-height:58px}.lub-promotion-card .lub-promotion-art,.lub-promotion-card>img{width:58px;height:58px;min-height:58px;flex-basis:58px}.lub-promotion-card .lub-promotion-content{padding:8px 11px}}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-slogan-frame .slogan-slide {
+    animation: none;
+  }
+  .hero-slogan-frame .slogan-slide-one { opacity: 1; }
+  .hero-slogan-frame .slogan-slide-two,
+  .hero-slogan-frame .slogan-slide-three { opacity: 0; }
+}
