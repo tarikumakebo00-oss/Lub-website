@@ -681,7 +681,17 @@ subscribeLubNotifications(user.id);
       set(".days", days);
       set(".hours", hours);
       set(".minutes", minutes);
-      set(".seconds", seconds);
+
+      const secondsElement = $(".seconds", clock);
+      if (secondsElement) {
+        const nextSeconds = String(seconds).padStart(2, "0");
+        if (secondsElement.textContent !== nextSeconds) {
+          secondsElement.textContent = nextSeconds;
+          secondsElement.classList.remove("seconds-tick");
+          void secondsElement.offsetWidth;
+          secondsElement.classList.add("seconds-tick");
+        }
+      }
 
       if (endTime <= Date.now()) {
         const label = $(".countdown-label", clock);
