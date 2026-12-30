@@ -3180,3 +3180,5 @@ body {
 .lub-promotion-led-slide .lub-promotion-content p{margin:8px 0 0;color:#F4F6FA;font-size:clamp(12px,1.5vw,16px);line-height:1.45;text-shadow:0 0 8px rgba(255,255,255,.3);}
 @media(max-width:650px){.hero-slogan-frame#publicPromotions{min-height:140px}.hero-slogan-frame#publicPromotions.has-live-promotion{padding:10px}.lub-promotion-led-list,.lub-promotion-led-slide{min-height:116px}.lub-promotion-led-slide{grid-template-columns:62px minmax(0,1fr);gap:10px;padding:10px}.lub-promotion-led-image,.lub-promotion-led-art{width:58px;height:58px;min-height:58px;font-size:35px}.lub-promotion-led-slide .lub-promotion-content h3{font-size:clamp(19px,6vw,27px)}.lub-promotion-led-slide .lub-promotion-content p{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.lub-promotion-led-slide{animation:none;opacity:1}.lub-promotion-led-slide:not(:first-child){display:none}}
+
+.lub-promotion-led-slide.is-single{opacity:1;animation:none;}
