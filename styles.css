@@ -3164,3 +3164,19 @@ body {
   .hero-slogan-frame .slogan-slide-two,
   .hero-slogan-frame .slogan-slide-three { opacity: 0; }
 }
+
+
+/* FEATURED PROMOTION — HERO LED DISPLAY */
+.hero-slogan-frame#publicPromotions{display:block;min-height:154px;}
+.hero-slogan-frame#publicPromotions.has-live-promotion{display:grid;place-items:center;padding:14px 18px;overflow:hidden;}
+.lub-promotion-led-list{display:none;position:relative;width:100%;min-height:124px;}
+.lub-promotion-led-slide{position:absolute;inset:0;display:grid;grid-template-columns:88px minmax(0,1fr);align-items:center;gap:16px;width:100%;max-width:none;min-height:124px;padding:14px 18px;opacity:0;animation-name:lubHeroPromotionLED;animation-timing-function:linear;animation-iteration-count:infinite;animation-fill-mode:both;border-radius:12px;}
+@keyframes lubHeroPromotionLED{0%,17%{opacity:1;filter:brightness(1.25)}20%,100%{opacity:0;filter:brightness(.75)}}
+.lub-promotion-led-image,.lub-promotion-led-art{width:82px;height:82px;max-height:82px;min-height:82px;object-fit:contain;border-radius:10px;display:grid;place-items:center;font-size:48px;text-shadow:0 0 12px currentColor;}
+.lub-promotion-led-image{background:rgba(255,255,255,.1);}
+.lub-promotion-led-art{background:rgba(255,255,255,.09);color:#E7C779;}
+.lub-promotion-led-slide .lub-promotion-content{min-width:0;padding:0;text-align:left;}
+.lub-promotion-led-slide .lub-promotion-content h3{margin:0;color:#fff;font-size:clamp(22px,3.4vw,38px);line-height:1.16;font-weight:900;text-shadow:0 0 6px currentColor,0 0 16px rgba(231,199,121,.55);overflow-wrap:anywhere;}
+.lub-promotion-led-slide .lub-promotion-content p{margin:8px 0 0;color:#F4F6FA;font-size:clamp(12px,1.5vw,16px);line-height:1.45;text-shadow:0 0 8px rgba(255,255,255,.3);}
+@media(max-width:650px){.hero-slogan-frame#publicPromotions{min-height:140px}.hero-slogan-frame#publicPromotions.has-live-promotion{padding:10px}.lub-promotion-led-list,.lub-promotion-led-slide{min-height:116px}.lub-promotion-led-slide{grid-template-columns:62px minmax(0,1fr);gap:10px;padding:10px}.lub-promotion-led-image,.lub-promotion-led-art{width:58px;height:58px;min-height:58px;font-size:35px}.lub-promotion-led-slide .lub-promotion-content h3{font-size:clamp(19px,6vw,27px)}.lub-promotion-led-slide .lub-promotion-content p{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.lub-promotion-led-slide{animation:none;opacity:1}.lub-promotion-led-slide:not(:first-child){display:none}}
