@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="styles.css?v=69">
+  <link rel="stylesheet" href="styles.css?v=70">
   <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
@@ -414,13 +414,19 @@ if ("serviceWorker" in navigator) {
   <div class="account-card"><h3 data-i18n="promotionManagement">Promotion Management</h3><p data-i18n="promotionManagementDesc">Manage homepage promotions, gifts and rewards.</p><button class="gold-btn" id="adminPromotionsBtn" type="button" data-i18n="managePromotions">Manage Promotions</button></div>
 <div class="account-card" id="adminPromotionManager" style="display:none"><h3 data-i18n="promotionBoard">Promotion Board</h3><p data-i18n="promotionBoardDesc">Create, schedule and publish homepage offers.</p><button class="outline-btn" id="refreshPromotionsBtn" type="button">Refresh</button>
 <form id="adminPromotionForm" class="admin-promotion-form"><input type="hidden" id="adminPromotionId">
-<label>Title (English)<input id="adminPromotionTitleEn" maxlength="120" required></label><label>Title (Amharic)<input id="adminPromotionTitleAm" maxlength="120"></label>
-<label>Description (English)<textarea id="adminPromotionDescriptionEn" required></textarea></label><label>Description (Amharic)<textarea id="adminPromotionDescriptionAm"></textarea></label>
-<label>Banner Image URL<input id="adminPromotionImage" type="url"></label><label>Promotion Type<select id="adminPromotionType"><option value="announcement">Announcement</option><option value="giveaway">Gift / Giveaway</option><option value="free_bids">Free Bids</option><option value="reward">Reward</option></select></label>
+<label>Announcement title<input id="adminPromotionTitleEn" maxlength="120" placeholder="e.g. iPhone ጫራታ ዛሬ ያልቃል" required></label>
+<label>Amharic title (optional)<input id="adminPromotionTitleAm" maxlength="120" placeholder="Optional Amharic version"></label>
+<label>Message (optional)<textarea id="adminPromotionDescriptionEn" placeholder="Write your public announcement here..."></textarea></label>
+<label>Amharic message (optional)<textarea id="adminPromotionDescriptionAm" placeholder="በአማርኛ መልዕክት (አማራጭ)"></textarea></label>
+<div class="promotion-design-grid"><label>Colour theme<select id="adminPromotionTheme"><option value="gold">Gold luxury</option><option value="blue">Royal blue</option><option value="green">Fresh green</option><option value="red">Bold red</option><option value="purple">Elegant purple</option></select></label><label>Design style<select id="adminPromotionStyle"><option value="modern">Modern</option><option value="elegant">Elegant</option><option value="bold">Bold</option><option value="festive">Festive</option></select></label><label>Graphic / symbol<select id="adminPromotionGraphic"><option value="🎁">🎁 Gift</option><option value="📣">📣 Announcement</option><option value="📱">📱 Phone</option><option value="🚗">🚗 Car</option><option value="🏆">🏆 Prize</option><option value="🎉">🎉 Celebration</option><option value="⭐">⭐ Star</option><option value="🔥">🔥 Hot news</option></select></label></div>
+<label>Banner image URL (optional)<input id="adminPromotionImage" type="url" placeholder="https://..."></label>
+<details class="promotion-advanced"><summary>Advanced promotion settings (optional)</summary>
+<label>Promotion Type<select id="adminPromotionType"><option value="announcement">Announcement</option><option value="giveaway">Gift / Giveaway</option><option value="free_bids">Free Bids</option><option value="reward">Reward</option></select></label>
 <label>Free Bid Quantity<input id="adminPromotionFreeBids" type="number" min="0" max="100000" value="0"></label><label>Free Bid Expiry (days)<input id="adminPromotionExpiry" type="number" min="0" max="3650" value="0"></label>
 <label>Eligible Users / Audience<input id="adminPromotionAudience" maxlength="250"></label><label>Start Date and Time<input id="adminPromotionStart" type="datetime-local"></label><label>End Date and Time<input id="adminPromotionEnd" type="datetime-local"></label>
-<label>Status<select id="adminPromotionStatus"><option value="draft">Draft</option><option value="published">Published</option><option value="paused">Paused</option></select></label>
-<div class="admin-promotion-actions"><button class="gold-btn" type="submit">Save Promotion</button><button class="outline-btn" id="cancelPromotionEdit" type="button">Cancel</button></div></form><div id="adminPromotionsList">Loading promotions...</div></div>
+<label>Status<select id="adminPromotionStatus"><option value="draft">Draft</option><option value="published">Published</option><option value="paused">Paused</option></select></label></details>
+<div class="promotion-preview-wrap"><h4>Live preview</h4><div id="adminPromotionPreview" class="lub-promotion-card promotion-theme-gold promotion-style-modern"><div class="lub-promotion-art">🎁</div><div class="lub-promotion-content"><span>ANNOUNCEMENT</span><h3>iPhone ጫራታ ዛሬ ያልቃል</h3><p>Your announcement preview will appear here.</p></div></div></div>
+<div class="admin-promotion-actions"><button class="gold-btn" type="submit">Publish Announcement</button><button class="outline-btn" id="savePromotionDraft" type="button">Save Draft</button><button class="outline-btn" id="cancelPromotionEdit" type="button">Clear</button></div></form><div id="adminPromotionsList">Loading promotions...</div></div>
 <div class="account-card">
     <h3 data-i18n="productManagement">Product Management</h3>
     <p data-i18n="createProducts">Create and manage products for future competitions.</p>
@@ -817,7 +823,7 @@ window.addEventListener("error", function(event) {
 });
 </script>
 
-<script src="app.js?v=66" defer></script>
+<script src="app.js?v=67" defer></script>
 
 <script>
 document.getElementById("mobileAccountBtn")?.addEventListener("click", () => {
