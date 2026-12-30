@@ -3829,3 +3829,43 @@ body {
   #publicActiveCompetitionList .competition-image img {height:150px}
   #publicActiveCompetitionList .competition-info {padding:10px 11px 12px}
 }
+
+/* LIVE COMPETITIONS — tighter card sizing */
+#publicActiveCompetitionList .competition-image {
+  height:150px;
+  margin:7px 7px 0;
+  padding:8px;
+}
+#publicActiveCompetitionList .competition-image img {
+  height:132px;
+}
+#publicActiveCompetitionList .competition-info {
+  padding:9px 10px 11px;
+  gap:6px;
+}
+#publicActiveCompetitionList .competition-info h3 {
+  font-size:15px;
+  line-height:1.25;
+}
+#publicActiveCompetitionList .lub-card-meta {
+  gap:6px;
+}
+#publicActiveCompetitionList .lub-card-meta > div {
+  padding:6px;
+}
+#publicActiveCompetitionList .countdown-clock {
+  margin:8px 0;
+  padding:6px 5px;
+}
+#publicActiveCompetitionList .countdown-unit-box {
+  padding:4px 2px;
+}
+#publicActiveCompetitionList .competition-actions .bid-now-btn {
+  min-height:39px;
+  font-size:13px!important;
+}
+@media(max-width:600px) {
+  #publicActiveCompetitionList .competition-image {height:135px}
+  #publicActiveCompetitionList .competition-image img {height:118px}
+  #publicActiveCompetitionList .competition-info {padding:8px 9px 10px}
+}
