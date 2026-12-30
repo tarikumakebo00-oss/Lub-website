@@ -3952,3 +3952,29 @@ body {
   .countdown-clock .countdown-unit-box strong { font-size: 16px !important; }
   .countdown-clock .countdown-unit-box .countdown-unit { font-size: 6px !important; }
 }
+
+
+/* LIVE COMPETITIONS — enlarge product image display */
+#publicActiveCompetitionList .competition-image {
+  height: 245px !important;
+  min-height: 245px !important;
+  margin: 8px 8px 0 !important;
+  padding: 10px !important;
+}
+#publicActiveCompetitionList .competition-image img {
+  display: block !important;
+  width: 100% !important;
+  height: 225px !important;
+  max-width: 100% !important;
+  object-fit: contain !important;
+  padding: 0 !important;
+}
+@media (max-width: 600px) {
+  #publicActiveCompetitionList .competition-image {
+    height: 215px !important;
+    min-height: 215px !important;
+  }
+  #publicActiveCompetitionList .competition-image img {
+    height: 195px !important;
+  }
+}
