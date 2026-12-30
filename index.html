@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="styles.css?v=79">
+  <link rel="stylesheet" href="styles.css?v=80">
   <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
@@ -30,6 +30,10 @@ if ("serviceWorker" in navigator) {
 }
 </script>
 <!-- HEADER -->
+<div class="lub-install-reminder" id="lubInstallReminder" role="region" aria-label="Install LUB">
+  <div class="lub-install-copy"><span class="lub-install-icon" aria-hidden="true">＋</span><span><strong>Install LUB Ethiopia</strong><small>Quick access from your phone / በስልክዎ ላይ ይጫኑ</small></span></div>
+  <div class="lub-install-actions"><button type="button" id="lubInstallButton">Install LUB</button><button type="button" id="lubInstallDismiss" aria-label="Dismiss install reminder">×</button></div>
+</div>
 <header class="topbar" id="publicHeader">
 
   <a class="brand" href="#">
@@ -822,5 +826,57 @@ document.getElementById("mobileAccountBtn")?.addEventListener("click", () => {
 });
 </script>
 
-</body>
+<script>
+(() => {
+  let lubInstallPrompt = null;
+  const bar = document.getElementById("lubInstallReminder");
+  const installButton = document.getElementById("lubInstallButton");
+  const closeButton = document.getElementById("lubInstallDismiss");
+  if (!bar || !installButton) return;
+
+  const isInstalled = () =>
+    window.matchMedia("(display-mode: standalone)").matches ||
+    window.navigator.standalone === true;
+
+  if (isInstalled()) {
+    bar.hidden = true;
+    return;
+  }
+
+  if (sessionStorage.getItem("lubInstallReminderDismissed") === "1") {
+    bar.hidden = true;
+  }
+
+  window.addEventListener("beforeinstallprompt", event => {
+    event.preventDefault();
+    lubInstallPrompt = event;
+    installButton.textContent = "Install LUB";
+    bar.hidden = false;
+  });
+
+  window.addEventListener("appinstalled", () => {
+    bar.hidden = true;
+    lubInstallPrompt = null;
+  });
+
+  installButton.addEventListener("click", async () => {
+    if (lubInstallPrompt) {
+      lubInstallPrompt.prompt();
+      await lubInstallPrompt.userChoice;
+      lubInstallPrompt = null;
+      return;
+    }
+    const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    const message = isIOS
+      ? "To install LUB: tap the Share button in Safari, then choose “Add to Home Screen”."
+      : "To install LUB: open your browser menu (⋮), then choose “Install app” or “Add to Home screen”.";
+    alert(message);
+  });
+
+  closeButton?.addEventListener("click", () => {
+    bar.hidden = true;
+    sessionStorage.setItem("lubInstallReminderDismissed", "1");
+  });
+})();
+</script>\n</body>
 </html>
