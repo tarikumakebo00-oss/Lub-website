@@ -450,7 +450,19 @@ if ("serviceWorker" in navigator) {
     </label>
 
     <label>
-      <span data-i18n="productImage">Product Image URL</span>
+      <span>Upload Product Image</span>
+      <input id="adminProductImageFile" type="file"
+        accept="image/jpeg,image/png,image/webp">
+      <small>Choose a photo from your phone (JPG, PNG or WebP; max 5 MB).</small>
+    </label>
+
+    <div id="adminProductImagePreview" class="admin-product-image-preview"
+      style="display:none">
+      <img id="adminProductImagePreviewImg" alt="Product image preview">
+    </div>
+
+    <label>
+      <span>Or paste Product Image URL</span>
       <input id="adminProductImage" type="url"
         placeholder="https://example.com/image.jpg">
     </label>
@@ -836,7 +848,7 @@ window.addEventListener("error", function(event) {
 });
 </script>
 
-<script src="app.js?v=70" defer></script>
+<script src="app.js?v=71" defer></script>
 
 <script>
 document.getElementById("mobileAccountBtn")?.addEventListener("click", () => {
