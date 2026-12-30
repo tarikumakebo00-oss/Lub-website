@@ -721,9 +721,15 @@ subscribeLubNotifications(user.id);
         }
       }
 
-      if (endTime <= Date.now()) {
-        const label = $(".countdown-label", clock);
-        if (label) label.textContent = "Competition closed";
+      const label = $(".countdown-label", clock);
+      const totalDaysLeft = Math.ceil(Math.max(0, endTime - Date.now()) / 86400000);
+
+      if (label) {
+        label.textContent = endTime <= Date.now()
+          ? "Competition closed"
+          : totalDaysLeft === 1
+            ? "1 total day left"
+            : totalDaysLeft + " total days left";
       }
     });
   }
