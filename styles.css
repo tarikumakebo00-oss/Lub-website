@@ -3869,3 +3869,22 @@ body {
   #publicActiveCompetitionList .competition-image img {height:118px}
   #publicActiveCompetitionList .competition-info {padding:8px 9px 10px}
 }
+
+/* LIVE badge — subtle red pulse and blinking indicator */
+#publicActiveCompetitionList .lub-card-live {
+  animation: lubLiveBadgePulse 1.25s ease-in-out infinite;
+}
+#publicActiveCompetitionList .lub-card-live i {
+  animation: lubLiveDotBlink .8s steps(2, start) infinite;
+}
+@keyframes lubLiveBadgePulse {
+  0%, 100% { box-shadow:0 0 0 0 rgba(181,30,43,.32); }
+  50% { box-shadow:0 0 0 5px rgba(181,30,43,0); }
+}
+@keyframes lubLiveDotBlink {
+  to { opacity:.25; }
+}
+@media(prefers-reduced-motion:reduce) {
+  #publicActiveCompetitionList .lub-card-live,
+  #publicActiveCompetitionList .lub-card-live i { animation:none; }
+}
