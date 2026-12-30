@@ -3196,3 +3196,21 @@ body {
 .lub-slogan-words strong{display:block;color:#fff;font-size:clamp(18px,3vw,31px);font-weight:900;line-height:1.12;letter-spacing:.2px;text-shadow:none;}
 .lub-slogan-words strong:nth-child(2){color:#f2d58b;}
 @media(max-width:650px){.lub-slogan-art{font-size:40px}.lub-slogan-words strong{font-size:clamp(17px,5.2vw,24px)}}
+
+
+/* HIGH-VISIBILITY LIVE STATUS PILL */
+#publicCompetitions .section-heading .live-status-pill{
+  background:#087b38!important;
+  color:#fff!important;
+  border:2px solid #39d979!important;
+  box-shadow:0 3px 14px rgba(8,123,56,.32)!important;
+  padding:7px 13px!important;
+}
+#publicCompetitions .section-heading .live-status-pill>span:not(.live-status-dot){
+  color:#fff!important;
+  font-weight:900!important;
+}
+#publicCompetitions .section-heading .live-status-dot{
+  background:#fff!important;
+  box-shadow:0 0 0 3px rgba(255,255,255,.22)!important;
+}
