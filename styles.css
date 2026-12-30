@@ -3214,3 +3214,73 @@ body {
   background:#fff!important;
   box-shadow:0 0 0 3px rgba(255,255,255,.22)!important;
 }
+
+
+/* Compact live competitions section and cards */
+#publicCompetitions {
+  padding: 34px 5%;
+}
+#publicCompetitions .section-heading {
+  margin-bottom: 10px;
+}
+#publicCompetitions .section-heading h2 {
+  font-size: 27px;
+  margin-bottom: 5px;
+}
+#publicCompetitions .section-heading p {
+  margin: 0;
+  font-size: 13px;
+}
+#publicActiveCompetitionList {
+  gap: 14px;
+  margin-top: 16px;
+}
+#publicActiveCompetitionList .competition-card {
+  border-radius: 15px;
+}
+#publicActiveCompetitionList .competition-image {
+  min-height: 150px;
+}
+#publicActiveCompetitionList .competition-image img {
+  height: 160px;
+  padding: 8px;
+}
+#publicActiveCompetitionList .competition-info {
+  padding: 14px;
+}
+#publicActiveCompetitionList .competition-info h3 {
+  font-size: 18px;
+  margin-bottom: 7px;
+}
+#publicActiveCompetitionList .countdown-clock {
+  margin: 11px 0;
+  padding: 10px 8px;
+  border-radius: 12px;
+}
+#publicActiveCompetitionList .countdown-clock strong {
+  font-size: 21px;
+}
+#publicActiveCompetitionList .lub-top5-board {
+  padding: 11px;
+}
+#publicActiveCompetitionList .view-competition-btn {
+  min-height: 42px;
+}
+@media (max-width: 600px) {
+  #publicCompetitions {
+    padding: 26px 4%;
+  }
+  #publicCompetitions .section-heading h2 {
+    font-size: 23px;
+  }
+  #publicActiveCompetitionList {
+    gap: 11px;
+    margin-top: 12px;
+  }
+  #publicActiveCompetitionList .competition-image {
+    min-height: 135px;
+  }
+  #publicActiveCompetitionList .competition-image img {
+    height: 145px;
+  }
+}
