@@ -3978,3 +3978,112 @@ body {
     height: 195px !important;
   }
 }
+
+
+/* LUB PROMOTION BOARD — PREMIUM LED TYPOGRAPHY EFFECTS */
+#publicPromotions .lub-promotion-led-slide {
+  isolation: isolate;
+  border-width: 1px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.22), inset 0 0 22px rgba(231,199,121,.055);
+}
+#publicPromotions .lub-promotion-led-slide::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(112deg, transparent 0%, rgba(255,255,255,.035) 38%, rgba(255,255,255,.13) 50%, rgba(255,255,255,.035) 62%, transparent 100%);
+  background-size: 220% 100%;
+  animation: lubPromoLightSweep 5.5s ease-in-out infinite;
+}
+#publicPromotions .lub-promotion-led-slide::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  left: 12px;
+  right: 12px;
+  bottom: 7px;
+  height: 2px;
+  border-radius: 5px;
+  background: linear-gradient(90deg, transparent, #e7c779, #fff1bd, #e7c779, transparent);
+  box-shadow: 0 0 8px rgba(231,199,121,.65);
+  transform-origin: left center;
+  animation: lubPromoUnderline 5s ease-in-out infinite;
+}
+#publicPromotions .lub-promotion-led-slide > * {
+  position: relative;
+  z-index: 1;
+}
+#publicPromotions .lub-promotion-led-slide .lub-promotion-content h3 {
+  display: inline-block;
+  max-width: 100%;
+  color: #fff4cf;
+  background: linear-gradient(100deg,#fff 0%,#f7dc91 24%,#fff8df 42%,#d5ac58 58%,#fff 78%,#f7dc91 100%);
+  background-size: 220% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 13px rgba(231,199,121,.12);
+  animation: lubPromoTextShine 4.8s linear infinite;
+}
+#publicPromotions .lub-promotion-led-slide .lub-promotion-content p {
+  color: #fff;
+  font-weight: 600;
+  text-shadow: 0 1px 5px rgba(0,0,0,.28), 0 0 9px rgba(231,199,121,.12);
+  animation: lubPromoMessageGlow 3.2s ease-in-out infinite alternate;
+}
+#publicPromotions .lub-promotion-led-slide .lub-promotion-led-art,
+#publicPromotions .lub-promotion-led-slide .lub-promotion-led-image {
+  filter: drop-shadow(0 0 7px rgba(231,199,121,.24));
+  animation: lubPromoGraphicFloat 3.5s ease-in-out infinite;
+}
+#publicPromotions .lub-promotion-led-slide.promotion-theme-blue .lub-promotion-content h3 {
+  background-image: linear-gradient(100deg,#fff,#bce7ff,#fff,#69b8f2,#fff);
+}
+#publicPromotions .lub-promotion-led-slide.promotion-theme-green .lub-promotion-content h3 {
+  background-image: linear-gradient(100deg,#fff,#baf7d9,#fff,#6bd4a6,#fff);
+}
+#publicPromotions .lub-promotion-led-slide.promotion-theme-red .lub-promotion-content h3 {
+  background-image: linear-gradient(100deg,#fff,#ffd1d7,#fff,#ff9eaa,#fff);
+}
+#publicPromotions .lub-promotion-led-slide.promotion-theme-purple .lub-promotion-content h3 {
+  background-image: linear-gradient(100deg,#fff,#ead8ff,#fff,#c6a1f3,#fff);
+}
+@keyframes lubPromoLightSweep {
+  0%, 100% { background-position: 120% 0; opacity: .25; }
+  50% { background-position: -120% 0; opacity: .8; }
+}
+@keyframes lubPromoTextShine {
+  to { background-position: -220% center; }
+}
+@keyframes lubPromoMessageGlow {
+  from { text-shadow: 0 1px 5px rgba(0,0,0,.28), 0 0 4px rgba(231,199,121,.08); }
+  to { text-shadow: 0 1px 5px rgba(0,0,0,.28), 0 0 10px rgba(231,199,121,.28); }
+}
+@keyframes lubPromoGraphicFloat {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+@keyframes lubPromoUnderline {
+  0%,100% { opacity: .45; transform: scaleX(.45); }
+  50% { opacity: 1; transform: scaleX(1); }
+}
+@media (max-width:650px) {
+  #publicPromotions .lub-promotion-led-slide::after { left: 8px; right: 8px; bottom: 5px; }
+  #publicPromotions .lub-promotion-led-slide .lub-promotion-content h3 { line-height: 1.2; }
+}
+@media (prefers-reduced-motion:reduce) {
+  #publicPromotions .lub-promotion-led-slide::before,
+  #publicPromotions .lub-promotion-led-slide::after,
+  #publicPromotions .lub-promotion-led-slide .lub-promotion-content h3,
+  #publicPromotions .lub-promotion-led-slide .lub-promotion-content p,
+  #publicPromotions .lub-promotion-led-slide .lub-promotion-led-art,
+  #publicPromotions .lub-promotion-led-slide .lub-promotion-led-image {
+    animation: none !important;
+  }
+  #publicPromotions .lub-promotion-led-slide .lub-promotion-content h3 {
+    color: #fff4cf;
+    background: none;
+    -webkit-text-fill-color: currentColor;
+  }
+}
