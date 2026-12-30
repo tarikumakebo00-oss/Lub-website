@@ -3655,3 +3655,43 @@ body {
   border-radius: 9px;
   background: #fff;
 }
+
+
+/* LIVE COMPETITIONS — NEAREST DRAW FIRST SLIDESHOW */
+#publicActiveCompetitionList .lub-live-competition-stage {
+  position: relative;
+  width: 100%;
+}
+#publicActiveCompetitionList .lub-live-competition-stage > .competition-card {
+  display: none;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+}
+#publicActiveCompetitionList .lub-live-competition-stage > .competition-card.is-active {
+  display: block;
+  animation: lubLiveCompetitionEnter .45s ease both;
+}
+#publicActiveCompetitionList .lub-live-competition-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 16px auto 4px;
+}
+#publicActiveCompetitionList .live-competition-slide-counter {
+  min-width: 48px;
+  color: #F4F6FA;
+  font-size: 13px;
+  font-weight: 900;
+  text-align: center;
+}
+@keyframes lubLiveCompetitionEnter {
+  from { opacity: 0; transform: translateX(14px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #publicActiveCompetitionList .lub-live-competition-stage > .competition-card.is-active {
+    animation: none;
+  }
+}
