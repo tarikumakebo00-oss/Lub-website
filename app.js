@@ -903,13 +903,16 @@ async function loadActiveCompetitions(targetSelector) {
       return `
         <article class="competition-card">
           <div class="competition-image">
+            <span class="lub-card-live"><i></i> LIVE</span>
+            <span class="lub-card-value">◆ ${formatETB(product.estimated_value)}</span>
             ${image}
           </div>
 
           <div class="competition-info">
-            <span class="featured-label">
-              ★ FEATURED COMPETITION
-            </span>
+            <div class="lub-card-heading">
+              <span class="featured-label">LUB LIVE COMPETITION</span>
+              <span class="lub-auction-code">Auction Code <strong>${escapeHTML(competition.id)}</strong></span>
+            </div>
 
             <h3>${escapeHTML(
               competition.title ||
@@ -917,16 +920,11 @@ async function loadActiveCompetitions(targetSelector) {
               "LUB Competition"
             )}</h3>
 
-            <p>${escapeHTML(product.name || "")}</p>
+            <p class="lub-card-product-name">${escapeHTML(product.name || "")}</p>
 
-            <div class="competition-price">
-              <span>Estimated Value</span>
-              <strong>${formatETB(product.estimated_value)}</strong>
-            </div>
-
-            <div class="competition-price">
-              <span>Entry Fee</span>
-              <strong>${formatETB(competition.bid_price)}</strong>
+            <div class="lub-card-meta">
+              <div><span>Bid Service Fee</span><strong>${formatETB(competition.bid_price)}</strong></div>
+              <div><span>Competition</span><strong>#${escapeHTML(competition.id)}</strong></div>
             </div>
 
             <div class="countdown-clock"
