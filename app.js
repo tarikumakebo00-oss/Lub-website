@@ -2779,6 +2779,7 @@ async function saveAdminProduct() {
   const name = $("#adminProductName")?.value.trim();
   const description = $("#adminProductDescription")?.value.trim();
   const imageUrl = $("#adminProductImage")?.value.trim();
+  const imageFile = $("#adminProductImageFile")?.files?.[0];
   const estimatedValue = Number($("#adminProductValue")?.value);
   const status = $("#adminProductStatus")?.value;
 
@@ -2787,15 +2788,45 @@ async function saveAdminProduct() {
     return;
   }
 
-  const productData = {
-    name,
-    description,
-    image_url: imageUrl || null,
-    estimated_value: estimatedValue,
-    status
-  };
+  if (imageFile && (
+    !["image/jpeg", "image/png", "image/webp"].includes(imageFile.type) ||
+    imageFile.size > 5 * 1024 * 1024
+  )) {
+    alert("Choose a JPG, PNG or WebP image smaller than 5 MB.");
+    return;
+  }
 
   try {
+    let finalImageUrl = imageUrl || null;
+
+    if (imageFile) {
+      const extension = imageFile.type === "image/png" ? "png"
+        : imageFile.type === "image/webp" ? "webp" : "jpg";
+      const filePath = `products/${Date.now()}-${crypto.randomUUID()}.${extension}`;
+      const { error: uploadError } = await client.storage
+        .from("product-images")
+        .upload(filePath, imageFile, {
+          cacheControl: "3600",
+          contentType: imageFile.type,
+          upsert: false
+        });
+
+      if (uploadError) throw uploadError;
+
+      const { data: publicUrlData } = client.storage
+        .from("product-images")
+        .getPublicUrl(filePath);
+      finalImageUrl = publicUrlData.publicUrl;
+    }
+
+    const productData = {
+      name,
+      description,
+      image_url: finalImageUrl,
+      estimated_value: estimatedValue,
+      status
+    };
+
     let result;
 
     if (productId) {
@@ -2816,22 +2847,16 @@ async function saveAdminProduct() {
     }
 
     $("#adminProductForm")?.reset();
+    if ($("#adminProductId")) $("#adminProductId").value = "";
+    const preview = $("#adminProductImagePreview");
+    if (preview) preview.style.display = "none";
 
-    if ($("#adminProductId")) {
-      $("#adminProductId").value = "";
-    }
-
-    alert(
-      productId
-        ? lubT("productUpdated")
-        : lubT("productAdded")
-    );
-
+    alert(productId ? lubT("productUpdated") : lubT("productAdded"));
     await loadAdminProducts();
 
   } catch (error) {
     console.error("Product save error:", error);
-    alert(lubT("unexpectedProductError"));
+    alert("Product save/upload failed: " + (error.message || "Unknown error"));
   }
 }
 
@@ -3783,6 +3808,22 @@ async function loadAdminPayments() {
         await saveAdminProduct();
       }
     );
+
+    $("#adminProductImageFile")?.addEventListener("change", event => {
+      const file = event.target.files?.[0];
+      const preview = $("#adminProductImagePreview");
+      const previewImg = $("#adminProductImagePreviewImg");
+      if (!file || !preview || !previewImg) return;
+      if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) ||
+          file.size > 5 * 1024 * 1024) {
+        alert("Choose a JPG, PNG or WebP image smaller than 5 MB.");
+        event.target.value = "";
+        preview.style.display = "none";
+        return;
+      }
+      previewImg.src = URL.createObjectURL(file);
+      preview.style.display = "block";
+    });
 
     // =========================================
     // COMPETITION FORM EVENTS
