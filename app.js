@@ -2861,6 +2861,59 @@ async function saveAdminProduct() {
 }
 
 
+async function editAdminProduct(id) {
+  const client = db();
+
+  if (!client || !id) {
+    showToast(lubT("databaseUnavailable"));
+    return;
+  }
+
+  try {
+    const { data: product, error } = await client
+      .from("products")
+      .select("id, name, description, image_url, estimated_value, status")
+      .eq("id", id)
+      .maybeSingle();
+
+    if (error) throw error;
+    if (!product) throw new Error(lubT("unableLoadProduct"));
+
+    $("#adminProductId").value = String(product.id);
+    $("#adminProductName").value = product.name || "";
+    $("#adminProductDescription").value = product.description || "";
+    $("#adminProductImage").value = product.image_url || "";
+    $("#adminProductValue").value = product.estimated_value ?? "";
+    $("#adminProductStatus").value = product.status || "draft";
+
+    const fileInput = $("#adminProductImageFile");
+    if (fileInput) fileInput.value = "";
+
+    const preview = $("#adminProductImagePreview");
+    const previewImg = $("#adminProductImagePreviewImg");
+
+    if (preview && previewImg && product.image_url) {
+      previewImg.src = product.image_url;
+      preview.style.display = "block";
+    } else if (preview && previewImg) {
+      previewImg.removeAttribute("src");
+      preview.style.display = "none";
+    }
+
+    $("#adminProductForm")?.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+
+    showToast(lubT("productLoaded"));
+
+  } catch (error) {
+    console.error("Product edit error:", error);
+    showToast(lubT("unableLoadProduct") + " " + (error.message || ""));
+  }
+}
+
+
 async function loadAdminProducts() {
   const client = db();
   const list = $("#adminProductsList");
