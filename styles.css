@@ -773,6 +773,24 @@ select:focus-visible {
   letter-spacing: .6px;
 }
 
+/* Digital second-by-second countdown animation */
+.countdown-clock .seconds {
+  display: inline-block;
+  transform-origin: center bottom;
+  font-variant-numeric: tabular-nums;
+}
+.countdown-clock .seconds.seconds-tick {
+  animation: lubSecondsFlip .38s cubic-bezier(.2,.75,.25,1);
+}
+@keyframes lubSecondsFlip {
+  0% { opacity: .35; transform: translateY(-7px) rotateX(65deg) scale(.92); }
+  55% { opacity: 1; transform: translateY(2px) rotateX(-8deg) scale(1.06); }
+  100% { opacity: 1; transform: translateY(0) rotateX(0) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .countdown-clock .seconds.seconds-tick { animation: none; }
+}
+
 .countdown-label {
   grid-column: 1 / -1;
   color: var(--gold2);
