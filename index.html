@@ -757,6 +757,29 @@ if ("serviceWorker" in navigator) {
 
   </div>
 </div>
+<!-- LUB CONTACT & SUPPORT -->
+<footer class="lub-contact-footer" id="lubContact">
+  <div class="lub-contact-inner">
+    <div class="lub-contact-brand">
+      <span class="lub-contact-eyebrow">LUB ETHIOPIA</span>
+      <h2>Contact &amp; Support</h2>
+      <p>Need help? Contact the LUB support team.</p>
+    </div>
+    <div class="lub-contact-links">
+      <a href="https://t.me/Tarevip145" target="_blank" rel="noopener noreferrer" aria-label="Contact LUB on Telegram">
+        <span class="lub-contact-icon">✈</span><span><b>Telegram</b><small>@Tarevip145</small></span>
+      </a>
+      <a href="tel:+25161437474" aria-label="Call LUB support">
+        <span class="lub-contact-icon">☎</span><span><b>Phone</b><small>+251 614 37474</small></span>
+      </a>
+      <a href="mailto:tarikumakebo7@gmail.com" aria-label="Email LUB support">
+        <span class="lub-contact-icon">✉</span><span><b>Email</b><small>tarikumakebo7@gmail.com</small></span>
+      </a>
+    </div>
+    <div class="lub-contact-bottom">© LUB Ethiopia · Bid Smart. Think Smart. Win Fair.</div>
+  </div>
+</footer>
+
 <!-- MOBILE BOTTOM NAVIGATION -->
 
 <nav class="lub-bottom-nav" aria-label="Main navigation">
@@ -843,7 +866,7 @@ document.getElementById("mobileAccountBtn")?.addEventListener("click", () => {
     return;
   }
 
-  if (sessionStorage.getItem("lubInstallReminderDismissed") === "1") {
+  if (localStorage.getItem("lubInstallReminderDismissed") === "1") {
     bar.hidden = true;
   }
 
@@ -875,7 +898,7 @@ document.getElementById("mobileAccountBtn")?.addEventListener("click", () => {
 
   closeButton?.addEventListener("click", () => {
     bar.hidden = true;
-    sessionStorage.setItem("lubInstallReminderDismissed", "1");
+    localStorage.setItem("lubInstallReminderDismissed", "1");
   });
 })();
 </script>\n</body>
