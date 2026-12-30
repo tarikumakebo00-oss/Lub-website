@@ -2402,8 +2402,8 @@ body {
 }
 
 .hero-slogan-frame .slogan-slide-one { animation-delay: 0s; }
-.hero-slogan-frame .slogan-slide-two { animation-delay: -4s; }
-.hero-slogan-frame .slogan-slide-three { animation-delay: -2s; }
+.hero-slogan-frame .slogan-slide-two { animation-delay: -2s; }
+.hero-slogan-frame .slogan-slide-three { animation-delay: -4s; }
 
 @keyframes lubLedSlogan {
   0%, 27% { opacity: 1; filter: brightness(1.35); }
