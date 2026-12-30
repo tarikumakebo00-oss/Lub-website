@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="styles.css?v=70">
+  <link rel="stylesheet" href="styles.css?v=71">
   <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
@@ -164,7 +164,7 @@ if ("serviceWorker" in navigator) {
     </div>
   </section>
 
-  <section class="lub-promotions-section" id="publicPromotions" style="display:none"><div class="section-heading"><div><div class="eyebrow dark">SPECIAL OFFERS</div><h2 data-i18n="promotionsTitle">LUB Promotions</h2><p data-i18n="promotionsSubtitle">Gifts, giveaways and special rewards.</p></div><span class="section-pill">LIMITED OFFERS</span></div><div id="publicPromotionList" class="lub-promotion-grid"></div></section>
+  
 <!-- ACTIVE COMPETITIONS -->
   <section class="section" id="publicCompetitions">
 
@@ -183,6 +183,8 @@ if ("serviceWorker" in navigator) {
     </div>
 
   </section>
+
+  <section class="lub-promotions-section" id="publicPromotions" aria-label="LUB announcements" style="display:none"><div id="publicPromotionList" class="lub-promotion-marquee"></div></section>
 
   <!-- FEATURED PRODUCTS -->
   <section class="section" id="products">
