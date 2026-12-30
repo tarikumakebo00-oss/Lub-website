@@ -20,6 +20,8 @@
   let adminPaymentRecords = [];
   let resultSlideIndex = 0;
   let resultSlideTimer = null;
+  let liveCompetitionSlideIndex = 0;
+  let liveCompetitionSlideTimer = null;
   let notificationsChannel = null;
 
   function showResultSlide(index) {
@@ -43,6 +45,32 @@
       resultSlideTimer = setInterval(() => {
         showResultSlide(resultSlideIndex + 1);
       }, 5000);
+    }
+  }
+
+  function showLiveCompetitionSlide(index) {
+    const container = $("#publicActiveCompetitionList");
+    const slides = $(".competition-card", container || document);
+    if (!container || !slides.length) return;
+
+    liveCompetitionSlideIndex = (index + slides.length) % slides.length;
+    slides.forEach((slide, i) => {
+      slide.classList.toggle("is-active", i === liveCompetitionSlideIndex);
+      slide.setAttribute("aria-hidden", String(i !== liveCompetitionSlideIndex));
+    });
+
+    const counter = $(".live-competition-slide-counter", container);
+    if (counter) counter.textContent = `${liveCompetitionSlideIndex + 1} / ${slides.length}`;
+  }
+
+  function resetLiveCompetitionSlideTimer() {
+    if (liveCompetitionSlideTimer) clearInterval(liveCompetitionSlideTimer);
+    const container = $("#publicActiveCompetitionList");
+    const slides = $(".competition-card", container || document);
+    if (slides.length > 1) {
+      liveCompetitionSlideTimer = setInterval(() => {
+        showLiveCompetitionSlide(liveCompetitionSlideIndex + 1);
+      }, 6000);
     }
   }
 
@@ -849,7 +877,7 @@ async function loadActiveCompetitions(targetSelector) {
       `)
       .eq("status", "active")
       .gt("end_time", new Date().toISOString())
-      .order("created_at", { ascending: false });
+      .order("end_time", { ascending: true });
 
     if (error) throw error;
 
@@ -859,7 +887,11 @@ async function loadActiveCompetitions(targetSelector) {
       return;
     }
 
-    container.innerHTML = data.map(competition => {
+    const orderedCompetitions = [...data].sort(
+      (a, b) => new Date(a.end_time).getTime() - new Date(b.end_time).getTime()
+    );
+
+    container.innerHTML = orderedCompetitions.map(competition => {
       const product = competition.products || {};
 
       const image = product.image_url
@@ -946,6 +978,20 @@ async function loadActiveCompetitions(targetSelector) {
         </article>
       `;
     }).join("");
+
+    if (targetSelector === "#publicActiveCompetitionList") {
+      container.innerHTML = `
+        <div class="lub-live-competition-stage">${container.innerHTML}</div>
+        <div class="lub-live-competition-controls" aria-label="Live competition slides">
+          <button type="button" class="outline-btn" data-live-competition-step="-1" aria-label="Previous competition">‹ Previous</button>
+          <span class="live-competition-slide-counter">1 / ${orderedCompetitions.length}</span>
+          <button type="button" class="gold-btn" data-live-competition-step="1" aria-label="Next competition">Next ›</button>
+        </div>
+      `;
+      liveCompetitionSlideIndex = 0;
+      showLiveCompetitionSlide(0);
+      resetLiveCompetitionSlideTimer();
+    }
 
     startCountdowns();
     startLeaderboardRefresh();
@@ -3977,6 +4023,15 @@ async function loadAdminPayments() {
       const bidNowButton = target.closest(".bid-now-btn");
       if (bidNowButton) {
         showCompetitionDetails(bidNowButton.dataset.id, true);
+        return;
+      }
+
+      const liveCompetitionStep = target.closest("[data-live-competition-step]");
+      if (liveCompetitionStep) {
+        showLiveCompetitionSlide(
+          liveCompetitionSlideIndex + Number(liveCompetitionStep.dataset.liveCompetitionStep)
+        );
+        resetLiveCompetitionSlideTimer();
         return;
       }
 
