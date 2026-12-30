@@ -3695,3 +3695,137 @@ body {
     animation: none;
   }
 }
+
+
+/* LUB live competition cards — compact mobile auction layout inspired by the reference */
+#publicActiveCompetitionList .competition-card {
+  position:relative;
+  max-width:520px;
+  margin-inline:auto;
+  border:1px solid rgba(213,172,88,.5);
+  border-radius:15px;
+  background:#fff;
+  box-shadow:0 10px 26px rgba(8,25,48,.16);
+}
+#publicActiveCompetitionList .competition-image {
+  position:relative;
+  min-height:0;
+  height:190px;
+  margin:9px 9px 0;
+  padding:12px;
+  border:1px solid #edf0f5;
+  border-radius:10px;
+  background:#f5f7fb;
+}
+#publicActiveCompetitionList .competition-image img {
+  width:100%;
+  height:165px;
+  object-fit:contain;
+  padding:0;
+}
+#publicActiveCompetitionList .lub-card-live,
+#publicActiveCompetitionList .lub-card-value {
+  position:absolute;
+  z-index:2;
+  top:9px;
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:5px 8px;
+  border-radius:5px;
+  font-size:10px;
+  font-weight:900;
+  line-height:1;
+}
+#publicActiveCompetitionList .lub-card-live {
+  left:9px;
+  color:#fff;
+  background:#b51e2b;
+}
+#publicActiveCompetitionList .lub-card-live i {
+  width:6px;height:6px;border-radius:50%;background:#fff;
+  box-shadow:0 0 0 3px rgba(255,255,255,.2);
+}
+#publicActiveCompetitionList .lub-card-value {
+  right:9px;
+  color:#9b6c13;
+  background:#fff8e8;
+}
+#publicActiveCompetitionList .lub-card-heading {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  flex-wrap:wrap;
+}
+#publicActiveCompetitionList .lub-auction-code {
+  color:#b37b22;
+  font-size:10px;
+  white-space:nowrap;
+}
+#publicActiveCompetitionList .lub-auction-code strong {font-size:12px;color:#183553}
+#publicActiveCompetitionList .competition-info {
+  padding:11px 13px 14px;
+  gap:8px;
+}
+#publicActiveCompetitionList .competition-info h3 {
+  color:#102440;
+  font-size:16px;
+  line-height:1.3;
+}
+#publicActiveCompetitionList .competition-info .lub-card-product-name {
+  color:#657387;
+  font-size:11px;
+}
+#publicActiveCompetitionList .lub-card-meta {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+}
+#publicActiveCompetitionList .lub-card-meta > div {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:5px;
+  padding:8px;
+  border-radius:8px;
+  background:#f4f7fb;
+}
+#publicActiveCompetitionList .lub-card-meta span {
+  color:#64748b;font-size:9px;font-weight:700;
+}
+#publicActiveCompetitionList .lub-card-meta strong {
+  color:#16834b;font-size:11px;white-space:nowrap;
+}
+#publicActiveCompetitionList .lub-top5-board {
+  padding:9px;
+  background:#f8fafc;
+  border:1px solid #e8edf3;
+}
+#publicActiveCompetitionList .lub-top5-board h4 {
+  color:#183553;font-size:10px;letter-spacing:.25px;
+}
+#publicActiveCompetitionList .countdown-clock {
+  padding:8px 6px;
+  border-radius:9px;
+  background:#fff7f0;
+}
+#publicActiveCompetitionList .countdown-unit-box {
+  padding:5px 2px;
+  background:#fff;
+  border:1px solid #f1e4d4;
+}
+#publicActiveCompetitionList .countdown-clock strong {font-size:17px;color:#b94b43}
+#publicActiveCompetitionList .competition-actions {
+  grid-template-columns:1fr;
+}
+#publicActiveCompetitionList .competition-actions .bid-now-btn {
+  min-height:43px;
+  border-radius:8px;
+  font-size:14px!important;
+}
+@media(max-width:600px) {
+  #publicActiveCompetitionList .competition-image {height:175px}
+  #publicActiveCompetitionList .competition-image img {height:150px}
+  #publicActiveCompetitionList .competition-info {padding:10px 11px 12px}
+}
