@@ -3182,3 +3182,17 @@ body {
 @media(prefers-reduced-motion:reduce){.lub-promotion-led-slide{animation:none;opacity:1}.lub-promotion-led-slide:not(:first-child){display:none}}
 
 .lub-promotion-led-slide.is-single{opacity:1;animation:none;}
+
+
+/* FEATURED PROMOTION SLIDES — STATIC READABLE TYPE, VISUAL GRAPHICS */
+.lub-promotion-led-slide{animation-name:lubHeroPromotionSlide;animation-timing-function:ease-in-out;animation-iteration-count:infinite;animation-fill-mode:both;}
+@keyframes lubHeroPromotionSlide{0%,4%{opacity:0;transform:translateX(18px)}9%,39%{opacity:1;transform:translateX(0)}46%,100%{opacity:0;transform:translateX(-18px)}}
+.lub-promotion-led-slide .lub-promotion-content h3{color:#fff;text-shadow:none;font-weight:900;letter-spacing:.1px;}
+.lub-promotion-led-slide .lub-promotion-content p{color:#f4f6fa;text-shadow:none;}
+.lub-promotion-led-image,.lub-promotion-led-art{box-shadow:0 5px 18px rgba(0,0,0,.22);border:1px solid rgba(231,199,121,.45);}
+.lub-promotion-led-art{background:radial-gradient(circle at 35% 25%,rgba(231,199,121,.32),transparent 60%),linear-gradient(145deg,#254b6d,#102440);color:#f6d98d;}
+.lub-slogan-art{font-size:54px;}
+.lub-slogan-words{display:flex;flex-direction:column;gap:3px;}
+.lub-slogan-words strong{display:block;color:#fff;font-size:clamp(18px,3vw,31px);font-weight:900;line-height:1.12;letter-spacing:.2px;text-shadow:none;}
+.lub-slogan-words strong:nth-child(2){color:#f2d58b;}
+@media(max-width:650px){.lub-slogan-art{font-size:40px}.lub-slogan-words strong{font-size:clamp(17px,5.2vw,24px)}}
