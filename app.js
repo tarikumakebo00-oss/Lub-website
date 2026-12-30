@@ -721,19 +721,14 @@ subscribeLubNotifications(user.id);
         }
       }
 
-      // Keep the scheduled draw date below the live countdown.
-      // The countdown's DAYS value is the exact remaining 24-hour periods;
-      // do not show a separate rounded-up day total that can appear inconsistent.
+      // Show total days remaining using the same calculation as the countdown.
       const label = $(".countdown-label", clock);
-      if (label && !label.dataset.drawDate) {
-        label.dataset.drawDate = "true";
-        label.textContent = "Draw date: " + new Date(endTime).toLocaleString(undefined, {
-          day: "2-digit",
-          month: "short",
-          year: "numeric",
-          hour: "2-digit",
-          minute: "2-digit"
-        });
+      if (label) {
+        label.textContent = endTime <= Date.now()
+          ? "Competition closed"
+          : days === 1
+            ? "1 total day remaining"
+            : days + " total days remaining";
       }
     });
   }
