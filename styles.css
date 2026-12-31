@@ -4087,3 +4087,67 @@ body {
     -webkit-text-fill-color: currentColor;
   }
 }
+
+
+/* PROMOTION BOARD FIX — one readable slide at a time */
+#publicPromotions #publicPromotionList {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  min-height: 124px !important;
+  height: 124px !important;
+  overflow: hidden !important;
+}
+#publicPromotions .lub-promotion-led-slide {
+  position: absolute !important;
+  inset: 0 !important;
+  display: grid !important;
+  grid-template-columns: 82px minmax(0,1fr) !important;
+  align-items: center !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  max-width: none !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+  opacity: 0;
+  animation-name: lubPromotionSingleSlide !important;
+  animation-timing-function: linear !important;
+  animation-iteration-count: infinite !important;
+  animation-fill-mode: both !important;
+}
+@keyframes lubPromotionSingleSlide {
+  0%, 3% { opacity: 0; }
+  7%, 17% { opacity: 1; }
+  20%, 100% { opacity: 0; }
+}
+#publicPromotions .lub-promotion-led-slide .lub-promotion-content h3 {
+  display: block !important;
+  color: #ffe39a !important;
+  background: none !important;
+  background-clip: border-box !important;
+  -webkit-background-clip: border-box !important;
+  -webkit-text-fill-color: #ffe39a !important;
+  text-shadow: 0 0 5px rgba(255,220,130,.55), 0 0 14px rgba(231,199,121,.4) !important;
+  animation: lubPromoMessageGlow 2.5s ease-in-out infinite alternate !important;
+}
+#publicPromotions .lub-promotion-led-slide .lub-promotion-content p {
+  color: #fff !important;
+  opacity: 1 !important;
+  text-shadow: 0 1px 5px rgba(0,0,0,.55) !important;
+}
+@media(max-width:650px) {
+  #publicPromotions #publicPromotionList { height: 116px !important; min-height: 116px !important; }
+  #publicPromotions .lub-promotion-led-slide {
+    grid-template-columns: 58px minmax(0,1fr) !important;
+    gap: 10px !important;
+    padding: 10px !important;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  #publicPromotions .lub-promotion-led-slide {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+  #publicPromotions .lub-promotion-led-slide:first-child { opacity: 1 !important; }
+}
