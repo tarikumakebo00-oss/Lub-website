@@ -4151,3 +4151,12 @@ body {
   }
   #publicPromotions .lub-promotion-led-slide:first-child { opacity: 1 !important; }
 }
+
+/* Promotion option: no graphic/symbol */
+#publicPromotions .lub-promotion-led-slide.promotion-no-graphic {
+  grid-template-columns: minmax(0,1fr) !important;
+}
+#publicPromotions .lub-promotion-led-slide.promotion-no-graphic .lub-promotion-content {
+  grid-column: 1 / -1;
+  text-align: center;
+}
